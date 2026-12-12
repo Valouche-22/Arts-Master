@@ -3489,6 +3489,49 @@ function shuffle(arr) {
   return copy;
 }
 
+
+// Mélange l'ordre des réponses d'une carte pour éviter tout motif prévisible
+// (ex. alternance régulière dérivation/composition dans les classements).
+function shuffleCard(card) {
+  if (!card || typeof card !== 'object') return card;
+  if (card.type === 'axes' && Array.isArray(card.axes)) {
+    return {
+      ...card,
+      axes: shuffle(card.axes).map((ax) => {
+        if (!Array.isArray(ax.options)) return ax;
+        const order = shuffle(ax.options.map((_, i) => i));
+        return { ...ax, options: order.map((i) => ax.options[i]), answer: order.indexOf(ax.answer) };
+      })
+    };
+  }
+  if (card.type === 'duel' && card.sentenceA && card.sentenceB && Math.random() < 0.5) {
+    const swapAB = (s) => (typeof s === 'string'
+      ? s.replace(/phrase A/g, 'phrase ').replace(/phrase B/g, 'phrase A').replace(/phrase /g, 'phrase B')
+         .replace(/Phrase A/g, 'Phrase ').replace(/Phrase B/g, 'Phrase A').replace(/Phrase /g, 'Phrase B')
+      : s);
+    return {
+      ...card,
+      sentenceA: card.sentenceB,
+      sentenceB: card.sentenceA,
+      answer: card.answer === 0 ? 1 : 0,
+      prompt: swapAB(card.prompt),
+      hint: swapAB(card.hint),
+      explanationRight: swapAB(card.explanationRight),
+      explanationWrong: swapAB(card.explanationWrong),
+      testTip: swapAB(card.testTip)
+    };
+  }
+  if (Array.isArray(card.options) && typeof card.answer === 'number') {
+    const order = shuffle(card.options.map((_, i) => i));
+    return { ...card, options: order.map((i) => card.options[i]), answer: order.indexOf(card.answer) };
+  }
+  if (Array.isArray(card.options) && typeof card.correctIndex === 'number') {
+    const order = shuffle(card.options.map((_, i) => i));
+    return { ...card, options: order.map((i) => card.options[i]), correctIndex: order.indexOf(card.correctIndex) };
+  }
+  return card;
+}
+
 function renderHighlighted(sentence, target) {
   if (!target || !sentence) return sentence;
   const escaped = target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -3713,7 +3756,7 @@ function parseAssistantResponse(rawText) {
     if (question && options.length >= 2 && !Number.isNaN(correctIndex) && correctIndex >= 0 && correctIndex < options.length) {
       segments.push({
         type: 'qcm',
-        qcm: { question, phrase, options, correctIndex, nature: nature || 'Général', explication }
+        qcm: shuffleCard({ question, phrase, options, correctIndex, nature: nature || 'Général', explication })
       });
     } else {
       segments.push({ type: 'text', content: block.trim() });
@@ -5095,7 +5138,7 @@ function FeedbackBlock({ isCorrect, correctLabel, explanationRight, explanationW
 // ============================================================================
 
 function StepPlayer({ step, totalSteps, onClose, onComplete, onRecordResult, onContextChange, onNextStep }) {
-  const [queue, setQueue] = useState(() => step.cards.map((c, i) => ({ ...c, _uid: `${step.id}_${i}`, _isRetry: false })));
+  const [queue, setQueue] = useState(() => step.cards.map((c, i) => ({ ...shuffleCard(c), _uid: `${step.id}_${i}`, _isRetry: false })));
   const [index, setIndex] = useState(0);
   const [finished, setFinished] = useState(false);
   const [selectedOpt, setSelectedOpt] = useState(null);
@@ -5110,7 +5153,7 @@ function StepPlayer({ step, totalSteps, onClose, onComplete, onRecordResult, onC
   const [seenIds, setSeenIds] = useState({});
 
   useEffect(() => {
-    setQueue(step.cards.map((c, i) => ({ ...c, _uid: `${step.id}_${i}`, _isRetry: false })));
+    setQueue(step.cards.map((c, i) => ({ ...shuffleCard(c), _uid: `${step.id}_${i}`, _isRetry: false })));
     setIndex(0);
     setFinished(false);
     setSelectedOpt(null);
@@ -6115,7 +6158,7 @@ function isExamAnswerCorrect(item, ans) {
 function ExamPlayer({
   mode,
   examTitle,
-  initialQuestions,
+  initialQuestions: rawQuestions,
   isRetryErrors,
   onClose,
   onRecordResult,
@@ -6124,6 +6167,7 @@ function ExamPlayer({
   onRetryErrors,
   onNewEvaluation
 }) {
+  const initialQuestions = useMemo(() => (rawQuestions || []).map(shuffleCard), [rawQuestions]);
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState({});
   const [draftAxes, setDraftAxes] = useState({});
