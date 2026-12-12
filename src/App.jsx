@@ -1,0 +1,7428 @@
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import {
+  X,
+  Check,
+  ArrowRight,
+  RotateCcw,
+  Sparkles,
+  BookOpen,
+  Eye,
+  EyeOff,
+  CheckCircle2,
+  XCircle,
+  Lightbulb,
+  ChevronDown,
+  ChevronUp,
+  MessageCircle,
+  Send,
+  Loader2,
+  HelpCircle,
+  PenTool,
+  Timer,
+  RefreshCw,
+  Key,
+  Wifi,
+  Share2,
+  Download,
+  Copy,
+  ShieldCheck,
+  Smartphone,
+  Map,
+  GraduationCap,
+  Trash2
+} from 'lucide-react';
+
+// ============================================================================
+// 1. RÉFÉRENTIEL RIGOREUX DES 10 NATURES (TERMINOLOGIE MODERNE)
+// ============================================================================
+
+// ============================================================================
+// LexiMaître — Données lexique (morphologie lexicale)
+// Même schémas que GrammaMaître. Contenu fidèle au cours de Marie Camara
+// (ISFEC Bretagne) et aux fiches 16 et 41.
+// ============================================================================
+
+// ============================================================================
+// ArtiMaître — Données arts (arts plastiques, histoire des arts, musique)
+// Mêmes schémas que GrammaMaître/LexiMaître. Parcours courts (~20 min),
+// essentiels pour l'évaluation du 15 décembre 2026 (Hida /10, AP /15, Musique /15).
+// Contenu fidèle aux cours ISFEC Bretagne et aux Digipads d'arts plastiques.
+// ============================================================================
+
+const NATURES_SHEETS = [
+  {
+    "id": "ap_notions",
+    "name": "Les 9 notions fondamentales",
+    "shortName": "Notions",
+    "category": "variable",
+    "summary": "Espace, lumière, couleur, matière, support, corps, temps, outil, forme : le vocabulaire pour analyser une œuvre.",
+    "pitfalls": "Ne récite pas seulement la liste : à l'évaluation, il faut reconnaître le champ lexical de chaque notion dans un document (Laura Soto, Eva Jospin, Paolo Uccello, production d'élève).",
+    "items": [
+      {
+        "title": "Espace / Lumière",
+        "desc": "Organisation, profondeur, cadrage / clair-obscur, ombre, transparence",
+        "words": "premier plan, arrière-plan, perspective, ombre portée",
+        "example": "Uccello : la forêt sombre, les chasseurs en lumière"
+      },
+      {
+        "title": "Couleur / Matière",
+        "desc": "Nuances, gamme chromatique / texture, matérialité, relief",
+        "words": "dégradé, nuances de verts, carton découpé, tempera",
+        "example": "Eva Jospin : matière carton et bois, monochrome brun"
+      },
+      {
+        "title": "Support / Outil",
+        "desc": "Surface qui reçoit / instrument du geste",
+        "words": "toile, bois, carnet, plaque de gel ; pinceau, crayon, ciseau",
+        "example": "Laura Soto : carnet comme support d'expérimentation"
+      },
+      {
+        "title": "Forme / Corps / Temps",
+        "desc": "Contour, aplat, silhouette / geste, échelle / durée, éphémère, saison",
+        "words": "forme ouverte/fermée, empreinte, installation in situ",
+        "example": "Goldsworthy : feuilles de platane, œuvre éphémère"
+      }
+    ]
+  },
+  {
+    "id": "ap_demarche",
+    "name": "La démarche de création réflexive",
+    "shortName": "Démarche",
+    "category": "variable",
+    "summary": "Projection → fabrication/création → recul → ajustement/évolution → restitution : créer en réfléchissant à ce qui se fait.",
+    "pitfalls": "L'erreur et l'inattendu font partie de la démarche : on ajuste, on ne recommence pas forcément à zéro.",
+    "items": [
+      {
+        "title": "Projection",
+        "desc": "Projeter une première intention, croquis schématiques",
+        "words": "intention, croquis, projet",
+        "example": "Dessiner l'idée avant de fabriquer"
+      },
+      {
+        "title": "Fabrication / Création",
+        "desc": "Se confronter à la réalité de la matière",
+        "words": "matière, procédé, geste, outil",
+        "example": "Le carton d'Eva Jospin résiste, se découpe, s'assemble"
+      },
+      {
+        "title": "Recul",
+        "desc": "Pause pour observer et analyser ce qui se fait",
+        "words": "observer, analyser, verbaliser",
+        "example": "S'éloigner, regarder, dire ce qui fonctionne"
+      },
+      {
+        "title": "Ajustement / Restitution",
+        "desc": "Changer de direction, affiner, puis présenter",
+        "words": "ajuster, affiner, exposer, légender",
+        "example": "Présenter l'œuvre avec sa légende"
+      }
+    ]
+  },
+  {
+    "id": "ap_carnet",
+    "name": "Le carnet de croquis",
+    "shortName": "Carnet",
+    "category": "variable",
+    "summary": "Observer et dessiner, puis explorer et expérimenter : le carnet comme lieu de recherche, entre forêt et classe.",
+    "pitfalls": "Dessin d'imagination ≠ dessin d'observation : l'un puise dans les souvenirs, l'autre fait des allers-retours constants entre le paysage et la page.",
+    "items": [
+      {
+        "title": "Observer et dessiner",
+        "desc": "Dessin d'observation, éducation du regard et de la main",
+        "words": "croquis, trait qui cherche, formes ouvertes",
+        "example": "Delacroix, carnet de voyage en Afrique du Nord, 1832"
+      },
+      {
+        "title": "Explorer et expérimenter",
+        "desc": "Matières, couleurs, formes, procédés variés",
+        "words": "empreinte, collage, frottage, dégradé",
+        "example": "Laura Soto, Carnet de matières"
+      },
+      {
+        "title": "Dessin d'imagination",
+        "desc": "Sans modèle direct, forêt idéalisée",
+        "words": "souvenirs, formes fermées, lignes nettes",
+        "example": "Arbres bien rangés, sapins coiffés"
+      },
+      {
+        "title": "Dessin d'observation",
+        "desc": "D'après nature, tentative réaliste, marge d'erreur",
+        "words": "allers-retours, lignes discontinues, nuances de gris",
+        "example": "Pieds dans la rosée, carnet en forêt"
+      }
+    ]
+  },
+  {
+    "id": "ap_landart",
+    "name": "Land Art et sortir du carnet",
+    "shortName": "Land Art",
+    "category": "invariable",
+    "summary": "Créer in situ, avec les matériaux de la nature, du dessin au volume : Smithson, Goldsworthy.",
+    "pitfalls": "Le Land Art n'est pas seulement « de l'art dans la nature » : l'œuvre est produite dans le lieu, avec ses matériaux, souvent éphémère.",
+    "items": [
+      {
+        "title": "Définition",
+        "desc": "Pratique artistique in situ, matériaux naturels, paysage comme support",
+        "words": "in situ, éphémère, matériaux naturels, paysage",
+        "example": "Feuilles de platane bordant les racines d'un platane"
+      },
+      {
+        "title": "Robert Smithson",
+        "desc": "Spiral Jetty, 1970, Utah",
+        "words": "spirale, lac, échelle monumentale",
+        "example": "Spiral Jetty, 1970"
+      },
+      {
+        "title": "Andy Goldsworthy",
+        "desc": "Feuilles de platane, 2013, Hampshire",
+        "words": "feuilles, racines, dégradé de couleurs, éphémère",
+        "example": "Sycamore leaves edging the roots of a sycamore tree, 2013"
+      },
+      {
+        "title": "Du dessin au volume",
+        "desc": "Passer du bi-dimensionnel au tri-dimensionnel",
+        "words": "volume, installation, matérialité, erreur, inattendu",
+        "example": "Manipuler, assembler, laisser parler l'erreur"
+      }
+    ]
+  },
+  {
+    "id": "ap_cycles",
+    "name": "Les arts plastiques à l'école, cycles 1 à 3",
+    "shortName": "Cycles",
+    "category": "invariable",
+    "summary": "Faire, parler, ouvrir : une progression de l'exploration sensible à la posture réflexive.",
+    "pitfalls": "Cycle 1 : pas de recherche de maîtrise technique. La verbalisation devient centrale au cycle 2, la rencontre avec les œuvres s'articule pleinement au cycle 3.",
+    "items": [
+      {
+        "title": "Trois axes",
+        "desc": "Faire, parler, ouvrir",
+        "words": "produire, verbaliser, découvrir des œuvres",
+        "example": "Articuler les trois axes à chaque cycle"
+      },
+      {
+        "title": "Cycle 1",
+        "desc": "Exploration sensible, expression personnelle",
+        "words": "trace, matière, geste, supports variés",
+        "example": "Peindre avec les mains, modeler sans consigne de résultat"
+      },
+      {
+        "title": "Cycle 2",
+        "desc": "Premiers choix plastiques intentionnels, verbalisation centrale",
+        "words": "choix, contrainte simple, décrire sa production",
+        "example": "Produire des traces variées avec peu d'outils ou de couleurs"
+      },
+      {
+        "title": "Cycle 3",
+        "desc": "Approfondissement pratique et réflexion, rencontre avec les œuvres",
+        "words": "intention, projet long, analyser, justifier",
+        "example": "Transformer, représenter, détourner, organiser l'espace"
+      }
+    ]
+  },
+  {
+    "id": "ap_legende",
+    "name": "Légender une œuvre",
+    "shortName": "Légende",
+    "category": "invariable",
+    "summary": "Artiste, titre en italique, date, critères techniques, dimensions, lieu de conservation.",
+    "pitfalls": "Le cartel n'est pas la légende : le cartel est l'objet matériel (plaque, étiquette) qui porte la légende à côté de l'œuvre.",
+    "items": [
+      {
+        "title": "Ordre de la légende",
+        "desc": "Artiste → titre → date → technique → dimensions → lieu",
+        "words": "virgules, point final, titre en italique",
+        "example": "Eva Jospin, La Forêt, 2012, carton et bois, 250 x 360 cm, Paris"
+      },
+      {
+        "title": "Critères techniques",
+        "desc": "Médium, support, technique",
+        "words": "tempera sur bois, carton et bois, techniques mixtes",
+        "example": "Paolo Uccello, La chasse de nuit, vers 1470, tempera sur bois"
+      },
+      {
+        "title": "Dimensions",
+        "desc": "Hauteur x largeur x profondeur, avec unité",
+        "words": "65 x 165 cm, 250 x 360 cm",
+        "example": "La chasse de nuit : 65 x 165 cm, Ashmolean Museum, Oxford"
+      },
+      {
+        "title": "Sans titre / Anonyme",
+        "desc": "Conventions quand l'information manque",
+        "words": "Sans titre, Anonyme, vers 1470",
+        "example": "Date approximative : « vers 1470 »"
+      }
+    ]
+  }
+];
+
+const CLASSIC_PITFALLS_MEMO = [
+  {
+    "word": "plastikos",
+    "caseA": "Grec : « qui concerne l'art de modeler », donner une forme à une matière malléable",
+    "caseB": "Pas « plastique » au sens du matériau synthétique"
+  },
+  {
+    "word": "dessin d'imagination / d'observation",
+    "caseA": "Imagination : sans modèle, forêt idéalisée, formes fermées et nettes",
+    "caseB": "Observation : allers-retours paysage/page, formes ouvertes, trait qui cherche"
+  },
+  {
+    "word": "Land Art",
+    "caseA": "Œuvre in situ, matériaux naturels, souvent éphémère (Goldsworthy)",
+    "caseB": "Pas une simple image de nature accrochée en galerie"
+  },
+  {
+    "word": "cartel / légende",
+    "caseA": "Cartel : objet matériel à côté de l'œuvre",
+    "caseB": "Légende : texte rédigé selon des règles précises"
+  },
+  {
+    "word": "cycle 1 / cycle 3",
+    "caseA": "C1 : exploration sensible, sans maîtrise technique visée",
+    "caseB": "C3 : intention, projet, analyse, rencontre avec les œuvres"
+  },
+  {
+    "word": "faire / parler / ouvrir",
+    "caseA": "Faire : produire ; Parler : verbaliser émotions et intentions",
+    "caseB": "Ouvrir : découvrir pratiques, structures de diffusion, présentation"
+  },
+  {
+    "word": "erreur / inattendu",
+    "caseA": "Ressource de la démarche : on ajuste après le recul",
+    "caseB": "Pas un échec à effacer systématiquement"
+  },
+  {
+    "word": "bi-dimensionnel / tri-dimensionnel",
+    "caseA": "2D : dessin, peinture sur support plan",
+    "caseB": "3D : volume, installation, sculpture, espace occupé"
+  }
+];
+
+const STEPS_DATA = [
+  {
+    "id": 1,
+    "title": "Les 9 notions fondamentales et les pratiques",
+    "subtitle": "Le vocabulaire pour lire Laura Soto, Eva Jospin et Uccello",
+    "cards": [
+      {
+        "type": "memo",
+        "tag": "Mémo — Étape 1",
+        "title": "Arts plastiques et 9 notions",
+        "body": "• DÉFINITION : ensemble de pratiques qui rendent visible et tactile une intention (idée, émotion, concept) par transformation. Plastikos (grec) = art de modeler, donner une forme à une matière malléable.\n• PRATIQUES : dessin, peinture, sculpture, architecture, photographie et vidéo, installation et performance, arts numériques (aussi collage, assemblage).\n• THÈME DU SEMESTRE : « L'art et la nature : la forêt ».\n• 9 NOTIONS : ESPACE, LUMIÈRE, COULEUR, MATIÈRE, SUPPORT, CORPS, TEMPS, OUTIL, FORME. Chacune renvoie à un lexique : forme → ligne, aplat, contour, cadre ; matière → texture, matérialité, relief…",
+        "tip": "À l'évaluation, on te demandera de reconnaître ces notions dans des documents : entraîne-toi à les repérer, pas seulement à les réciter."
+      },
+      {
+        "type": "qcm",
+        "natureId": "ap_notions",
+        "prompt": "Plastikos, en grec ancien, signifie...",
+        "options": [
+          "Le matériau synthétique",
+          "Qui concerne l'art de modeler",
+          "La peinture sur toile"
+        ],
+        "answer": 1,
+        "hint": "Pense au modelage de l'argile.",
+        "explanationRight": "Exact ! Donner une forme précise à une matière malléable.",
+        "explanationWrong": "Pas le plastique industriel : plastikos renvoie au modelage.",
+        "testTip": "plastikos = modeler."
+      },
+      {
+        "type": "qcm",
+        "natureId": "ap_notions",
+        "prompt": "Laquelle n'est PAS une des 9 notions fondamentales ?",
+        "options": [
+          "La matière",
+          "Le support",
+          "La perspective"
+        ],
+        "answer": 2,
+        "hint": "La perspective relève d'une notion plus large.",
+        "explanationRight": "Exact ! La perspective se rattache à l'espace. Les 9 notions : espace, lumière, couleur, matière, support, corps, temps, outil, forme.",
+        "explanationWrong": "Espace, lumière, couleur, matière, support, corps, temps, outil, forme : la perspective n'est pas dans la liste, elle relève de l'espace.",
+        "testTip": "9 notions, pas une de plus."
+      },
+      {
+        "type": "clickword",
+        "natureId": "ap_notions",
+        "prompt": "Clique sur la pratique qui produit une œuvre tridimensionnelle occupant un espace :",
+        "tokens": [
+          "Dessin",
+          "Installation",
+          "Photographie",
+          "Peinture"
+        ],
+        "correctIndex": 1,
+        "hint": "Cherche celle qui occupe l'espace réel.",
+        "explanationRight": "Bien vu ! Installation et performance occupent l'espace ou se déroulent en public.",
+        "explanationWrong": "Dessin, peinture et photographie restent sur un support plan ; l'installation occupe l'espace.",
+        "testTip": "Installation = espace occupé."
+      },
+      {
+        "type": "qcm",
+        "natureId": "ap_notions",
+        "prompt": "Dans La Forêt d'Eva Jospin (carton et bois), la notion la plus immédiatement en jeu est...",
+        "options": [
+          "La matière",
+          "Le corps",
+          "Le temps"
+        ],
+        "answer": 0,
+        "hint": "De quoi l'œuvre est-elle faite ?",
+        "explanationRight": "Exact ! Carton découpé et assemblé : la matière, sa texture et sa matérialité font l'effet de forêt.",
+        "explanationWrong": "Le corps et le temps peuvent être évoqués, mais le carton et le bois relèvent d'abord de la matière.",
+        "testTip": "Carton/bois = matière."
+      },
+      {
+        "type": "qcm",
+        "natureId": "ap_notions",
+        "prompt": "Le thème du semestre en arts plastiques est...",
+        "options": [
+          "L'art et la ville",
+          "L'art et la nature : la forêt",
+          "L'art et le corps"
+        ],
+        "answer": 1,
+        "hint": "Carnet, Land Art, école du dehors...",
+        "explanationRight": "Exact ! Tout le semestre tourne autour de la forêt.",
+        "explanationWrong": "Carnet en forêt, Land Art, Eva Jospin, Uccello : le thème est la forêt.",
+        "testTip": "Semestre = forêt."
+      },
+      {
+        "type": "ardoise",
+        "natureId": "ap_notions",
+        "title": "Ardoise — Les 9 notions",
+        "prompt": "Écris de mémoire les 9 notions fondamentales, puis pour trois d'entre elles, deux mots de leur champ lexical.",
+        "checklist": [
+          "ESPACE, LUMIÈRE, COULEUR, MATIÈRE, SUPPORT, CORPS, TEMPS, OUTIL, FORME",
+          "Forme : ligne, aplat, contour, cadre",
+          "Matière : texture, matérialité, relief",
+          "Couleur : nuances, dégradé, gamme chromatique"
+        ],
+        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Démarche de création réflexive et cycles",
+    "subtitle": "Projection, fabrication, recul, ajustement ; faire, parler, ouvrir",
+    "cards": [
+      {
+        "type": "memo",
+        "tag": "Mémo — Étape 2",
+        "title": "Créer en réfléchissant, transmettre par cycles",
+        "body": "• DÉMARCHE RÉFLEXIVE (4 phases qui peuvent se répéter) : 1. PROJECTION (première intention, croquis schématiques) → 2. FABRICATION (confrontation à la matière) → 3. RECUL (pause, observer, analyser) → 4. PHASE ÉVOLUTIVE (changer de direction, affiner, continuer). Logique de projet : Projection → Création → Ajustement(s) → Restitution. Les 3 grandes étapes à retenir : projeter, créer/fabriquer, prendre du recul et restituer.\n• TRANSMETTRE : FAIRE (produire), PARLER (verbaliser), OUVRIR (découvrir œuvres et lieux).\n• C1 exploration sensible sans maîtrise technique ; C2 premiers choix intentionnels + verbalisation centrale ; C3 approfondissement + rencontre avec les œuvres.",
+        "tip": "L'erreur et l'inattendu sont des ressources : après le recul, on ajuste."
+      },
+      {
+        "type": "qcm",
+        "natureId": "ap_demarche",
+        "prompt": "La première phase de la démarche réflexive est...",
+        "options": [
+          "La fabrication",
+          "La projection",
+          "La restitution"
+        ],
+        "answer": 1,
+        "hint": "Avant de fabriquer, on...",
+        "explanationRight": "Exact ! Projeter une première intention, souvent par des croquis schématiques.",
+        "explanationWrong": "On commence par projeter une intention, puis on fabrique, on prend du recul, on ajuste.",
+        "testTip": "Projection d'abord."
+      },
+      {
+        "type": "qcm",
+        "natureId": "ap_demarche",
+        "prompt": "La phase de recul consiste à...",
+        "options": [
+          "Exposer l'œuvre finie",
+          "Faire une pause pour observer et analyser ce qui se fait",
+          "Choisir les matériaux"
+        ],
+        "answer": 1,
+        "hint": "Recul = distance.",
+        "explanationRight": "Exact ! Observer, analyser, puis décider d'ajuster ou de continuer.",
+        "explanationWrong": "Le recul est un temps d'observation et d'analyse au cœur de la création, pas l'exposition finale.",
+        "testTip": "Recul = observer/analyser."
+      },
+      {
+        "type": "duel",
+        "natureId": "ap_cycles",
+        "word": "verbalisation",
+        "sentenceA": "En maternelle, les enfants décrivent collectivement : « j'ai appuyé fort », « ça coule ».",
+        "sentenceB": "Au cycle 2, la verbalisation est centrale : l'élève décrit sa production et ses intentions.",
+        "prompt": "Dans quelle phrase la verbalisation est-elle dite CENTRALE dans la progression ?",
+        "options": [
+          "Phrase A",
+          "Phrase B"
+        ],
+        "answer": 1,
+        "hint": "Cherche le cycle où parler devient un axe central.",
+        "explanationRight": "Exact ! Au cycle 2, premiers choix intentionnels et place centrale donnée à la verbalisation.",
+        "explanationWrong": "En C1 on met des mots simples, mais c'est au C2 que la verbalisation devient centrale.",
+        "testTip": "C2 = verbalisation centrale."
+      },
+      {
+        "type": "qcm",
+        "natureId": "ap_cycles",
+        "prompt": "Au cycle 1, l'entrée dans la pratique se fait par...",
+        "options": [
+          "La maîtrise technique",
+          "L'exploration sensible et l'expression personnelle",
+          "L'analyse d'œuvres de référence"
+        ],
+        "answer": 1,
+        "hint": "Maternelle : explorer d'abord.",
+        "explanationRight": "Exact ! Sans recherche de maîtrise technique : trace, matière, geste, supports variés.",
+        "explanationWrong": "La maîtrise technique n'est pas visée en C1 ; l'analyse d'œuvres s'articule surtout en C3.",
+        "testTip": "C1 = exploration sensible."
+      },
+      {
+        "type": "qcm",
+        "natureId": "ap_demarche",
+        "prompt": "Dans la logique de projet du cours, après la création vient...",
+        "options": [
+          "La projection",
+          "L'ajustement",
+          "Le choix du thème"
+        ],
+        "answer": 1,
+        "hint": "Projection → Création → ... → Restitution",
+        "explanationRight": "Exact ! Projection → Création → Ajustement(s) → Restitution.",
+        "explanationWrong": "L'ordre du cours : Projection, Création, Ajustement(s), Restitution.",
+        "testTip": "Ajuster avant de restituer."
+      },
+      {
+        "type": "ardoise",
+        "natureId": "ap_demarche",
+        "title": "Ardoise — Démarche et cycles",
+        "prompt": "Écris de mémoire les 4 phases de la démarche réflexive, les 3 axes de transmission et la progression C1/C2/C3 en une phrase chacun.",
+        "checklist": [
+          "Projection → fabrication → recul → phase évolutive (ajustement, restitution)",
+          "Faire, parler, ouvrir",
+          "C1 exploration sensible ; C2 choix intentionnels + verbalisation ; C3 approfondissement + rencontre avec les œuvres"
+        ],
+        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Carnet de croquis : observer, explorer",
+    "subtitle": "Delacroix, Laura Soto, imagination contre observation",
+    "cards": [
+      {
+        "type": "memo",
+        "tag": "Mémo — Étape 3",
+        "title": "Le carnet, entre forêt et classe",
+        "body": "• OBSERVER ET DESSINER : dessin d'observation, éducation du regard et de la main, allers-retours constants entre paysage et page ; formes ouvertes, lignes discontinues et hachurées, trait qui cherche ; nuances de gris. Référence : Delacroix, carnet de voyage en Afrique du Nord (1832).\n• DESSIN D'IMAGINATION : sans modèle direct, forêt idéalisée, formes fermées et nettes, lignes continues, couleurs.\n• EXPLORER ET EXPÉRIMENTER : matières prélevées (colle, agrafe, scotch), couleurs (complexité chromatique de la forêt, nuances de verts et de marrons), formes (pleines/évidées, empreintes positives/négatives). Référence : Laura Soto, Carnet de matières.",
+        "tip": "Le carnet n'est pas un cahier de beaux dessins : c'est un lieu de recherche et d'essais."
+      },
+      {
+        "type": "qcm",
+        "natureId": "ap_carnet",
+        "prompt": "Le dessin d'observation se caractérise par...",
+        "options": [
+          "Des formes fermées et des lignes nettes",
+          "Des allers-retours entre le paysage et la page, un trait qui cherche",
+          "Une forêt idéalisée sans modèle"
+        ],
+        "answer": 1,
+        "hint": "Observer, c'est regarder sans cesse.",
+        "explanationRight": "Exact ! Formes ouvertes, lignes discontinues, marge d'erreur assumée.",
+        "explanationWrong": "Formes fermées/nettes et forêt idéalisée relèvent du dessin d'imagination.",
+        "testTip": "Observation = allers-retours."
+      },
+      {
+        "type": "qcm",
+        "natureId": "ap_carnet",
+        "prompt": "Laura Soto est citée dans le cours pour...",
+        "options": [
+          "Spiral Jetty",
+          "Son Carnet de matières",
+          "La chasse de nuit"
+        ],
+        "answer": 1,
+        "hint": "Explorer les matières...",
+        "explanationRight": "Exact ! Son Carnet de matières illustre l'exploration des matières, couleurs et formes dans le carnet.",
+        "explanationWrong": "Spiral Jetty est de Smithson, La chasse de nuit d'Uccello. Laura Soto = Carnet de matières.",
+        "testTip": "Soto = matières."
+      },
+      {
+        "type": "clickword",
+        "natureId": "ap_carnet",
+        "prompt": "Clique sur le procédé d'exploration des matières dans le carnet :",
+        "tokens": [
+          "Empreinte d'éléments prélevés",
+          "Perspective atmosphérique",
+          "Clair-obscur",
+          "Sfumato"
+        ],
+        "correctIndex": 0,
+        "hint": "Matières de la forêt intégrées à la page.",
+        "explanationRight": "Bien vu ! Empreintes, collages, éléments prélevés collés/agrafés/scothés : explorer la matière.",
+        "explanationWrong": "Perspective, clair-obscur et sfumato relèvent du vocabulaire pictural, pas de l'exploration matérielle du carnet.",
+        "testTip": "Empreinte = matière."
+      },
+      {
+        "type": "qcm",
+        "natureId": "ap_carnet",
+        "prompt": "Delacroix est la référence du cours pour...",
+        "options": [
+          "Le Land Art",
+          "Le carnet de voyage et le dessin d'observation",
+          "La sculpture en carton"
+        ],
+        "answer": 1,
+        "hint": "1832, Afrique du Nord...",
+        "explanationRight": "Exact ! Son carnet de voyage de 1832 illustre observer et dessiner.",
+        "explanationWrong": "Le Land Art renvoie à Smithson/Goldsworthy, le carton à Eva Jospin.",
+        "testTip": "Delacroix = carnet d'observation."
+      },
+      {
+        "type": "qcm",
+        "natureId": "ap_carnet",
+        "prompt": "Rendre la complexité chromatique de la forêt, c'est travailler surtout...",
+        "options": [
+          "La couleur",
+          "Le support",
+          "Le temps"
+        ],
+        "answer": 0,
+        "hint": "Nuances de verts et de marrons...",
+        "explanationRight": "Exact ! Superpositions et mélanges de nuances : la couleur.",
+        "explanationWrong": "La complexité chromatique relève de la couleur.",
+        "testTip": "Chromatique = couleur."
+      },
+      {
+        "type": "ardoise",
+        "natureId": "ap_carnet",
+        "title": "Ardoise — Imagination contre observation",
+        "prompt": "Écris en deux colonnes les différences entre dessin d'imagination et dessin d'observation (modèle, formes, lignes, couleurs).",
+        "checklist": [
+          "Imagination : sans modèle, forêt idéalisée, formes fermées, lignes nettes, coloré",
+          "Observation : allers-retours, formes ouvertes, lignes discontinues, nuances de gris",
+          "Références : Delacroix (observer), Laura Soto (explorer les matières)"
+        ],
+        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Sortir du carnet : Land Art, volume, légende",
+    "subtitle": "Smithson, Goldsworthy, Eva Jospin, Uccello",
+    "cards": [
+      {
+        "type": "memo",
+        "tag": "Mémo — Étape 4",
+        "title": "Dessiner avec la matière, passer au volume, légender",
+        "body": "• SORTIR DU CARNET : dessiner avec la matière, procédés tournés vers la nature, questionner son intention.\n• LAND ART : œuvres in situ, matériaux naturels, souvent éphémères. Robert Smithson, Spiral Jetty, 1970 (Utah) ; Andy Goldsworthy, Feuilles de platane bordant les racines d'un platane, 2013 (Hampshire).\n• DU DESSIN AU VOLUME : du bi-dimensionnel au tri-dimensionnel, matérialité des matériaux, parole laissée à l'erreur et à l'inattendu.\n• LÉGENDE : artiste, titre en italique, date, critères techniques (médium, support, technique), dimensions (H x L x P), lieu de conservation. Eva Jospin, La Forêt, 2012, carton et bois, 250 x 360 cm, Musée de la chasse et de la nature, Paris. Paolo Uccello, La chasse de nuit, vers 1470, tempera sur bois, 65 x 165 cm, Ashmolean Museum, Oxford.",
+        "tip": "Le cartel est l'objet matériel ; la légende est le texte rédigé selon les règles."
+      },
+      {
+        "type": "qcm",
+        "natureId": "ap_landart",
+        "prompt": "La définition du Land Art à retenir est...",
+        "options": [
+          "Peindre des paysages en atelier",
+          "Créer in situ avec les matériaux de la nature, œuvre souvent éphémère",
+          "Sculpter uniquement la pierre"
+        ],
+        "answer": 1,
+        "hint": "In situ, matériaux naturels...",
+        "explanationRight": "Exact ! Le paysage est le support, les matériaux viennent du lieu.",
+        "explanationWrong": "Le Land Art se fait dans le lieu même, avec ses matériaux.",
+        "testTip": "Land Art = in situ."
+      },
+      {
+        "type": "qcm",
+        "natureId": "ap_landart",
+        "prompt": "Spiral Jetty (1970) est une œuvre de...",
+        "options": [
+          "Andy Goldsworthy",
+          "Robert Smithson",
+          "Eva Jospin"
+        ],
+        "answer": 1,
+        "hint": "Spirale monumentale dans un lac de l'Utah.",
+        "explanationRight": "Exact ! Robert Smithson, Spiral Jetty, 1970.",
+        "explanationWrong": "Goldsworthy = feuilles de platane (2013) ; Eva Jospin = La Forêt en carton (2012).",
+        "testTip": "Smithson = Spiral Jetty."
+      },
+      {
+        "type": "axes",
+        "natureId": "ap_legende",
+        "sentence": "Eva Jospin, La Forêt, 2012, carton et bois, 250 x 360 cm, Musée de la chasse et de la nature, Paris",
+        "prompt": "Analyse cette légende :",
+        "axes": [
+          {
+            "label": "« Carton et bois » indique...",
+            "options": [
+              "Les critères techniques",
+              "Les dimensions"
+            ],
+            "answer": 0
+          },
+          {
+            "label": "« 250 x 360 cm » indique...",
+            "options": [
+              "La date",
+              "Les dimensions"
+            ],
+            "answer": 1
+          }
+        ],
+        "hint": "Matériaux d'un côté, mesures de l'autre.",
+        "explanationRight": "Parfait ! Critères techniques (matériaux) puis dimensions, dans l'ordre de la légende.",
+        "explanationWrong": "Carton et bois = critères techniques ; 250 x 360 cm = dimensions.",
+        "testTip": "Technique puis dimensions."
+      },
+      {
+        "type": "qcm",
+        "natureId": "ap_legende",
+        "prompt": "Dans une légende, le titre de l'œuvre doit être...",
+        "options": [
+          "En gras",
+          "En italique, avec une majuscule initiale",
+          "Entre guillemets"
+        ],
+        "answer": 1,
+        "hint": "Règle typographique du cours.",
+        "explanationRight": "Exact ! Titre en italique, majuscule au début ; sans titre, on écrit « Sans titre ».",
+        "explanationWrong": "La règle : italique et majuscule initiale.",
+        "testTip": "Titre = italique."
+      },
+      {
+        "type": "qcm",
+        "natureId": "ap_legende",
+        "prompt": "La chasse de nuit de Paolo Uccello est réalisée...",
+        "options": [
+          "En carton et bois, en 2012",
+          "En tempera sur bois, vers 1470",
+          "En feuilles de platane, en 2013"
+        ],
+        "answer": 1,
+        "hint": "Renaissance, Ashmolean Museum.",
+        "explanationRight": "Exact ! Vers 1470, tempera sur bois, 65 x 165 cm, Oxford.",
+        "explanationWrong": "Carton/bois 2012 = Eva Jospin ; feuilles 2013 = Goldsworthy.",
+        "testTip": "Uccello = tempera, vers 1470."
+      },
+      {
+        "type": "ardoise",
+        "natureId": "ap_legende",
+        "title": "Ardoise — Légendes et Land Art",
+        "prompt": "Écris de mémoire l'ordre d'une légende d'œuvre, puis la légende complète de La Forêt d'Eva Jospin et la définition du Land Art avec un exemple.",
+        "checklist": [
+          "Artiste, titre italique, date, critères techniques, dimensions, lieu",
+          "Eva Jospin, La Forêt, 2012, carton et bois, 250 x 360 cm, Musée de la chasse et de la nature, Paris",
+          "Land Art : in situ, matériaux naturels, éphémère ; Smithson, Spiral Jetty, 1970"
+        ],
+        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+      }
+    ]
+  }
+];
+
+const EXAM_BANK_L2 = [
+  {
+    "natureId": "ap_notions",
+    "sentence": "Une forêt en carton découpé et assemblé, 250 x 360 cm.",
+    "target": "carton découpé",
+    "options": [
+      "Notion de couleur",
+      "Notion de matière",
+      "Notion de corps",
+      "Notion de temps"
+    ],
+    "answer": 1,
+    "hint": "De quoi est-ce fait ?",
+    "expRight": "La matière : texture et matérialité du carton.",
+    "expWrong": "Le carton relève de la matière.",
+    "testTip": "Matériau = matière."
+  },
+  {
+    "natureId": "ap_notions",
+    "sentence": "Nuances de verts et de marrons qui se superposent.",
+    "target": "Nuances",
+    "options": [
+      "Forme",
+      "Couleur",
+      "Support",
+      "Outil"
+    ],
+    "answer": 1,
+    "hint": "Chromatique.",
+    "expRight": "Lexique de la couleur.",
+    "expWrong": "Nuances et dégradés = couleur.",
+    "testTip": "Nuances = couleur."
+  },
+  {
+    "natureId": "ap_demarche",
+    "sentence": "Elle dessine d'abord des croquis schématiques de son intention.",
+    "target": "croquis schématiques",
+    "options": [
+      "Fabrication",
+      "Projection",
+      "Recul",
+      "Restitution"
+    ],
+    "answer": 1,
+    "hint": "Première phase.",
+    "expRight": "Phase de projection.",
+    "expWrong": "Projeter l'intention vient en premier.",
+    "testTip": "Croquis d'intention = projection."
+  },
+  {
+    "natureId": "ap_demarche",
+    "sentence": "Il s'éloigne, observe et analyse ce qui est en train de se faire.",
+    "target": "observe et analyse",
+    "options": [
+      "Projection",
+      "Fabrication",
+      "Recul",
+      "Restitution"
+    ],
+    "answer": 2,
+    "hint": "Pause d'observation.",
+    "expRight": "Phase de recul.",
+    "expWrong": "Observer/analyser = recul.",
+    "testTip": "Recul = pause analyse."
+  },
+  {
+    "natureId": "ap_cycles",
+    "sentence": "En maternelle, peindre avec les mains sur de grands supports, sans maîtrise technique visée.",
+    "target": "maternelle",
+    "options": [
+      "Cycle 1",
+      "Cycle 2",
+      "Cycle 3",
+      "Collège"
+    ],
+    "answer": 0,
+    "hint": "Exploration sensible.",
+    "expRight": "Cycle 1 : exploration sensible et expression personnelle.",
+    "expWrong": "C'est la définition du cycle 1.",
+    "testTip": "C1 = explorer."
+  },
+  {
+    "natureId": "ap_cycles",
+    "sentence": "Premiers choix plastiques intentionnels, verbalisation centrale.",
+    "target": "verbalisation centrale",
+    "options": [
+      "Cycle 1",
+      "Cycle 2",
+      "Cycle 3",
+      "Lycée"
+    ],
+    "answer": 1,
+    "hint": "CP-CE2.",
+    "expRight": "Cycle 2.",
+    "expWrong": "La verbalisation centrale caractérise le C2.",
+    "testTip": "C2 = verbaliser."
+  },
+  {
+    "natureId": "ap_carnet",
+    "sentence": "Allers-retours constants entre le paysage et la page du carnet.",
+    "target": "Allers-retours",
+    "options": [
+      "Dessin d'imagination",
+      "Dessin d'observation",
+      "Land Art",
+      "Installation"
+    ],
+    "answer": 1,
+    "hint": "Regarder sans cesse.",
+    "expRight": "Dessin d'observation.",
+    "expWrong": "C'est la démarche d'observation.",
+    "testTip": "Allers-retours = observer."
+  },
+  {
+    "natureId": "ap_carnet",
+    "sentence": "Carnet de matières de Laura Soto.",
+    "target": "matières",
+    "options": [
+      "Smithson",
+      "Laura Soto",
+      "Uccello",
+      "Delacroix"
+    ],
+    "answer": 1,
+    "hint": "Explorer les matières.",
+    "expRight": "Laura Soto illustre l'exploration des matières dans le carnet.",
+    "expWrong": "Soto = Carnet de matières.",
+    "testTip": "Soto = matières."
+  },
+  {
+    "natureId": "ap_landart",
+    "sentence": "Feuilles de platane disposées autour des racines, œuvre éphémère.",
+    "target": "éphémère",
+    "options": [
+      "Peinture de paysage",
+      "Land Art",
+      "Nature morte",
+      "Portrait"
+    ],
+    "answer": 1,
+    "hint": "In situ, matériaux naturels.",
+    "expRight": "Land Art, Andy Goldsworthy, 2013.",
+    "expWrong": "In situ + naturel + éphémère = Land Art.",
+    "testTip": "Land Art."
+  },
+  {
+    "natureId": "ap_landart",
+    "sentence": "Spiral Jetty, 1970, Utah.",
+    "target": "Spiral Jetty",
+    "options": [
+      "Goldsworthy",
+      "Smithson",
+      "Jospin",
+      "Uccello"
+    ],
+    "answer": 1,
+    "hint": "Spirale monumentale.",
+    "expRight": "Robert Smithson.",
+    "expWrong": "Spiral Jetty est de Smithson.",
+    "testTip": "Smithson."
+  },
+  {
+    "natureId": "ap_legende",
+    "sentence": "Paolo Uccello, La chasse de nuit, vers 1470, tempera sur bois, 65 x 165 cm, Oxford.",
+    "target": "tempera sur bois",
+    "options": [
+      "Dimensions",
+      "Critères techniques",
+      "Lieu de conservation",
+      "Date"
+    ],
+    "answer": 1,
+    "hint": "Médium et support.",
+    "expRight": "Critères techniques : médium tempera, support bois.",
+    "expWrong": "Tempera sur bois = technique.",
+    "testTip": "Technique."
+  },
+  {
+    "natureId": "ap_legende",
+    "sentence": "Le cartel est...",
+    "target": "cartel",
+    "options": [
+      "Le texte de la légende",
+      "L'objet matériel qui porte la légende",
+      "Le titre en italique",
+      "Le lieu de conservation"
+    ],
+    "answer": 1,
+    "hint": "Plaque ou étiquette.",
+    "expRight": "Le cartel est l'objet matériel à côté de l'œuvre.",
+    "expWrong": "Cartel ≠ légende.",
+    "testTip": "Cartel = objet."
+  },
+  {
+    "natureId": "ap_notions",
+    "sentence": "Plastikos signifie...",
+    "target": "Plastikos",
+    "options": [
+      "Peinture",
+      "Art de modeler",
+      "Photographie",
+      "Musique"
+    ],
+    "answer": 1,
+    "hint": "Grec ancien.",
+    "expRight": "Qui concerne l'art de modeler.",
+    "expWrong": "Plastikos = modeler.",
+    "testTip": "Modeler."
+  },
+  {
+    "natureId": "ap_demarche",
+    "sentence": "Faire, parler, ouvrir sont...",
+    "target": "Faire, parler, ouvrir",
+    "options": [
+      "Les phases de création",
+      "Les axes de transmission",
+      "Les cycles",
+      "Les notions"
+    ],
+    "answer": 1,
+    "hint": "Transmettre.",
+    "expRight": "Les trois axes de transmission des arts plastiques.",
+    "expWrong": "Faire/parler/ouvrir = transmettre.",
+    "testTip": "Transmettre."
+  },
+  {
+    "natureId": "ap_cycles",
+    "sentence": "Approfondissement de la pratique et de la réflexion, rencontre avec les œuvres.",
+    "target": "rencontre avec les œuvres",
+    "options": [
+      "Cycle 1",
+      "Cycle 2",
+      "Cycle 3",
+      "Maternelle"
+    ],
+    "answer": 2,
+    "hint": "CM1-CM2-6e.",
+    "expRight": "Cycle 3.",
+    "expWrong": "C'est la progression du cycle 3.",
+    "testTip": "C3 = approfondir."
+  },
+  {
+    "natureId": "ap_landart",
+    "sentence": "Passer du bi-dimensionnel au tri-dimensionnel, c'est...",
+    "target": "tri-dimensionnel",
+    "options": [
+      "Dessiner",
+      "Passer au volume",
+      "Légender",
+      "Observer"
+    ],
+    "answer": 1,
+    "hint": "2D → 3D.",
+    "expRight": "Du dessin au volume.",
+    "expWrong": "Volume = 3D.",
+    "testTip": "Volume."
+  }
+];
+
+const EXAM_BANK_L2_S2 = [
+  {
+    "natureId": "ap_notions",
+    "sentence": "Ligne, aplat, contour, cadre relèvent de la notion de...",
+    "target": "contour",
+    "options": [
+      "Couleur",
+      "Forme",
+      "Matière",
+      "Temps"
+    ],
+    "answer": 1,
+    "hint": "Lexique du cours.",
+    "expRight": "Notion de forme.",
+    "expWrong": "Contour = forme.",
+    "testTip": "Forme."
+  },
+  {
+    "natureId": "ap_demarche",
+    "sentence": "Après le recul, elle change de direction et affine son travail.",
+    "target": "change de direction",
+    "options": [
+      "Projection",
+      "Phase évolutive",
+      "Restitution",
+      "Observation"
+    ],
+    "answer": 1,
+    "hint": "Ajuster.",
+    "expRight": "Phase évolutive : ajuster, affiner, continuer.",
+    "expWrong": "Changer de direction = phase évolutive.",
+    "testTip": "Évolutive."
+  },
+  {
+    "natureId": "ap_carnet",
+    "sentence": "Forêt idéalisée, arbres bien rangés, formes fermées et nettes, sans modèle.",
+    "target": "sans modèle",
+    "options": [
+      "Dessin d'observation",
+      "Dessin d'imagination",
+      "Land Art",
+      "Volume"
+    ],
+    "answer": 1,
+    "hint": "Souvenirs et émotions.",
+    "expRight": "Dessin d'imagination.",
+    "expWrong": "Sans modèle direct = imagination.",
+    "testTip": "Imagination."
+  },
+  {
+    "natureId": "ap_carnet",
+    "sentence": "Delacroix, carnet de voyage en Afrique du Nord, 1832.",
+    "target": "carnet de voyage",
+    "options": [
+      "Land Art",
+      "Observer et dessiner",
+      "Sculpture carton",
+      "Performance"
+    ],
+    "answer": 1,
+    "hint": "Référence du carnet.",
+    "expRight": "Observer et dessiner.",
+    "expWrong": "Delacroix illustre le carnet d'observation.",
+    "testTip": "Delacroix."
+  },
+  {
+    "natureId": "ap_landart",
+    "sentence": "Andy Goldsworthy, feuilles de platane, 2013, Hampshire.",
+    "target": "feuilles de platane",
+    "options": [
+      "Spiral Jetty",
+      "Land Art",
+      "Tempera sur bois",
+      "Carnet de matières"
+    ],
+    "answer": 1,
+    "hint": "Matériaux naturels in situ.",
+    "expRight": "Land Art.",
+    "expWrong": "Goldsworthy = Land Art éphémère.",
+    "testTip": "Goldsworthy."
+  },
+  {
+    "natureId": "ap_legende",
+    "sentence": "Dans une légende, après l'artiste vient...",
+    "target": "légende",
+    "options": [
+      "Les dimensions",
+      "Le titre en italique",
+      "Le lieu",
+      "La technique"
+    ],
+    "answer": 1,
+    "hint": "Ordre du cours.",
+    "expRight": "Artiste, titre, date, technique, dimensions, lieu.",
+    "expWrong": "Le titre suit l'artiste.",
+    "testTip": "Ordre légende."
+  },
+  {
+    "natureId": "ap_legende",
+    "sentence": "Eva Jospin, La Forêt, 2012. Le lieu de conservation est...",
+    "target": "La Forêt",
+    "options": [
+      "Ashmolean Museum, Oxford",
+      "Musée de la chasse et de la nature, Paris",
+      "Utah",
+      "Hampshire"
+    ],
+    "answer": 1,
+    "hint": "Carton et bois, Paris.",
+    "expRight": "Musée de la chasse et de la nature, Paris.",
+    "expWrong": "Oxford = Uccello.",
+    "testTip": "Jospin = Paris."
+  },
+  {
+    "natureId": "ap_notions",
+    "sentence": "Le thème du semestre est...",
+    "target": "thème",
+    "options": [
+      "La ville",
+      "L'art et la nature : la forêt",
+      "Le portrait",
+      "La mer"
+    ],
+    "answer": 1,
+    "hint": "Tout le semestre.",
+    "expRight": "L'art et la nature : la forêt.",
+    "expWrong": "Thème = forêt.",
+    "testTip": "Forêt."
+  },
+  {
+    "natureId": "ap_cycles",
+    "sentence": "Modeler une matière malléable sans consigne de résultat, en maternelle.",
+    "target": "sans consigne de résultat",
+    "options": [
+      "Cycle 3",
+      "Cycle 1",
+      "Cycle 2",
+      "Évaluation"
+    ],
+    "answer": 1,
+    "hint": "Exploration libre.",
+    "expRight": "Cycle 1.",
+    "expWrong": "Sans résultat visé = C1.",
+    "testTip": "C1."
+  },
+  {
+    "natureId": "ap_demarche",
+    "sentence": "Projection → Création → Ajustement → Restitution : c'est...",
+    "target": "Restitution",
+    "options": [
+      "Les 9 notions",
+      "La logique de projet artistique",
+      "Les cycles",
+      "Le Land Art"
+    ],
+    "answer": 1,
+    "hint": "Du dessin au volume.",
+    "expRight": "Logique de projet du cours.",
+    "expWrong": "Projet artistique.",
+    "testTip": "Projet."
+  },
+  {
+    "natureId": "ap_carnet",
+    "sentence": "Empreinte négative, forme évidée, empreinte positive : on explore...",
+    "target": "empreinte",
+    "options": [
+      "Les formes",
+      "Les époques",
+      "Les tessitures",
+      "Les domaines"
+    ],
+    "answer": 0,
+    "hint": "Pleine/évidée.",
+    "expRight": "Explorer les formes dans le carnet.",
+    "expWrong": "Empreintes = formes.",
+    "testTip": "Formes."
+  },
+  {
+    "natureId": "ap_notions",
+    "sentence": "Installation et performance sont des pratiques qui...",
+    "target": "Installation",
+    "options": [
+      "Restent sur papier",
+      "Occupent un espace ou se déroulent en public",
+      "Sont toujours éphémères",
+      "Relèvent de la musique"
+    ],
+    "answer": 1,
+    "hint": "Espace réel.",
+    "expRight": "Œuvres tridimensionnelles ou actions en public.",
+    "expWrong": "Installation = espace occupé.",
+    "testTip": "Espace."
+  }
+];
+
+const PHRASES_SHEETS = [
+  {
+    "id": "hida_periodes",
+    "name": "Les 5 périodes",
+    "shortName": "Périodes",
+    "category": "type",
+    "summary": "Préhistoire et Antiquité gallo-romaine, Moyen Âge, Temps modernes, XIXe, XXe et XXIe siècles.",
+    "pitfalls": "La liste d'œuvres de 2008 organise 6 domaines x 5 périodes, mais elle n'est pas exhaustive : on peut choisir des œuvres hors liste.",
+    "items": [
+      {
+        "title": "Préhistoire / Antiquité gallo-romaine",
+        "desc": "Avant l'écriture ; Gaulois, romanisation, christianisation",
+        "words": "Chauvet 36 000 ans BP, Lascaux, portraits du Fayoum",
+        "example": "Grotte Chauvet, Ebih-Il vers 2400-2250 av. J.-C."
+      },
+      {
+        "title": "Moyen Âge (476-1492)",
+        "desc": "Royaume de France, Église, croisades, guerre de Cent Ans",
+        "words": "art roman, Vézelay 1120-1140",
+        "example": "Nef et tympan de Sainte-Marie-Madeleine de Vézelay"
+      },
+      {
+        "title": "Temps modernes (1492-1789)",
+        "desc": "Découvertes, Renaissance, Louis XIV, Lumières",
+        "words": "humanisme, perspective, sfumato, classicisme, baroque",
+        "example": "Léonard de Vinci, La Joconde, 1503-1506"
+      },
+      {
+        "title": "XIXe puis XXe-XXIe",
+        "desc": "Révolutions, industrie, démocratie ; guerres mondiales, consommation, Europe",
+        "words": "romantisme, impressionnisme, abstraction, dripping",
+        "example": "Monet, La gare Saint-Lazare, 1877 ; Pollock, 1948"
+      }
+    ]
+  },
+  {
+    "id": "hida_domaines",
+    "name": "Les 6 domaines",
+    "shortName": "Domaines",
+    "category": "type",
+    "summary": "Espace, langage, quotidien, son, spectacle vivant, visuel : l'histoire des arts depuis 2008 à l'école.",
+    "pitfalls": "Ne réduis pas l'histoire des arts à la peinture : architecture, littérature, musique, danse, cinéma en font partie.",
+    "items": [
+      {
+        "title": "Arts de l'espace",
+        "desc": "Architecture et jardins",
+        "words": "MUCEM de Ricciotti, 2013",
+        "example": "Architecture contemporaine"
+      },
+      {
+        "title": "Arts du langage / du quotidien",
+        "desc": "Littérature, récit, poésie / objets d'art, mobilier, bijoux",
+        "words": "roman, poésie, design",
+        "example": "Domaines à croiser sur la frise"
+      },
+      {
+        "title": "Arts du son / du spectacle vivant",
+        "desc": "Musique instrumentale et vocale / théâtre, danse, cirque",
+        "words": "Pina Bausch, Le Sacre du printemps, 1975",
+        "example": "Danse contemporaine"
+      },
+      {
+        "title": "Arts du visuel",
+        "desc": "Arts plastiques, cinéma, photographie, arts numériques",
+        "words": "Monet, Giacometti, Gus Van Sant, Gerry, 2002",
+        "example": "Diversité des médias"
+      }
+    ]
+  },
+  {
+    "id": "hida_courants",
+    "name": "Courants et contexte",
+    "shortName": "Courants",
+    "category": "type",
+    "summary": "Renaissance, maniérisme, baroque, classicisme, rococo, romantisme, réalisme, impressionnisme, abstraction.",
+    "pitfalls": "Classicisme (ordre, raison, perfection, Louis XIV) contre baroque (exubérance) ; romantisme en opposition au classicisme.",
+    "items": [
+      {
+        "title": "Renaissance",
+        "desc": "Humanisme, perspective géométrique et atmosphérique, sfumato",
+        "words": "portrait, paysage, genres picturaux",
+        "example": "La Joconde, 1503-1506"
+      },
+      {
+        "title": "Classicisme",
+        "desc": "Italie fin XVIe (Carrache), France sous Louis XIV ; ordre, raison, perfection",
+        "words": "Poussin, Le Brun, Racine, Molière",
+        "example": "Poussin, Les Bergers d'Arcadie, 1637-1638"
+      },
+      {
+        "title": "Romantisme",
+        "desc": "XIXe, sentiment, sublime, opposition au classicisme",
+        "words": "Géricault, Delacroix, Friedrich",
+        "example": "Delacroix, La Liberté guidant le peuple, 1830"
+      },
+      {
+        "title": "XXe siècle",
+        "desc": "Abstraction, expressionnisme abstrait, dripping, all-over, performance",
+        "words": "Pollock, gestuelle, processus, corps",
+        "example": "Pollock, Peinture, 1948"
+      }
+    ]
+  },
+  {
+    "id": "hida_oeuvres",
+    "name": "Œuvres et artistes du cours",
+    "shortName": "Œuvres",
+    "category": "forme",
+    "summary": "Cattelan, Matisse, Monet, Chauvet, Vézelay, Vinci, Poussin, Friedrich, Géricault, Delacroix, Pollock, Warhol, Probst.",
+    "pitfalls": "Associe chaque œuvre à sa période et à un terme de lexique : c'est exactement le travail demandé entre les deux cours.",
+    "items": [
+      {
+        "title": "Préhistoire à Moyen Âge",
+        "desc": "Chauvet, Lascaux, Fayoum, Vézelay",
+        "words": "grotte ornée, encaustique, art roman",
+        "example": "Portraits du Fayoum, Ier-IIIe siècle, échelle 1"
+      },
+      {
+        "title": "Renaissance au classicisme",
+        "desc": "Vinci, Poussin",
+        "words": "sfumato, hiérarchie des genres (1667)",
+        "example": "Peinture d'histoire > portrait > scène de genre > paysage > nature morte"
+      },
+      {
+        "title": "XIXe siècle",
+        "desc": "Friedrich, Géricault, Delacroix, Monet",
+        "words": "sublime, allégorie, touche picturale",
+        "example": "Le Radeau de la Méduse, 1818-1819"
+      },
+      {
+        "title": "XXe-XXIe",
+        "desc": "Matisse, Pollock, Warhol, Cattelan, Probst, Cahun",
+        "words": "papiers découpés, dripping, sérigraphie, photographie",
+        "example": "Matisse, La Gerbe et L'Escargot, 1953"
+      }
+    ]
+  },
+  {
+    "id": "hida_rencontre",
+    "name": "Rencontre avec les œuvres",
+    "shortName": "Rencontre",
+    "category": "forme",
+    "summary": "Décrire (formel et iconographique), référencer, s'informer, interpréter, juger : la lecture d'œuvre en 5 temps.",
+    "pitfalls": "L'interprétation ne doit pas arriver d'emblée : elle découle de la description, des références et des informations.",
+    "items": [
+      {
+        "title": "3 piliers",
+        "desc": "Fréquentation des œuvres, pratique artistique, acquisition de connaissances",
+        "words": "expositions, musées, cinéma, spectacle vivant",
+        "example": "Créer les conditions de l'expérience esthétique"
+      },
+      {
+        "title": "Décrire",
+        "desc": "Éléments formels et iconographiques, du général au particulier",
+        "words": "médias, supports, techniques, composition, échelle, matière, lumière, couleurs",
+        "example": "Décrire comme à quelqu'un qui ne peut pas voir"
+      },
+      {
+        "title": "Références et informations",
+        "desc": "Ce que cela évoque ; artiste, date, titre, contexte",
+        "words": "social, culturel, géographique, historique, politique",
+        "example": "Contextualiser la rencontre : reproduction, musée, extérieur"
+      },
+      {
+        "title": "Interpréter et juger",
+        "desc": "Interprétation déductive et argumentée, puis avis critique",
+        "words": "émotion et raison, jugement de goût",
+        "example": "Le sensible : percevoir par les sens, esthétique"
+      }
+    ]
+  },
+  {
+    "id": "hida_vocabulaire",
+    "name": "Vocabulaire de l'histoire des arts",
+    "shortName": "Vocabulaire",
+    "category": "forme",
+    "summary": "Esthétique, sensible, sfumato, perspective, allégorie, sublime, touche, composition pyramidale, dripping, all-over.",
+    "pitfalls": "Allégorie = personnification d'une idée abstraite avec des attributs symboliques (La Liberté de Delacroix).",
+    "items": [
+      {
+        "title": "Esthétique / sensible",
+        "desc": "Du grec aisthètikos : percevoir par les sens ; étude du beau",
+        "words": "émotion et raison, perception sensorielle",
+        "example": "Donner un sens, une direction"
+      },
+      {
+        "title": "Renaissance",
+        "desc": "Perspective, sfumato, humanisme, genres picturaux",
+        "words": "ligne d'horizon, point de vue, représentation",
+        "example": "Figuratif contre abstrait"
+      },
+      {
+        "title": "XIXe",
+        "desc": "Allégorie, sublime, touche picturale, composition pyramidale",
+        "words": "projection, identification",
+        "example": "Delacroix, Friedrich"
+      },
+      {
+        "title": "XXe",
+        "desc": "Abstraction, dripping, all-over, gestuelle, processus, performance",
+        "words": "non figuratif, art concret, constructivisme",
+        "example": "Pollock"
+      }
+    ]
+  }
+];
+
+const PHRASES_PITFALLS_MEMO = [
+  {
+    "word": "6 domaines / 5 périodes",
+    "caseA": "6 domaines : espace, langage, quotidien, son, spectacle vivant, visuel",
+    "caseB": "5 périodes : préhistoire-antiquité, Moyen Âge, Temps modernes, XIXe, XXe-XXIe"
+  },
+  {
+    "word": "formel / iconographique",
+    "caseA": "Formel : médias, composition, matière, lumière, couleurs",
+    "caseB": "Iconographique : éléments reconnus et nommés (un homme, un arbre...)"
+  },
+  {
+    "word": "classicisme / baroque",
+    "caseA": "Classicisme : ordre, raison, perfection, Louis XIV, Poussin",
+    "caseB": "Baroque : exubérance des formes, écart avec la rigueur"
+  },
+  {
+    "word": "romantisme / classicisme",
+    "caseA": "Romantisme : sentiment, sublime, intimité, couleur (Baudelaire)",
+    "caseB": "En opposition au classicisme des XVIIe-XVIIIe siècles"
+  },
+  {
+    "word": "interpréter / décrire",
+    "caseA": "Décrire d'abord : ce que je perçois, factuel",
+    "caseB": "Interpréter ensuite : déductif, argumenté, jamais d'emblée"
+  },
+  {
+    "word": "liste de 2008",
+    "caseA": "Repères 6 domaines x 5 périodes, liste d'exemples",
+    "caseB": "Non exhaustive : liberté de choisir hors liste"
+  }
+];
+
+const PHRASES_STEPS_DATA = [
+  {
+    "id": 1,
+    "title": "Périodes et domaines : les repères",
+    "subtitle": "6 domaines, 5 périodes, diversité de l'histoire des arts",
+    "cards": [
+      {
+        "type": "memo",
+        "tag": "Mémo — Étape 1",
+        "title": "Depuis 2008 à l'école : 6 domaines, 5 périodes",
+        "body": "• 6 DOMAINES : arts de l'espace (architecture, jardins), du langage (littérature, poésie), du quotidien (objets d'art, mobilier, bijoux), du son (musique), du spectacle vivant (théâtre, danse, cirque), du visuel (arts plastiques, cinéma, photographie, numérique).\n• 5 PÉRIODES : préhistoire et Antiquité gallo-romaine ; Moyen Âge (476-1492) ; Temps modernes (1492-1789) ; XIXe siècle ; XXe et XXIe siècles.\n• DIVERSITÉ : techniques, domaines, esthétiques, cultures, géographies, périodes, contextes. Exemples du cours : grotte Chauvet (36 000 ans BP), Ebih-Il (vers 2400-2250 av. J.-C.), Monet, MUCEM de Ricciotti (2013), Pina Bausch (1975).\n• La liste d'œuvres de 2008 donne des repères, elle n'est pas exhaustive.",
+        "tip": "Objectif du cours : repères culturels, lexique spécifique, méthodologie de lecture des œuvres, fréquentation des œuvres."
+      },
+      {
+        "type": "qcm",
+        "natureId": "hida_domaines",
+        "prompt": "Combien de domaines organise l'histoire des arts à l'école depuis 2008 ?",
+        "options": [
+          "5",
+          "6",
+          "9"
+        ],
+        "answer": 1,
+        "hint": "Espace, langage, quotidien, son, spectacle, visuel...",
+        "explanationRight": "Exact ! 6 domaines, et 5 périodes.",
+        "explanationWrong": "6 domaines, 5 périodes : ne les inverse pas.",
+        "testTip": "6 domaines, 5 périodes."
+      },
+      {
+        "type": "qcm",
+        "natureId": "hida_periodes",
+        "prompt": "La grotte Chauvet (36 000 ans BP) relève de la période...",
+        "options": [
+          "Moyen Âge",
+          "Préhistoire",
+          "Temps modernes"
+        ],
+        "answer": 1,
+        "hint": "Avant l'écriture.",
+        "explanationRight": "Exact ! Préhistoire, paléolithique supérieur, comme Lascaux et Altamira.",
+        "explanationWrong": "Chauvet est préhistorique, bien avant le Moyen Âge.",
+        "testTip": "Chauvet = préhistoire."
+      },
+      {
+        "type": "axes",
+        "natureId": "hida_periodes",
+        "sentence": "Monet, La gare Saint-Lazare, 1877 ; Vézelay, basilique romane, 1120-1140",
+        "prompt": "Place chaque œuvre dans sa période :",
+        "axes": [
+          {
+            "label": "La gare Saint-Lazare, 1877",
+            "options": [
+              "XIXe siècle",
+              "Temps modernes"
+            ],
+            "answer": 0
+          },
+          {
+            "label": "Vézelay, 1120-1140",
+            "options": [
+              "Moyen Âge",
+              "Préhistoire"
+            ],
+            "answer": 0
+          }
+        ],
+        "hint": "1877 et 1120 : deux siècles très différents.",
+        "explanationRight": "Parfait ! Monet au XIXe, l'art roman de Vézelay au Moyen Âge.",
+        "explanationWrong": "1877 = XIXe ; 1120-1140 = Moyen Âge roman.",
+        "testTip": "Dates = périodes."
+      },
+      {
+        "type": "qcm",
+        "natureId": "hida_domaines",
+        "prompt": "Le MUCEM de Rudi Ricciotti (2013) relève des arts...",
+        "options": [
+          "Du son",
+          "De l'espace",
+          "Du langage"
+        ],
+        "answer": 1,
+        "hint": "C'est un bâtiment.",
+        "explanationRight": "Exact ! Architecture = arts de l'espace.",
+        "explanationWrong": "Architecture et jardins = arts de l'espace.",
+        "testTip": "Architecture = espace."
+      },
+      {
+        "type": "clickword",
+        "natureId": "hida_domaines",
+        "prompt": "Clique sur le domaine du spectacle vivant :",
+        "tokens": [
+          "Architecture",
+          "Danse",
+          "Mobilier",
+          "Poésie"
+        ],
+        "correctIndex": 1,
+        "hint": "Théâtre, danse, cirque...",
+        "explanationRight": "Bien vu ! Danse, théâtre, cirque = spectacle vivant (Pina Bausch).",
+        "explanationWrong": "Architecture = espace, mobilier = quotidien, poésie = langage.",
+        "testTip": "Danse = spectacle vivant."
+      },
+      {
+        "type": "ardoise",
+        "natureId": "hida_periodes",
+        "title": "Ardoise — Domaines et périodes",
+        "prompt": "Écris de mémoire les 6 domaines et les 5 périodes, avec un exemple d'œuvre du cours par période.",
+        "checklist": [
+          "Espace, langage, quotidien, son, spectacle vivant, visuel",
+          "Préhistoire-Antiquité, Moyen Âge, Temps modernes, XIXe, XXe-XXIe",
+          "Chauvet ; Vézelay ; La Joconde ; Monet ; Pollock"
+        ],
+        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Courants et contexte : Renaissance au romantisme",
+    "subtitle": "Humanisme, classicisme, baroque, romantisme, impressionnisme",
+    "cards": [
+      {
+        "type": "memo",
+        "tag": "Mémo — Étape 2",
+        "title": "Des courants à replacer dans leur contexte",
+        "body": "• RENAISSANCE : humanisme, perspective géométrique et atmosphérique, sfumato, portrait et paysage, genres picturaux. Vinci, La Joconde, 1503-1506. Hiérarchie des genres (Académie, 1667) : peinture d'histoire > portrait > scène de genre > paysage > nature morte.\n• MANIÉRISME (dès 1520, figures allongées, El Greco), BAROQUE (exubérance), CLASSICISME (Italie fin XVIe, Carrache ; France sous Louis XIV ; ordre, raison, perfection ; Poussin, Le Brun, Racine, Molière), ROCOCO puis NÉO-CLASSICISME (retour à l'Antiquité, épure).\n• XIXe : romantisme (Géricault, Delacroix, Friedrich ; sublime, allégorie), réalisme, naturalisme, impressionnisme (Monet), post-impressionnisme, symbolisme.",
+        "tip": "Baudelaire : le romantisme est « dans la manière de sentir », intimité, spiritualité, couleur, aspiration vers l'infini."
+      },
+      {
+        "type": "qcm",
+        "natureId": "hida_courants",
+        "prompt": "Le classicisme français s'épanouit sous le règne de...",
+        "options": [
+          "Louis XIV",
+          "Napoléon",
+          "Charles X"
+        ],
+        "answer": 0,
+        "hint": "Poussin, Racine, Molière...",
+        "explanationRight": "Exact ! Ordre, raison et quête de perfection sous Louis XIV.",
+        "explanationWrong": "Le classicisme français est associé à Louis XIV.",
+        "testTip": "Louis XIV = classicisme."
+      },
+      {
+        "type": "qcm",
+        "natureId": "hida_courants",
+        "prompt": "Le sfumato est une technique associée à...",
+        "options": [
+          "Pollock",
+          "Léonard de Vinci",
+          "Monet"
+        ],
+        "answer": 1,
+        "hint": "La Joconde, contours fondus.",
+        "explanationRight": "Exact ! Sfumato, perspective, humanisme : la Renaissance de Vinci.",
+        "explanationWrong": "Le sfumato est renaissant, chez Vinci.",
+        "testTip": "Sfumato = Vinci."
+      },
+      {
+        "type": "duel",
+        "natureId": "hida_courants",
+        "word": "ordre",
+        "sentenceA": "Composition équilibrée, dessin juste, sujets moraux : Poussin, Les Bergers d'Arcadie.",
+        "sentenceB": "Formes exubérantes qui s'écartent de la rigueur de la Renaissance.",
+        "prompt": "Dans quelle phrase reconnaît-on le CLASSICISME ?",
+        "options": [
+          "Phrase A",
+          "Phrase B"
+        ],
+        "answer": 0,
+        "hint": "Ordre, raison, perfection...",
+        "explanationRight": "Exact ! Poussin incarne le classicisme : formes parfaites, composition équilibrée.",
+        "explanationWrong": "L'exubérance décrit le baroque, contemporain et opposé en esprit.",
+        "testTip": "Classicisme = ordre."
+      },
+      {
+        "type": "qcm",
+        "natureId": "hida_courants",
+        "prompt": "La Liberté guidant le peuple de Delacroix (1830) est une...",
+        "options": [
+          "Nature morte",
+          "Allégorie",
+          "Scène de genre"
+        ],
+        "answer": 1,
+        "hint": "Personnification d'une idée abstraite.",
+        "explanationRight": "Exact ! La Liberté personnifiée, attributs symboliques : allégorie, au cœur du romantisme.",
+        "explanationWrong": "C'est une allégorie romantique, liée aux Trois Glorieuses.",
+        "testTip": "Liberté = allégorie."
+      },
+      {
+        "type": "qcm",
+        "natureId": "hida_courants",
+        "prompt": "Le Radeau de la Méduse (1818-1819) de Géricault est une œuvre pionnière du...",
+        "options": [
+          "Classicisme",
+          "Romantisme",
+          "Impressionnisme"
+        ],
+        "answer": 1,
+        "hint": "Début XIXe, drame et sentiment.",
+        "explanationRight": "Exact ! Pionnière du romantisme français.",
+        "explanationWrong": "Géricault ouvre la voie au romantisme.",
+        "testTip": "Géricault = romantisme."
+      },
+      {
+        "type": "ardoise",
+        "natureId": "hida_courants",
+        "title": "Ardoise — Courants",
+        "prompt": "Écris la frise des courants du cours dans l'ordre, avec un artiste ou une œuvre pour chacun.",
+        "checklist": [
+          "Renaissance (Vinci), maniérisme (El Greco), baroque, classicisme (Poussin), rococo, néo-classicisme",
+          "Romantisme (Delacroix), réalisme, impressionnisme (Monet), symbolisme",
+          "Mots-clés : humanisme, ordre/raison, sublime/allégorie, touche"
+        ],
+        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Œuvres et artistes du cours",
+    "subtitle": "De Chauvet à Pollock, en passant par Matisse et Warhol",
+    "cards": [
+      {
+        "type": "memo",
+        "tag": "Mémo — Étape 3",
+        "title": "Les œuvres vues dans les deux cours",
+        "body": "• PRÉHISTOIRE-ANTIQUITÉ : Chauvet (36 000 BP), Lascaux scène du puits (22 000 BP), Altamira, Cosquer ; portraits du Fayoum (Ier-IIIe s., encaustique, échelle 1) ; Ebih-Il (Louvre).\n• MOYEN ÂGE : Vézelay, art roman (1120-1140).\n• TEMPS MODERNES : Vinci, La Joconde (1503-1506) ; Poussin, Les Bergers d'Arcadie (1637-1638).\n• XIXe : Friedrich, Voyageur contemplant une mer de nuages (1817-1818) ; Géricault, Radeau de la Méduse (1818-1819) ; Delacroix, Liberté (1830) ; Monet, Nymphéas (1917), Gare Saint-Lazare (1877).\n• XXe-XXIe : Matisse, La Gerbe et L'Escargot (1953, papiers découpés) ; Pollock, Peinture (1948, dripping) ; Warhol, Marilyn (1967, sérigraphie) ; Cattelan, Félix (2001) ; Cahun, autoportrait (1927) ; Probst, Exposure (2018) ; Bausch, Sacre du printemps (1975).",
+        "tip": "Pour chaque œuvre : période, domaine, un terme de lexique, un élément de contexte."
+      },
+      {
+        "type": "qcm",
+        "natureId": "hida_oeuvres",
+        "prompt": "La Gerbe et L'Escargot (1953) sont des œuvres de...",
+        "options": [
+          "Monet",
+          "Matisse",
+          "Pollock"
+        ],
+        "answer": 1,
+        "hint": "Papiers découpés, fin de vie.",
+        "explanationRight": "Exact ! Henri Matisse (1869-1954), papiers découpés de 1953.",
+        "explanationWrong": "Matisse, pas Monet ni Pollock.",
+        "testTip": "Matisse 1953."
+      },
+      {
+        "type": "qcm",
+        "natureId": "hida_oeuvres",
+        "prompt": "Le dripping et le all-over caractérisent...",
+        "options": [
+          "Poussin",
+          "Jackson Pollock",
+          "Vézelay"
+        ],
+        "answer": 1,
+        "hint": "Peinture gestuelle, 1948.",
+        "explanationRight": "Exact ! Expressionnisme abstrait, gestuelle, processus.",
+        "explanationWrong": "Pollock = dripping, all-over.",
+        "testTip": "Pollock = dripping."
+      },
+      {
+        "type": "axes",
+        "natureId": "hida_oeuvres",
+        "sentence": "Warhol, Marilyn, 1967 ; Vinci, La Joconde, 1503-1506",
+        "prompt": "Analyse les deux œuvres :",
+        "axes": [
+          {
+            "label": "Marilyn, 1967 : technique",
+            "options": [
+              "Sérigraphie",
+              "Encaustique"
+            ],
+            "answer": 0
+          },
+          {
+            "label": "La Joconde : période",
+            "options": [
+              "Temps modernes (Renaissance)",
+              "XIXe siècle"
+            ],
+            "answer": 0
+          }
+        ],
+        "hint": "Pop art d'un côté, Renaissance de l'autre.",
+        "explanationRight": "Parfait ! Sérigraphie pop chez Warhol, Renaissance chez Vinci.",
+        "explanationWrong": "Marilyn = sérigraphie ; Joconde = Renaissance, Temps modernes.",
+        "testTip": "Warhol/Vinci."
+      },
+      {
+        "type": "qcm",
+        "natureId": "hida_oeuvres",
+        "prompt": "Les portraits du Fayoum sont peints...",
+        "options": [
+          "À la tempera sur bois",
+          "À l'encaustique, grandeur nature",
+          "En sérigraphie"
+        ],
+        "answer": 1,
+        "hint": "Égypte romaine, Ier-IIIe siècle.",
+        "explanationRight": "Exact ! Encaustique sur lin ou bois, visage à l'échelle 1, accompagnant les momies.",
+        "explanationWrong": "Encaustique, échelle 1.",
+        "testTip": "Fayoum = encaustique."
+      },
+      {
+        "type": "clickword",
+        "natureId": "hida_oeuvres",
+        "prompt": "Clique sur l'œuvre du Moyen Âge :",
+        "tokens": [
+          "La Joconde",
+          "Tympan de Vézelay",
+          "La gare Saint-Lazare",
+          "Marilyn"
+        ],
+        "correctIndex": 1,
+        "hint": "Art roman, 1120-1140.",
+        "explanationRight": "Bien vu ! Vézelay, art roman médiéval.",
+        "explanationWrong": "Joconde = Renaissance, Saint-Lazare = XIXe, Marilyn = XXe.",
+        "testTip": "Vézelay = Moyen Âge."
+      },
+      {
+        "type": "ardoise",
+        "natureId": "hida_oeuvres",
+        "title": "Ardoise — Frise des œuvres",
+        "prompt": "Écris une frise avec une œuvre du cours par période, artiste et date.",
+        "checklist": [
+          "Chauvet 36 000 BP ; Vézelay 1120-1140 ; Joconde 1503-1506",
+          "Delacroix 1830 ou Monet 1877 ; Matisse 1953 ou Pollock 1948",
+          "Un terme de lexique par œuvre"
+        ],
+        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Vocabulaire et rencontre avec les œuvres",
+    "subtitle": "Décrire, référencer, informer, interpréter, juger",
+    "cards": [
+      {
+        "type": "memo",
+        "tag": "Mémo — Étape 4",
+        "title": "Lire une œuvre en 5 temps",
+        "body": "• 3 PILIERS : fréquentation des œuvres et des artistes, pratique artistique, acquisition de connaissances.\n• ESTHÉTIQUE : du grec aisthètikos, percevoir par les sens ; étude de la sensibilité artistique et du beau. Sensible = émotion et raison.\n• LECTURE D'ŒUVRE : 1. DÉCRIRE ce que je perçois (formel : médias, supports, techniques, composition, plans, échelle, format, matière, texture, lumière, couleurs ; iconographique : éléments reconnus et qualifiés) ; 2. RÉFÉRENCES (ce que cela évoque) ; 3. INFORMATIONS (artiste, date, titre, biographie, contexte social, culturel, géographique, historique, politique) ; 4. INTERPRÉTER (déductif, argumenté, imaginaire, jamais d'emblée) ; 5. JUGER (avis critique, jugement de goût).\n• Vocabulaire : perspective, sfumato, allégorie, sublime, touche picturale, composition pyramidale, abstraction, dripping, all-over, performance.",
+        "tip": "Décrire comme à quelqu'un qui ne peut pas voir l'œuvre : chaque phrase la fait naître par les mots."
+      },
+      {
+        "type": "qcm",
+        "natureId": "hida_rencontre",
+        "prompt": "La première étape de la lecture d'œuvre est...",
+        "options": [
+          "Interpréter",
+          "Décrire ce que je perçois",
+          "Donner son avis"
+        ],
+        "answer": 1,
+        "hint": "Étape première et fondamentale.",
+        "explanationRight": "Exact ! Description factuelle, formelle et iconographique, avant tout le reste.",
+        "explanationWrong": "On décrit d'abord ; interprétation et jugement viennent ensuite.",
+        "testTip": "Décrire d'abord."
+      },
+      {
+        "type": "qcm",
+        "natureId": "hida_vocabulaire",
+        "prompt": "L'allégorie est...",
+        "options": [
+          "Une technique de peinture",
+          "La personnification d'une idée abstraite avec des attributs symboliques",
+          "Un genre de paysage"
+        ],
+        "answer": 1,
+        "hint": "La Liberté de Delacroix...",
+        "explanationRight": "Exact ! Une idée représentée en image, personnage ou être vivant aux attributs symboliques.",
+        "explanationWrong": "Allégorie = idée abstraite personnifiée.",
+        "testTip": "Allégorie = personnification."
+      },
+      {
+        "type": "axes",
+        "natureId": "hida_rencontre",
+        "sentence": "Barbara Probst, Exposure, 2018, photographie ; Thomas Ruff, portrait, 1990, 210 x 165 cm",
+        "prompt": "Analyse la démarche de lecture :",
+        "axes": [
+          {
+            "label": "Nommer média, format, échelle relève de la description...",
+            "options": [
+              "Formelle",
+              "Iconographique"
+            ],
+            "answer": 0
+          },
+          {
+            "label": "Nommer les personnes et lieux reconnus relève de la description...",
+            "options": [
+              "Formelle",
+              "Iconographique"
+            ],
+            "answer": 1
+          }
+        ],
+        "hint": "Formes et techniques contre éléments reconnus.",
+        "explanationRight": "Parfait ! Formel = médias/techniques/composition ; iconographique = éléments identifiés.",
+        "explanationWrong": "Ne confonds pas formel et iconographique, ils se complètent.",
+        "testTip": "Formel / iconographique."
+      },
+      {
+        "type": "qcm",
+        "natureId": "hida_rencontre",
+        "prompt": "Les 3 piliers de l'enseignement de l'histoire des arts sont...",
+        "options": [
+          "Décrire, interpréter, juger",
+          "Fréquentation des œuvres, pratique artistique, acquisition de connaissances",
+          "Espace, son, visuel"
+        ],
+        "answer": 1,
+        "hint": "Piliers du cours.",
+        "explanationRight": "Exact ! Fréquenter, pratiquer, acquérir des connaissances.",
+        "explanationWrong": "Décrire/interpréter/juger sont des temps de lecture, pas les 3 piliers.",
+        "testTip": "3 piliers."
+      },
+      {
+        "type": "qcm",
+        "natureId": "hida_rencontre",
+        "prompt": "L'interprétation d'une œuvre doit...",
+        "options": [
+          "Arriver d'emblée",
+          "Découler de la description, des références et des informations",
+          "Être purement objective"
+        ],
+        "answer": 1,
+        "hint": "Déductive et argumentée.",
+        "explanationRight": "Exact ! Elle est déductive, argumentée, même si subjective, et laisse place à l'imaginaire.",
+        "explanationWrong": "Jamais d'emblée : elle découle des étapes précédentes.",
+        "testTip": "Interpréter après décrire."
+      },
+      {
+        "type": "ardoise",
+        "natureId": "hida_rencontre",
+        "title": "Ardoise — Lecture d'œuvre",
+        "prompt": "Écris de mémoire les 5 temps de la lecture d'œuvre et les 3 piliers, avec deux mots de vocabulaire par temps.",
+        "checklist": [
+          "Décrire, références, informations, interpréter, juger",
+          "Fréquentation, pratique, connaissances",
+          "Formel/iconographique ; contexte ; allégorie, sublime, touche"
+        ],
+        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+      }
+    ]
+  }
+];
+
+const PHRASES_EXAM_BANK_L2 = [
+  {
+    "natureId": "hida_domaines",
+    "sentence": "Architecture et jardins relèvent des arts...",
+    "target": "Architecture",
+    "options": [
+      "Du son",
+      "De l'espace",
+      "Du langage",
+      "Du quotidien"
+    ],
+    "answer": 1,
+    "hint": "Bâtiments.",
+    "expRight": "Arts de l'espace.",
+    "expWrong": "Architecture = espace.",
+    "testTip": "Espace."
+  },
+  {
+    "natureId": "hida_periodes",
+    "sentence": "Moyen Âge : quelles dates dans le cours ?",
+    "target": "Moyen Âge",
+    "options": [
+      "1492-1789",
+      "476-1492",
+      "1789-1914",
+      "36 000 ans BP"
+    ],
+    "answer": 1,
+    "hint": "Chute de Rome à Découvertes.",
+    "expRight": "476-1492.",
+    "expWrong": "Moyen Âge = 476-1492.",
+    "testTip": "476-1492."
+  },
+  {
+    "natureId": "hida_courants",
+    "sentence": "Ordre, raison, quête de perfection, Louis XIV : c'est...",
+    "target": "Louis XIV",
+    "options": [
+      "Le baroque",
+      "Le classicisme",
+      "Le romantisme",
+      "L'impressionnisme"
+    ],
+    "answer": 1,
+    "hint": "Poussin, Racine.",
+    "expRight": "Le classicisme.",
+    "expWrong": "Classicisme.",
+    "testTip": "Classicisme."
+  },
+  {
+    "natureId": "hida_courants",
+    "sentence": "Figures allongées, compositions désordonnées, El Greco, dès 1520 : c'est...",
+    "target": "El Greco",
+    "options": [
+      "Le maniérisme",
+      "Le néo-classicisme",
+      "Le réalisme",
+      "L'abstraction"
+    ],
+    "answer": 0,
+    "hint": "Fin de la Renaissance.",
+    "expRight": "Le maniérisme.",
+    "expWrong": "Maniérisme.",
+    "testTip": "Maniérisme."
+  },
+  {
+    "natureId": "hida_oeuvres",
+    "sentence": "La Joconde, 1503-1506, est l'œuvre de...",
+    "target": "La Joconde",
+    "options": [
+      "Poussin",
+      "Léonard de Vinci",
+      "Delacroix",
+      "Matisse"
+    ],
+    "answer": 1,
+    "hint": "Renaissance, sfumato.",
+    "expRight": "Léonard de Vinci.",
+    "expWrong": "Vinci.",
+    "testTip": "Vinci."
+  },
+  {
+    "natureId": "hida_oeuvres",
+    "sentence": "Les Bergers d'Arcadie, 1637-1638, sont de...",
+    "target": "Bergers d'Arcadie",
+    "options": [
+      "Nicolas Poussin",
+      "Monet",
+      "Pollock",
+      "Warhol"
+    ],
+    "answer": 0,
+    "hint": "Classicisme français.",
+    "expRight": "Nicolas Poussin.",
+    "expWrong": "Poussin.",
+    "testTip": "Poussin."
+  },
+  {
+    "natureId": "hida_vocabulaire",
+    "sentence": "Le sfumato relève du vocabulaire de...",
+    "target": "sfumato",
+    "options": [
+      "La Renaissance",
+      "Le Land Art",
+      "La musique",
+      "La danse"
+    ],
+    "answer": 0,
+    "hint": "Vinci.",
+    "expRight": "Renaissance.",
+    "expWrong": "Sfumato = Renaissance.",
+    "testTip": "Renaissance."
+  },
+  {
+    "natureId": "hida_rencontre",
+    "sentence": "Décrire les médias, la composition, la matière et la lumière, c'est la description...",
+    "target": "composition",
+    "options": [
+      "Iconographique",
+      "Formelle",
+      "Critique",
+      "Historique"
+    ],
+    "answer": 1,
+    "hint": "Formes et techniques.",
+    "expRight": "Description formelle.",
+    "expWrong": "Formel.",
+    "testTip": "Formel."
+  },
+  {
+    "natureId": "hida_periodes",
+    "sentence": "La Renaissance, Louis XIV et les Lumières appartiennent aux...",
+    "target": "Renaissance",
+    "options": [
+      "Temps modernes",
+      "Moyen Âge",
+      "XIXe siècle",
+      "XXe siècle"
+    ],
+    "answer": 0,
+    "hint": "1492-1789.",
+    "expRight": "Temps modernes.",
+    "expWrong": "Temps modernes.",
+    "testTip": "1492-1789."
+  },
+  {
+    "natureId": "hida_courants",
+    "sentence": "Réalisme, naturalisme, impressionnisme, symbolisme sont des courants du...",
+    "target": "impressionnisme",
+    "options": [
+      "XVIIe siècle",
+      "XIXe siècle",
+      "Moyen Âge",
+      "XXIe siècle"
+    ],
+    "answer": 1,
+    "hint": "Lexique du cours 2.",
+    "expRight": "XIXe siècle.",
+    "expWrong": "XIXe.",
+    "testTip": "XIXe."
+  },
+  {
+    "natureId": "hida_oeuvres",
+    "sentence": "Marilyn, 1967, sérigraphie, est une œuvre de...",
+    "target": "Marilyn",
+    "options": [
+      "Matisse",
+      "Andy Warhol",
+      "Cattelan",
+      "Probst"
+    ],
+    "answer": 1,
+    "hint": "Pop art.",
+    "expRight": "Andy Warhol.",
+    "expWrong": "Warhol.",
+    "testTip": "Warhol."
+  },
+  {
+    "natureId": "hida_domaines",
+    "sentence": "Théâtre, danse et cirque relèvent des arts...",
+    "target": "danse",
+    "options": [
+      "Du visuel",
+      "Du spectacle vivant",
+      "De l'espace",
+      "Du quotidien"
+    ],
+    "answer": 1,
+    "hint": "Pina Bausch.",
+    "expRight": "Spectacle vivant.",
+    "expWrong": "Spectacle vivant.",
+    "testTip": "Spectacle."
+  },
+  {
+    "natureId": "hida_vocabulaire",
+    "sentence": "Dripping et all-over relèvent du vocabulaire du...",
+    "target": "Dripping",
+    "options": [
+      "XIXe siècle",
+      "XXe siècle",
+      "Moyen Âge",
+      "Classicisme"
+    ],
+    "answer": 1,
+    "hint": "Pollock.",
+    "expRight": "XXe siècle, expressionnisme abstrait.",
+    "expWrong": "XXe.",
+    "testTip": "Pollock."
+  },
+  {
+    "natureId": "hida_rencontre",
+    "sentence": "Fréquentation des œuvres, pratique artistique, acquisition de connaissances : ce sont...",
+    "target": "Fréquentation",
+    "options": [
+      "Les 6 domaines",
+      "Les 3 piliers",
+      "Les 5 périodes",
+      "Les genres picturaux"
+    ],
+    "answer": 1,
+    "hint": "Piliers du cours.",
+    "expRight": "Les 3 piliers de l'enseignement.",
+    "expWrong": "3 piliers.",
+    "testTip": "Piliers."
+  },
+  {
+    "natureId": "hida_periodes",
+    "sentence": "Lascaux, scène du puits, 22 000 BP, relève de...",
+    "target": "Lascaux",
+    "options": [
+      "L'Antiquité gallo-romaine",
+      "La Préhistoire",
+      "Le Moyen Âge",
+      "La Renaissance"
+    ],
+    "answer": 1,
+    "hint": "Grotte ornée magdalénienne.",
+    "expRight": "Préhistoire.",
+    "expWrong": "Préhistoire.",
+    "testTip": "Lascaux."
+  },
+  {
+    "natureId": "hida_courants",
+    "sentence": "Retour à la simplicité, au calme, à l'épure, références à l'Antiquité, deuxième moitié du XVIIIe : c'est...",
+    "target": "épure",
+    "options": [
+      "Le rococo",
+      "Le néo-classicisme",
+      "Le romantisme",
+      "Le maniérisme"
+    ],
+    "answer": 1,
+    "hint": "Contre les exubérances du rococo.",
+    "expRight": "Le néo-classicisme.",
+    "expWrong": "Néo-classicisme.",
+    "testTip": "Néo-classique."
+  }
+];
+
+const PHRASES_EXAM_BANK_L2_S2 = [
+  {
+    "natureId": "hida_domaines",
+    "sentence": "Objets d'art, mobilier et bijoux relèvent des arts...",
+    "target": "mobilier",
+    "options": [
+      "Du quotidien",
+      "Du son",
+      "De l'espace",
+      "Du langage"
+    ],
+    "answer": 0,
+    "hint": "Objets.",
+    "expRight": "Arts du quotidien.",
+    "expWrong": "Quotidien.",
+    "testTip": "Quotidien."
+  },
+  {
+    "natureId": "hida_periodes",
+    "sentence": "Croisades, rôle de l'Église, guerre de Cent Ans : quelle période ?",
+    "target": "Croisades",
+    "options": [
+      "Temps modernes",
+      "Moyen Âge",
+      "XIXe siècle",
+      "Préhistoire"
+    ],
+    "answer": 1,
+    "hint": "476-1492.",
+    "expRight": "Moyen Âge.",
+    "expWrong": "Moyen Âge.",
+    "testTip": "Moyen Âge."
+  },
+  {
+    "natureId": "hida_courants",
+    "sentence": "La hiérarchie des genres en peinture date de...",
+    "target": "hiérarchie des genres",
+    "options": [
+      "1503",
+      "1667",
+      "1830",
+      "1948"
+    ],
+    "answer": 1,
+    "hint": "Académie royale.",
+    "expRight": "1667.",
+    "expWrong": "1667.",
+    "testTip": "1667."
+  },
+  {
+    "natureId": "hida_oeuvres",
+    "sentence": "La gare Saint-Lazare, 1877, est une œuvre de...",
+    "target": "gare Saint-Lazare",
+    "options": [
+      "Delacroix",
+      "Claude Monet",
+      "Friedrich",
+      "Matisse"
+    ],
+    "answer": 1,
+    "hint": "Impressionnisme.",
+    "expRight": "Claude Monet.",
+    "expWrong": "Monet.",
+    "testTip": "Monet."
+  },
+  {
+    "natureId": "hida_vocabulaire",
+    "sentence": "Personnification d'une idée abstraite avec attributs symboliques : c'est...",
+    "target": "attributs symboliques",
+    "options": [
+      "Le sfumato",
+      "L'allégorie",
+      "Le dripping",
+      "La perspective"
+    ],
+    "answer": 1,
+    "hint": "La Liberté de Delacroix.",
+    "expRight": "L'allégorie.",
+    "expWrong": "Allégorie.",
+    "testTip": "Allégorie."
+  },
+  {
+    "natureId": "hida_rencontre",
+    "sentence": "Dire ce que l'œuvre m'évoque, à quoi elle me fait penser, c'est le temps des...",
+    "target": "évoque",
+    "options": [
+      "Informations",
+      "Références",
+      "Dimensions",
+      "Domaines"
+    ],
+    "answer": 1,
+    "hint": "Après la description.",
+    "expRight": "Les références.",
+    "expWrong": "Références.",
+    "testTip": "Références."
+  },
+  {
+    "natureId": "hida_periodes",
+    "sentence": "Révolution française, industrie, installation de la démocratie : quel siècle ?",
+    "target": "Révolution française",
+    "options": [
+      "XVIIe",
+      "XIXe",
+      "XXe",
+      "Moyen Âge"
+    ],
+    "answer": 1,
+    "hint": "Repères du cours.",
+    "expRight": "XIXe siècle.",
+    "expWrong": "XIXe.",
+    "testTip": "XIXe."
+  },
+  {
+    "natureId": "hida_courants",
+    "sentence": "« Le romantisme est dans la manière de sentir » : cette définition est de...",
+    "target": "manière de sentir",
+    "options": [
+      "Boileau",
+      "Baudelaire",
+      "Poussin",
+      "Gombrich"
+    ],
+    "answer": 1,
+    "hint": "Curiosités esthétiques, 1846.",
+    "expRight": "Charles Baudelaire.",
+    "expWrong": "Baudelaire.",
+    "testTip": "Baudelaire."
+  },
+  {
+    "natureId": "hida_oeuvres",
+    "sentence": "Félix, 2001, est une œuvre de...",
+    "target": "Félix",
+    "options": [
+      "Maurizio Cattelan",
+      "Andy Warhol",
+      "Henri Matisse",
+      "Barbara Probst"
+    ],
+    "answer": 0,
+    "hint": "Page de titre du cours.",
+    "expRight": "Maurizio Cattelan.",
+    "expWrong": "Cattelan.",
+    "testTip": "Cattelan."
+  },
+  {
+    "natureId": "hida_domaines",
+    "sentence": "Cinéma, photographie et arts numériques relèvent des arts...",
+    "target": "photographie",
+    "options": [
+      "Du visuel",
+      "Du son",
+      "Du langage",
+      "De l'espace"
+    ],
+    "answer": 0,
+    "hint": "Images.",
+    "expRight": "Arts du visuel.",
+    "expWrong": "Visuel.",
+    "testTip": "Visuel."
+  },
+  {
+    "natureId": "hida_vocabulaire",
+    "sentence": "Percevoir par les sens, émotion et raison : c'est le...",
+    "target": "percevoir par les sens",
+    "options": [
+      "Dripping",
+      "Sensible / esthétique",
+      "Sfumato",
+      "All-over"
+    ],
+    "answer": 1,
+    "hint": "Aisthètikos.",
+    "expRight": "Le sensible, l'esthétique.",
+    "expWrong": "Esthétique.",
+    "testTip": "Sensible."
+  },
+  {
+    "natureId": "hida_rencontre",
+    "sentence": "La liste d'œuvres de 2008 est...",
+    "target": "liste d'œuvres",
+    "options": [
+      "Exhaustive et obligatoire",
+      "Un repère non exhaustif, on peut choisir hors liste",
+      "Réservée au lycée",
+      "Limitée à la peinture"
+    ],
+    "answer": 1,
+    "hint": "Attention du cours.",
+    "expRight": "Non exhaustive : liberté de choix.",
+    "expWrong": "Non exhaustive.",
+    "testTip": "Repères."
+  }
+];
+
+const MUSIQUE_SHEETS = [
+  {
+    "id": "mu_definitions",
+    "name": "Les 5 définitions à connaître",
+    "shortName": "Définitions",
+    "category": "variable",
+    "summary": "Thème, timbre, intervalle, tessiture, opéra : définitions exactes attendues à l'évaluation.",
+    "pitfalls": "Timbre = ce qui caractérise le son d'un instrument ou d'une voix ; ne le confonds pas avec la hauteur (tessiture) ni avec l'écart entre notes (intervalle).",
+    "items": [
+      {
+        "title": "Thème",
+        "desc": "La mélodie que l'on entend le plus, comme un refrain joué par un ou plusieurs instruments",
+        "words": "thème des squelettes, thème de la valse des fantômes",
+        "example": "Danse Macabre : deux thèmes opposés"
+      },
+      {
+        "title": "Timbre",
+        "desc": "Ce qui caractérise le son d'un instrument ou d'une voix",
+        "words": "doux, rauque, brillant ; familles d'instruments",
+        "example": "Violon solo = la mort dans Danse Macabre"
+      },
+      {
+        "title": "Intervalle",
+        "desc": "Écart entre deux notes",
+        "words": "quinte diminuée dissonante : la et mi bémol",
+        "example": "L'entrée du violon de la mort"
+      },
+      {
+        "title": "Tessiture / Opéra",
+        "desc": "Étendue des notes qu'une voix peut chanter / œuvre chantée mise en scène",
+        "words": "soprano, ténor, baryton ; air, duo, livret",
+        "example": "La Flûte Enchantée, singspiel de Mozart"
+      }
+    ]
+  },
+  {
+    "id": "mu_epoques",
+    "name": "Les 7 époques de la musique",
+    "shortName": "Époques",
+    "category": "variable",
+    "summary": "Moyen Âge, Renaissance, Baroque, Classique, Romantique, XXe siècle, XXIe siècle, dans l'ordre de la frise.",
+    "pitfalls": "Attention aux dates de la frise : 476, 1453, 1600, 1750, 1800, 1900, 2000. Saint-Saëns (1874, 1886) est romantique, Mozart (1791) est classique.",
+    "items": [
+      {
+        "title": "Moyen Âge / Renaissance",
+        "desc": "476-1453 / 1453-1600 selon la frise du cours",
+        "words": "chant, polyphonie naissante",
+        "example": "Repères de la frise élèves"
+      },
+      {
+        "title": "Baroque / Classique",
+        "desc": "1600-1750 / 1750-1800",
+        "words": "opéra, orchestre ; clarté, équilibre",
+        "example": "Mozart, La Flûte Enchantée, 1791 : classique"
+      },
+      {
+        "title": "Romantique",
+        "desc": "1800-1900",
+        "words": "expression, programme, orchestre coloré",
+        "example": "Saint-Saëns, Danse Macabre 1874, Carnaval 1886"
+      },
+      {
+        "title": "XXe / XXIe siècle",
+        "desc": "1900-2000 / depuis 2000",
+        "words": "diversité des esthétiques",
+        "example": "Danny Elfman, Bienvenue à Halloween, 1994"
+      }
+    ]
+  },
+  {
+    "id": "mu_oeuvres",
+    "name": "Œuvres et compositeurs écoutés",
+    "shortName": "Œuvres",
+    "category": "variable",
+    "summary": "Danse Macabre et Carnaval des Animaux de Saint-Saëns, La Flûte Enchantée de Mozart.",
+    "pitfalls": "Danse Macabre existe en version voix et piano (1872) puis grand orchestre (1874) ; Carnaval des animaux (1886) est pour orchestre et piano.",
+    "items": [
+      {
+        "title": "Danse Macabre",
+        "desc": "Saint-Saëns, 1874 (grand orchestre), romantique",
+        "words": "violon solo = mort, quinte diminuée, squelettes, valse des fantômes",
+        "example": "Thèmes repris par bois, cordes frottées, percussions"
+      },
+      {
+        "title": "Le Carnaval des animaux",
+        "desc": "Saint-Saëns, 1886, romantique",
+        "words": "Volières, Fossiles, thème et couplets",
+        "example": "Familles d'instruments à identifier à l'écoute"
+      },
+      {
+        "title": "La Flûte Enchantée",
+        "desc": "Mozart, 1791, Vienne, classique",
+        "words": "Tamino, Pamina, Papageno, Reine de la nuit, Sarastro",
+        "example": "Air de la Reine de la nuit, duo Papageno-Papagena"
+      },
+      {
+        "title": "Bienvenue à Halloween",
+        "desc": "Danny Elfman, film L'Étrange Noël de M. Jack, 1994",
+        "words": "timbres de voix des personnages, texte",
+        "example": "Musique à texte qui raconte"
+      }
+    ]
+  },
+  {
+    "id": "mu_opera",
+    "name": "Opéra et singspiel",
+    "shortName": "Opéra",
+    "category": "invariable",
+    "summary": "La Flûte Enchantée est un singspiel : opéra populaire allemand alternant scènes chantées et parlées.",
+    "pitfalls": "Le genre demandé à l'évaluation : singspiel (opéra populaire de langue allemande, chanté et parlé), créé à Vienne le 30 septembre 1791.",
+    "items": [
+      {
+        "title": "Singspiel",
+        "desc": "Opéra populaire allemand, scènes chantées et parlées",
+        "words": "deux actes, Vienne, 30 septembre 1791",
+        "example": "La Flûte Enchantée de Mozart"
+      },
+      {
+        "title": "Livret",
+        "desc": "Le texte de l'opéra, l'histoire racontée",
+        "words": "Tamino délivre Pamina, épreuves, Papageno l'oiseleur",
+        "example": "Reine de la nuit contre Sarastro"
+      },
+      {
+        "title": "Air / Duo",
+        "desc": "Morceau chanté par un personnage / par deux voix",
+        "words": "air de la Reine de la nuit (acte II), duo Papageno-Papagena",
+        "example": "Colère et vengeance ; bégaiement de joie"
+      },
+      {
+        "title": "Papageno",
+        "desc": "Oiseauleur, de Papagei = perroquet",
+        "words": "attrape les oiseaux pour la Reine de la nuit",
+        "example": "Compagnon de Tamino"
+      }
+    ]
+  },
+  {
+    "id": "mu_voix",
+    "name": "Voix et tessitures",
+    "shortName": "Voix",
+    "category": "invariable",
+    "summary": "Soprano, ténor, baryton : la tessiture situe la voix, le timbre la caractérise.",
+    "pitfalls": "Tessiture = étendue utilisable de la voix ; timbre = couleur du son. Les deux notions sont demandées séparément.",
+    "items": [
+      {
+        "title": "Tessiture",
+        "desc": "Étendue des notes qu'une voix peut émettre",
+        "words": "grave, médium, aigu",
+        "example": "Chaque chanteur a sa tessiture"
+      },
+      {
+        "title": "Soprano / Ténor / Baryton",
+        "desc": "Voix féminine aiguë / voix masculine aiguë / voix masculine moyenne",
+        "words": "Reine de la nuit, Tamino, Papageno",
+        "example": "Cités dans le chant des chanteurs de rue"
+      },
+      {
+        "title": "Timbre de voix",
+        "desc": "Couleur qui distingue les personnages",
+        "words": "doux, rauque, brillant",
+        "example": "Bienvenue à Halloween : timbres des personnages"
+      },
+      {
+        "title": "Chant collectif",
+        "desc": "Tenir sa partie, techniques vocales, situations diversifiées",
+        "words": "chant simple, cadre collectif",
+        "example": "Compétence travaillée en séance 1"
+      }
+    ]
+  },
+  {
+    "id": "mu_ecoute",
+    "name": "Comment la musique raconte une histoire",
+    "shortName": "Écoute",
+    "category": "invariable",
+    "summary": "Problématique de la séance 1 : texte chanté, thèmes de personnages, timbres et intervalles créent l'imaginaire.",
+    "pitfalls": "Musique à texte : les paroles racontent. Musique instrumentale : les thèmes représentent les personnages, les timbres créent les émotions.",
+    "items": [
+      {
+        "title": "Musique à texte",
+        "desc": "Le chant et les paroles font comprendre l'histoire",
+        "words": "Bienvenue à Halloween, Danny Elfman",
+        "example": "Timbres de voix renforcent les paroles"
+      },
+      {
+        "title": "Musique instrumentale",
+        "desc": "Thèmes associés aux personnages, répétés et transformés",
+        "words": "squelettes contre valse des fantômes",
+        "example": "Danse Macabre, Saint-Saëns"
+      },
+      {
+        "title": "Familles d'instruments",
+        "desc": "Bois, cordes frottées, percussions (et cuivres) : des timbres différents",
+        "words": "thème repris à tour de rôle",
+        "example": "Volières et Fossiles du Carnaval"
+      },
+      {
+        "title": "Intervalle dissonant",
+        "desc": "Quinte diminuée, la et mi bémol superposés",
+        "words": "tension, étrangeté, mort",
+        "example": "Entrée du violon solo dans Danse Macabre"
+      }
+    ]
+  }
+];
+
+const MUSIQUE_PITFALLS_MEMO = [
+  {
+    "word": "timbre / tessiture",
+    "caseA": "Timbre : couleur caractéristique du son (doux, rauque, brillant)",
+    "caseB": "Tessiture : étendue des notes qu'une voix peut chanter"
+  },
+  {
+    "word": "thème / intervalle",
+    "caseA": "Thème : mélodie principale, comme un refrain instrumental",
+    "caseB": "Intervalle : écart entre deux notes"
+  },
+  {
+    "word": "Saint-Saëns / Mozart",
+    "caseA": "Saint-Saëns : romantique, Danse Macabre 1874, Carnaval 1886",
+    "caseB": "Mozart : classique, Flûte Enchantée 1791"
+  },
+  {
+    "word": "singspiel / opéra",
+    "caseA": "Singspiel : opéra populaire allemand, chanté et parlé",
+    "caseB": "La Flûte Enchantée est un singspiel en deux actes"
+  },
+  {
+    "word": "Danse Macabre 1872 / 1874",
+    "caseA": "1872 : voix et piano",
+    "caseB": "1874 : grand orchestre, version écoutée"
+  },
+  {
+    "word": "époques",
+    "caseA": "Ordre : Moyen Âge, Renaissance, Baroque, Classique, Romantique, XXe, XXIe",
+    "caseB": "Ne pas placer le Romantique avant le Classique"
+  }
+];
+
+const MUSIQUE_STEPS_DATA = [
+  {
+    "id": 1,
+    "title": "Les 5 définitions",
+    "subtitle": "Thème, timbre, intervalle, tessiture, opéra",
+    "cards": [
+      {
+        "type": "memo",
+        "tag": "Mémo — Étape 1",
+        "title": "Définitions exactes du cours",
+        "body": "• THÈME : la mélodie que l'on entend le plus, comme un refrain dans une chanson mais joué par un ou plusieurs instruments.\n• TIMBRE : ce qui caractérise le son d'un instrument ou d'une voix (doux, rauque, brillant…).\n• INTERVALLE : écart entre deux notes. Exemple : la quinte diminuée dissonante (la et mi bémol superposés) du violon de la mort dans Danse Macabre.\n• TESSITURE : étendue des notes qu'une voix peut chanter (soprano, ténor, baryton…).\n• OPÉRA : œuvre chantée et mise en scène, avec livret, airs et duos. La Flûte Enchantée est un singspiel, opéra populaire allemand alternant chant et parlé.",
+        "tip": "Ces 5 définitions sont explicitement demandées à l'évaluation : apprends-les mot pour mot."
+      },
+      {
+        "type": "qcm",
+        "natureId": "mu_definitions",
+        "prompt": "Le thème, en musique, c'est...",
+        "options": [
+          "L'écart entre deux notes",
+          "La mélodie que l'on entend le plus, comme un refrain instrumental",
+          "La couleur du son"
+        ],
+        "answer": 1,
+        "hint": "Refrain joué par les instruments.",
+        "explanationRight": "Exact ! Thème des squelettes, thème de la valse des fantômes.",
+        "explanationWrong": "Écart = intervalle ; couleur = timbre ; mélodie principale = thème.",
+        "testTip": "Thème = mélodie principale."
+      },
+      {
+        "type": "qcm",
+        "natureId": "mu_definitions",
+        "prompt": "Le timbre, c'est...",
+        "options": [
+          "L'étendue d'une voix",
+          "Ce qui caractérise le son d'un instrument ou d'une voix",
+          "Le texte d'un opéra"
+        ],
+        "answer": 1,
+        "hint": "Doux, rauque, brillant...",
+        "explanationRight": "Exact ! C'est pour cela qu'on reconnaît un violon d'une flûte.",
+        "explanationWrong": "Étendue = tessiture ; texte = livret ; caractériser le son = timbre.",
+        "testTip": "Timbre = couleur du son."
+      },
+      {
+        "type": "axes",
+        "natureId": "mu_definitions",
+        "sentence": "Le violon solo entre sur la et mi bémol superposés, puis le thème des squelettes revient aux bois.",
+        "prompt": "Analyse :",
+        "axes": [
+          {
+            "label": "La et mi bémol superposés forment...",
+            "options": [
+              "Un intervalle dissonant",
+              "Un timbre"
+            ],
+            "answer": 0
+          },
+          {
+            "label": "La mélodie des squelettes qui revient est...",
+            "options": [
+              "Un thème",
+              "Une tessiture"
+            ],
+            "answer": 0
+          }
+        ],
+        "hint": "Écart de notes contre mélodie principale.",
+        "explanationRight": "Parfait ! Quinte diminuée = intervalle dissonant ; mélodie récurrente = thème.",
+        "explanationWrong": "Intervalle = écart ; thème = mélodie principale.",
+        "testTip": "Intervalle / thème."
+      },
+      {
+        "type": "qcm",
+        "natureId": "mu_definitions",
+        "prompt": "La tessiture d'une voix, c'est...",
+        "options": [
+          "Sa couleur",
+          "L'étendue des notes qu'elle peut chanter",
+          "Son texte"
+        ],
+        "answer": 1,
+        "hint": "Soprano, ténor, baryton...",
+        "explanationRight": "Exact ! Chaque voix a son étendue utilisable.",
+        "explanationWrong": "Couleur = timbre ; étendue = tessiture.",
+        "testTip": "Tessiture = étendue."
+      },
+      {
+        "type": "clickword",
+        "natureId": "mu_definitions",
+        "prompt": "Clique sur la définition de l'opéra :",
+        "tokens": [
+          "Mélodie principale",
+          "Œuvre chantée et mise en scène, avec livret",
+          "Écart entre deux notes",
+          "Couleur du son"
+        ],
+        "correctIndex": 1,
+        "hint": "Airs, duos, personnages, scène.",
+        "explanationRight": "Bien vu ! Livret, airs, duos, mise en scène : l'opéra.",
+        "explanationWrong": "Les autres sont thème, intervalle et timbre.",
+        "testTip": "Opéra = chanté et mis en scène."
+      },
+      {
+        "type": "ardoise",
+        "natureId": "mu_definitions",
+        "title": "Ardoise — 5 définitions",
+        "prompt": "Écris de mémoire les définitions de thème, timbre, intervalle, tessiture et opéra, avec un exemple du cours pour chacune.",
+        "checklist": [
+          "Thème : mélodie principale (squelettes) ; Timbre : couleur du son (violon de la mort)",
+          "Intervalle : écart entre deux notes (quinte diminuée) ; Tessiture : étendue d'une voix",
+          "Opéra : œuvre chantée mise en scène (La Flûte Enchantée, singspiel)"
+        ],
+        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Les 7 époques de la musique",
+    "subtitle": "La frise du cours, dans l'ordre, avec les dates repères",
+    "cards": [
+      {
+        "type": "memo",
+        "tag": "Mémo — Étape 2",
+        "title": "Sept époques, de la plus ancienne à la plus récente",
+        "body": "D'après la frise du cours (dates repères 476, 1453, 1600, 1750, 1800, 1900, 2000) :\n1. MOYEN ÂGE\n2. RENAISSANCE\n3. BAROQUE (1600-1750)\n4. CLASSIQUE (1750-1800) : Mozart, La Flûte Enchantée, 1791.\n5. ROMANTIQUE (1800-1900) : Saint-Saëns, Danse Macabre, 1874 ; Carnaval des animaux, 1886.\n6. XXe SIÈCLE (1900-2000) : Danny Elfman, Bienvenue à Halloween, 1994.\n7. XXIe SIÈCLE (depuis 2000).",
+        "tip": "Astuce : Mozart 1791 = classique (avant 1800) ; Saint-Saëns 1874/1886 = romantique (XIXe)."
+      },
+      {
+        "type": "qcm",
+        "natureId": "mu_epoques",
+        "prompt": "Quelle époque vient juste après le Baroque ?",
+        "options": [
+          "La Renaissance",
+          "Le Classique",
+          "Le Romantique"
+        ],
+        "answer": 1,
+        "hint": "1600-1750, puis...",
+        "explanationRight": "Exact ! Baroque, puis Classique, puis Romantique.",
+        "explanationWrong": "Ordre : Moyen Âge, Renaissance, Baroque, Classique, Romantique, XXe, XXIe.",
+        "testTip": "Baroque → Classique."
+      },
+      {
+        "type": "qcm",
+        "natureId": "mu_epoques",
+        "prompt": "La Flûte Enchantée (1791) appartient à l'époque...",
+        "options": [
+          "Baroque",
+          "Classique",
+          "Romantique"
+        ],
+        "answer": 1,
+        "hint": "1791, avant 1800.",
+        "explanationRight": "Exact ! Mozart est un compositeur classique.",
+        "explanationWrong": "1791 est dans la période classique (1750-1800).",
+        "testTip": "1791 = classique."
+      },
+      {
+        "type": "axes",
+        "natureId": "mu_epoques",
+        "sentence": "Danse Macabre, 1874 ; Bienvenue à Halloween, 1994",
+        "prompt": "Place chaque œuvre dans son époque :",
+        "axes": [
+          {
+            "label": "1874",
+            "options": [
+              "Romantique",
+              "Classique"
+            ],
+            "answer": 0
+          },
+          {
+            "label": "1994",
+            "options": [
+              "XXe siècle",
+              "Romantique"
+            ],
+            "answer": 0
+          }
+        ],
+        "hint": "XIXe contre fin XXe.",
+        "explanationRight": "Parfait ! Saint-Saëns romantique, Elfman au XXe siècle.",
+        "explanationWrong": "1874 = romantique ; 1994 = XXe.",
+        "testTip": "Dates = époques."
+      },
+      {
+        "type": "qcm",
+        "natureId": "mu_epoques",
+        "prompt": "La première des 7 époques est...",
+        "options": [
+          "La Renaissance",
+          "Le Moyen Âge",
+          "Le Baroque"
+        ],
+        "answer": 1,
+        "hint": "La plus ancienne de la frise.",
+        "explanationRight": "Exact ! Moyen Âge, puis Renaissance.",
+        "explanationWrong": "La frise commence au Moyen Âge.",
+        "testTip": "Moyen Âge d'abord."
+      },
+      {
+        "type": "qcm",
+        "natureId": "mu_epoques",
+        "prompt": "Combien d'époques l'évaluation demande-t-elle de connaître ?",
+        "options": [
+          "5",
+          "6",
+          "7"
+        ],
+        "answer": 2,
+        "hint": "De la plus ancienne à la plus récente.",
+        "explanationRight": "Exact ! Sept époques, dans l'ordre.",
+        "explanationWrong": "Sept : Moyen Âge à XXIe siècle.",
+        "testTip": "7 époques."
+      },
+      {
+        "type": "ardoise",
+        "natureId": "mu_epoques",
+        "title": "Ardoise — Frise des époques",
+        "prompt": "Écris de mémoire les 7 époques dans l'ordre, avec les dates repères et une œuvre du cours pour Classique, Romantique et XXe.",
+        "checklist": [
+          "Moyen Âge, Renaissance, Baroque, Classique, Romantique, XXe, XXIe",
+          "476, 1453, 1600, 1750, 1800, 1900, 2000",
+          "Mozart 1791 ; Saint-Saëns 1874/1886 ; Elfman 1994"
+        ],
+        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Œuvres et compositeurs écoutés",
+    "subtitle": "Danse Macabre, Carnaval des animaux, Flûte Enchantée",
+    "cards": [
+      {
+        "type": "memo",
+        "tag": "Mémo — Étape 3",
+        "title": "Trois œuvres, deux compositeurs, deux époques",
+        "body": "• CAMILLE SAINT-SAËNS (romantique) : Danse Macabre, voix et piano en 1872, grand orchestre en 1874. Le violon solo représente la mort (quinte diminuée dissonante) ; thème A des squelettes repris par bois, cordes frottées, percussions ; thème B, valse des fantômes aux cordes frottées.\n• SAINT-SAËNS : Le Carnaval des animaux, 1886, orchestre et piano. Écoutes : Volières (quel instrument joue l'oiseau, quelle famille ?) et Fossiles (thème et couplets, familles entendues).\n• WOLFGANG AMADEUS MOZART (classique) : La Flûte Enchantée, singspiel en deux actes créé à Vienne le 30 septembre 1791. Tamino, Pamina, Papageno l'oiseleur, Reine de la nuit, Sarastro ; air de la Reine de la nuit et duo Papageno-Papagena à l'acte II.",
+        "tip": "Questions certaines : compositeurs, époques, genre de La Flûte Enchantée."
+      },
+      {
+        "type": "qcm",
+        "natureId": "mu_oeuvres",
+        "prompt": "Danse Macabre et Le Carnaval des animaux sont de...",
+        "options": [
+          "Mozart",
+          "Camille Saint-Saëns",
+          "Danny Elfman"
+        ],
+        "answer": 1,
+        "hint": "1874 et 1886.",
+        "explanationRight": "Exact ! Saint-Saëns, compositeur romantique.",
+        "explanationWrong": "Mozart = Flûte Enchantée ; Elfman = Halloween.",
+        "testTip": "Saint-Saëns x2."
+      },
+      {
+        "type": "qcm",
+        "natureId": "mu_opera",
+        "prompt": "Le genre de La Flûte Enchantée est...",
+        "options": [
+          "Un ballet",
+          "Un singspiel, opéra populaire allemand chanté et parlé",
+          "Une symphonie"
+        ],
+        "answer": 1,
+        "hint": "Scènes chantées et parlées.",
+        "explanationRight": "Exact ! Singspiel en deux actes, créé à Vienne en 1791.",
+        "explanationWrong": "C'est la réponse attendue : singspiel.",
+        "testTip": "Flûte = singspiel."
+      },
+      {
+        "type": "duel",
+        "natureId": "mu_oeuvres",
+        "word": "violon",
+        "sentenceA": "Dans Danse Macabre, le violon solo représente la mort, avec une quinte diminuée dissonante.",
+        "sentenceB": "Dans Volières du Carnaval des animaux, on cherche la famille de l'instrument qui joue l'oiseau.",
+        "prompt": "Dans quelle phrase le violon représente-t-il la mort ?",
+        "options": [
+          "Phrase A",
+          "Phrase B"
+        ],
+        "answer": 0,
+        "hint": "Intervalle dissonant, la et mi bémol.",
+        "explanationRight": "Exact ! Entrée du violon solo sur la quinte diminuée : la mort.",
+        "explanationWrong": "Volières concerne l'oiseau du Carnaval, pas la mort.",
+        "testTip": "Violon = mort."
+      },
+      {
+        "type": "qcm",
+        "natureId": "mu_oeuvres",
+        "prompt": "La version pour grand orchestre de Danse Macabre date de...",
+        "options": [
+          "1872",
+          "1874",
+          "1886"
+        ],
+        "answer": 1,
+        "hint": "1872 était voix et piano.",
+        "explanationRight": "Exact ! 1872 voix et piano, 1874 grand orchestre, 1886 Carnaval.",
+        "explanationWrong": "Ne confonds pas les trois dates de Saint-Saëns.",
+        "testTip": "1874 = orchestre."
+      },
+      {
+        "type": "qcm",
+        "natureId": "mu_oeuvres",
+        "prompt": "Dans Danse Macabre, le thème des squelettes est repris par...",
+        "options": [
+          "Uniquement le piano",
+          "Différentes familles de l'orchestre : bois, cordes frottées, percussions",
+          "Uniquement des voix"
+        ],
+        "answer": 1,
+        "hint": "Timbres différents, même thème.",
+        "explanationRight": "Exact ! Le même thème change de timbre selon les familles.",
+        "explanationWrong": "C'est le principe de l'écoute : reconnaître thème et timbres.",
+        "testTip": "Thème + timbres."
+      },
+      {
+        "type": "ardoise",
+        "natureId": "mu_oeuvres",
+        "title": "Ardoise — Œuvres et compositeurs",
+        "prompt": "Écris pour chaque œuvre : titre, compositeur, date, époque, et un élément musical précis.",
+        "checklist": [
+          "Danse Macabre, Saint-Saëns, 1874, romantique, violon de la mort, quinte diminuée",
+          "Carnaval des animaux, Saint-Saëns, 1886, romantique, Volières et Fossiles",
+          "Flûte Enchantée, Mozart, 1791, classique, singspiel"
+        ],
+        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Voix, opéra et musique qui raconte",
+    "subtitle": "Tessitures, timbres de voix, problématique de la séance 1",
+    "cards": [
+      {
+        "type": "memo",
+        "tag": "Mémo — Étape 4",
+        "title": "Comment la musique peut-elle raconter une histoire ?",
+        "body": "• MUSIQUE À TEXTE : le chant et les paroles font comprendre l'histoire ; les timbres de voix des personnages renforcent le texte (Bienvenue à Halloween, Danny Elfman, 1994).\n• MUSIQUE INSTRUMENTALE : le compositeur crée des thèmes qui représentent les personnages ; caractère des mélodies répétées et timbres provoquent émotions et imaginaire (Danse Macabre : mort au violon, squelettes contre valse des fantômes).\n• VOIX : tessiture = étendue (soprano aiguë, ténor, baryton) ; timbre = couleur. Air de la Reine de la nuit : colère et vengeance, elle ordonne à Pamina de tuer Sarastro. Duo Papageno-Papagena : musique espiègle, bégaiement de joie.\n• Pratiquer : techniques vocales, tenir sa partie en collectif, situations vocales diversifiées.",
+        "tip": "Savoir répondre à la problématique en 6 à 10 lignes avec les œuvres de la séance : c'est l'exercice du cours."
+      },
+      {
+        "type": "qcm",
+        "natureId": "mu_ecoute",
+        "prompt": "Dans la musique instrumentale, l'histoire est racontée surtout par...",
+        "options": [
+          "Les paroles",
+          "Les thèmes associés aux personnages et les timbres",
+          "Le livret"
+        ],
+        "answer": 1,
+        "hint": "Pas de texte : thèmes et timbres.",
+        "explanationRight": "Exact ! Thèmes répétés, timbres et émotions font naître l'imaginaire.",
+        "explanationWrong": "Sans paroles, ce sont thèmes et timbres qui racontent.",
+        "testTip": "Thèmes + timbres."
+      },
+      {
+        "type": "axes",
+        "natureId": "mu_voix",
+        "sentence": "La Reine de la nuit chante un air aigu et brillant ; Papageno chante dans une tessiture moyenne.",
+        "prompt": "Analyse :",
+        "axes": [
+          {
+            "label": "Aigu et brillant décrivent d'abord...",
+            "options": [
+              "La tessiture et le timbre",
+              "L'intervalle"
+            ],
+            "answer": 0
+          },
+          {
+            "label": "La tessiture, c'est...",
+            "options": [
+              "L'étendue de la voix",
+              "La couleur du son"
+            ],
+            "answer": 0
+          }
+        ],
+        "hint": "Étendue contre couleur.",
+        "explanationRight": "Parfait ! Tessiture = étendue, timbre = couleur caractéristique.",
+        "explanationWrong": "Ne confonds pas tessiture et timbre.",
+        "testTip": "Tessiture ≠ timbre."
+      },
+      {
+        "type": "qcm",
+        "natureId": "mu_opera",
+        "prompt": "Dans l'air de la Reine de la nuit (acte II), elle...",
+        "options": [
+          "Berce Pamina",
+          "Exprime sa vengeance et ordonne à Pamina de tuer Sarastro",
+          "Danse avec Papageno"
+        ],
+        "answer": 1,
+        "hint": "Colère terrible, couteau donné à Pamina.",
+        "explanationRight": "Exact ! Elle menace même de renier sa fille si elle n'obéit pas.",
+        "explanationWrong": "C'est un air de colère et de vengeance.",
+        "testTip": "Reine de la nuit = vengeance."
+      },
+      {
+        "type": "qcm",
+        "natureId": "mu_ecoute",
+        "prompt": "Bienvenue à Halloween (Danny Elfman) raconte par...",
+        "options": [
+          "Un thème instrumental seul",
+          "Le texte chanté et les timbres de voix des personnages",
+          "Un livret d'opéra"
+        ],
+        "answer": 1,
+        "hint": "Musique à texte, film de 1994.",
+        "explanationRight": "Exact ! Paroles et timbres de voix renforcent la compréhension.",
+        "explanationWrong": "C'est l'exemple de musique à texte de la séance.",
+        "testTip": "Texte + timbres de voix."
+      },
+      {
+        "type": "qcm",
+        "natureId": "mu_opera",
+        "prompt": "Le duo Papageno-Papagena se caractérise par...",
+        "options": [
+          "Une musique espiègle, les oiseleurs bégaient de joie",
+          "Un intervalle dissonant de mort",
+          "Un chœur de squelettes"
+        ],
+        "answer": 0,
+        "hint": "Acte II, joie des oiseleurs.",
+        "explanationRight": "Exact ! Mozart fait bégayer de joie les deux oiseleurs.",
+        "explanationWrong": "Squelettes et mort relèvent de Danse Macabre.",
+        "testTip": "Duo = joie espiègle."
+      },
+      {
+        "type": "ardoise",
+        "natureId": "mu_ecoute",
+        "title": "Ardoise — Problématique",
+        "prompt": "Écris en 6 à 10 lignes, de mémoire : comment la musique peut-elle raconter une histoire ? Justifie avec Danse Macabre et Bienvenue à Halloween.",
+        "checklist": [
+          "Texte chanté : paroles et timbres de voix (Elfman)",
+          "Instrumental : thèmes-personnages, timbres, émotions (Saint-Saëns)",
+          "Violon de la mort, quinte diminuée, squelettes contre valse des fantômes"
+        ],
+        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+      }
+    ]
+  }
+];
+
+const MUSIQUE_EXAM_BANK_L2 = [
+  {
+    "natureId": "mu_definitions",
+    "sentence": "La mélodie que l'on entend le plus, comme un refrain instrumental, c'est...",
+    "target": "mélodie",
+    "options": [
+      "Le timbre",
+      "Le thème",
+      "L'intervalle",
+      "La tessiture"
+    ],
+    "answer": 1,
+    "hint": "Refrain joué.",
+    "expRight": "Le thème.",
+    "expWrong": "Thème.",
+    "testTip": "Thème."
+  },
+  {
+    "natureId": "mu_definitions",
+    "sentence": "Doux, rauque, brillant décrivent...",
+    "target": "Doux, rauque, brillant",
+    "options": [
+      "Une tessiture",
+      "Un timbre",
+      "Un intervalle",
+      "Un livret"
+    ],
+    "answer": 1,
+    "hint": "Couleur du son.",
+    "expRight": "Le timbre.",
+    "expWrong": "Timbre.",
+    "testTip": "Timbre."
+  },
+  {
+    "natureId": "mu_definitions",
+    "sentence": "L'écart entre deux notes s'appelle...",
+    "target": "écart",
+    "options": [
+      "Un thème",
+      "Un intervalle",
+      "Un timbre",
+      "Un air"
+    ],
+    "answer": 1,
+    "hint": "Entre deux notes.",
+    "expRight": "Un intervalle.",
+    "expWrong": "Intervalle.",
+    "testTip": "Intervalle."
+  },
+  {
+    "natureId": "mu_epoques",
+    "sentence": "Ordre correct des époques :",
+    "target": "époques",
+    "options": [
+      "Renaissance, Moyen Âge, Baroque, Classique",
+      "Moyen Âge, Renaissance, Baroque, Classique, Romantique, XXe, XXIe",
+      "Baroque, Renaissance, Romantique, Classique",
+      "Classique, Baroque, Romantique, Renaissance"
+    ],
+    "answer": 1,
+    "hint": "Frise du cours.",
+    "expRight": "Moyen Âge → XXIe siècle.",
+    "expWrong": "Ordre de la frise.",
+    "testTip": "7 époques."
+  },
+  {
+    "natureId": "mu_oeuvres",
+    "sentence": "Danse Macabre (1874) est de...",
+    "target": "Danse Macabre",
+    "options": [
+      "Mozart",
+      "Saint-Saëns",
+      "Elfman",
+      "Bizet"
+    ],
+    "answer": 1,
+    "hint": "Romantique.",
+    "expRight": "Camille Saint-Saëns.",
+    "expWrong": "Saint-Saëns.",
+    "testTip": "Saint-Saëns."
+  },
+  {
+    "natureId": "mu_oeuvres",
+    "sentence": "Le Carnaval des animaux (1886) est de...",
+    "target": "Carnaval des animaux",
+    "options": [
+      "Mozart",
+      "Saint-Saëns",
+      "Offenbach",
+      "Wagner"
+    ],
+    "answer": 1,
+    "hint": "Volières, Fossiles.",
+    "expRight": "Camille Saint-Saëns.",
+    "expWrong": "Saint-Saëns.",
+    "testTip": "Saint-Saëns."
+  },
+  {
+    "natureId": "mu_opera",
+    "sentence": "La Flûte Enchantée est un...",
+    "target": "Flûte Enchantée",
+    "options": [
+      "Ballet",
+      "Singspiel",
+      "Concerto",
+      "Lied"
+    ],
+    "answer": 1,
+    "hint": "Chanté et parlé, allemand.",
+    "expRight": "Un singspiel.",
+    "expWrong": "Singspiel.",
+    "testTip": "Singspiel."
+  },
+  {
+    "natureId": "mu_opera",
+    "sentence": "La Flûte Enchantée a été créée à Vienne en...",
+    "target": "Vienne",
+    "options": [
+      "1674",
+      "1791",
+      "1874",
+      "1886"
+    ],
+    "answer": 1,
+    "hint": "Mozart, classique.",
+    "expRight": "1791.",
+    "expWrong": "1791.",
+    "testTip": "1791."
+  },
+  {
+    "natureId": "mu_epoques",
+    "sentence": "Saint-Saëns appartient à l'époque...",
+    "target": "Saint-Saëns",
+    "options": [
+      "Classique",
+      "Romantique",
+      "Baroque",
+      "Renaissance"
+    ],
+    "answer": 1,
+    "hint": "1874, 1886.",
+    "expRight": "Romantique.",
+    "expWrong": "Romantique.",
+    "testTip": "Romantique."
+  },
+  {
+    "natureId": "mu_epoques",
+    "sentence": "Mozart appartient à l'époque...",
+    "target": "Mozart",
+    "options": [
+      "Romantique",
+      "Classique",
+      "Baroque",
+      "XXe siècle"
+    ],
+    "answer": 1,
+    "hint": "1791.",
+    "expRight": "Classique.",
+    "expWrong": "Classique.",
+    "testTip": "Classique."
+  },
+  {
+    "natureId": "mu_ecoute",
+    "sentence": "Le violon solo de Danse Macabre représente...",
+    "target": "violon solo",
+    "options": [
+      "Pamina",
+      "La mort",
+      "Un oiseau",
+      "Papageno"
+    ],
+    "answer": 1,
+    "hint": "Quinte diminuée.",
+    "expRight": "La mort.",
+    "expWrong": "Mort.",
+    "testTip": "Mort."
+  },
+  {
+    "natureId": "mu_definitions",
+    "sentence": "La quinte diminuée (la et mi bémol) est un intervalle...",
+    "target": "quinte diminuée",
+    "options": [
+      "Consonant et doux",
+      "Dissonant",
+      "Chanté",
+      "Parlé"
+    ],
+    "answer": 1,
+    "hint": "Tension.",
+    "expRight": "Dissonant.",
+    "expWrong": "Dissonant.",
+    "testTip": "Dissonant."
+  },
+  {
+    "natureId": "mu_voix",
+    "sentence": "La tessiture est...",
+    "target": "tessiture",
+    "options": [
+      "La couleur du son",
+      "L'étendue des notes d'une voix",
+      "Le texte chanté",
+      "Un thème"
+    ],
+    "answer": 1,
+    "hint": "Soprano, ténor...",
+    "expRight": "L'étendue de la voix.",
+    "expWrong": "Tessiture.",
+    "testTip": "Tessiture."
+  },
+  {
+    "natureId": "mu_opera",
+    "sentence": "Tamino doit délivrer...",
+    "target": "Tamino",
+    "options": [
+      "La Reine de la nuit",
+      "Pamina",
+      "Papagena",
+      "Sarastro"
+    ],
+    "answer": 1,
+    "hint": "Fille de la Reine de la nuit.",
+    "expRight": "Pamina.",
+    "expWrong": "Pamina.",
+    "testTip": "Pamina."
+  },
+  {
+    "natureId": "mu_oeuvres",
+    "sentence": "Volières et Fossiles sont des pièces du...",
+    "target": "Volières",
+    "options": [
+      "Carnaval des animaux",
+      "Flûte Enchantée",
+      "Danse Macabre version piano",
+      "Halloween"
+    ],
+    "answer": 0,
+    "hint": "Saint-Saëns, 1886.",
+    "expRight": "Carnaval des animaux.",
+    "expWrong": "Carnaval.",
+    "testTip": "Carnaval."
+  },
+  {
+    "natureId": "mu_ecoute",
+    "sentence": "Bois, cordes frottées, percussions sont des...",
+    "target": "Bois, cordes frottées, percussions",
+    "options": [
+      "Tessitures",
+      "Familles d'instruments",
+      "Époques",
+      "Genres"
+    ],
+    "answer": 1,
+    "hint": "Timbres d'orchestre.",
+    "expRight": "Familles d'instruments.",
+    "expWrong": "Familles.",
+    "testTip": "Familles."
+  }
+];
+
+const MUSIQUE_EXAM_BANK_L2_S2 = [
+  {
+    "natureId": "mu_definitions",
+    "sentence": "Un opéra est...",
+    "target": "opéra",
+    "options": [
+      "Une mélodie principale",
+      "Une œuvre chantée et mise en scène",
+      "Un écart de notes",
+      "Une famille d'instruments"
+    ],
+    "answer": 1,
+    "hint": "Livret, airs, duos.",
+    "expRight": "Œuvre chantée mise en scène.",
+    "expWrong": "Opéra.",
+    "testTip": "Opéra."
+  },
+  {
+    "natureId": "mu_epoques",
+    "sentence": "Après le Romantique vient...",
+    "target": "Romantique",
+    "options": [
+      "Le Classique",
+      "Le XXe siècle",
+      "La Renaissance",
+      "Le Baroque"
+    ],
+    "answer": 1,
+    "hint": "Frise.",
+    "expRight": "XXe siècle.",
+    "expWrong": "XXe.",
+    "testTip": "XXe."
+  },
+  {
+    "natureId": "mu_oeuvres",
+    "sentence": "Danse Macabre, version voix et piano, date de...",
+    "target": "voix et piano",
+    "options": [
+      "1872",
+      "1874",
+      "1886",
+      "1791"
+    ],
+    "answer": 0,
+    "hint": "Avant l'orchestre.",
+    "expRight": "1872.",
+    "expWrong": "1872.",
+    "testTip": "1872."
+  },
+  {
+    "natureId": "mu_opera",
+    "sentence": "Papageno est un...",
+    "target": "Papageno",
+    "options": [
+      "Prince",
+      "Oiseleur",
+      "Roi",
+      "Squelette"
+    ],
+    "answer": 1,
+    "hint": "Papagei = perroquet.",
+    "expRight": "Oiseleur.",
+    "expWrong": "Oiseleur.",
+    "testTip": "Oiseleur."
+  },
+  {
+    "natureId": "mu_ecoute",
+    "sentence": "Le thème des squelettes s'oppose à...",
+    "target": "squelettes",
+    "options": [
+      "L'air de la Reine de la nuit",
+      "La valse des fantômes",
+      "Volières",
+      "Le duo Papageno"
+    ],
+    "answer": 1,
+    "hint": "Deux thèmes de Danse Macabre.",
+    "expRight": "La valse des fantômes.",
+    "expWrong": "Valse des fantômes.",
+    "testTip": "Fantômes."
+  },
+  {
+    "natureId": "mu_voix",
+    "sentence": "Soprano désigne une voix...",
+    "target": "Soprano",
+    "options": [
+      "Masculine grave",
+      "Féminine aiguë",
+      "Masculine aiguë",
+      "Parlée"
+    ],
+    "answer": 1,
+    "hint": "Reine de la nuit.",
+    "expRight": "Féminine aiguë.",
+    "expWrong": "Soprano.",
+    "testTip": "Soprano."
+  },
+  {
+    "natureId": "mu_epoques",
+    "sentence": "Bienvenue à Halloween (1994) appartient au...",
+    "target": "1994",
+    "options": [
+      "XIXe siècle",
+      "XXe siècle",
+      "XXIe siècle",
+      "Classique"
+    ],
+    "answer": 1,
+    "hint": "Danny Elfman.",
+    "expRight": "XXe siècle.",
+    "expWrong": "XXe.",
+    "testTip": "XXe."
+  },
+  {
+    "natureId": "mu_opera",
+    "sentence": "Le singspiel alterne...",
+    "target": "singspiel",
+    "options": [
+      "Danse et mime",
+      "Scènes chantées et parlées",
+      "Piano et orchestre",
+      "Thème et couplets"
+    ],
+    "answer": 1,
+    "hint": "Opéra populaire allemand.",
+    "expRight": "Chanté et parlé.",
+    "expWrong": "Singspiel.",
+    "testTip": "Singspiel."
+  },
+  {
+    "natureId": "mu_definitions",
+    "sentence": "Reconnaître un violon d'une flûte à la couleur du son, c'est reconnaître...",
+    "target": "couleur du son",
+    "options": [
+      "La tessiture",
+      "Le timbre",
+      "L'intervalle",
+      "Le thème"
+    ],
+    "answer": 1,
+    "hint": "Caractéristique du son.",
+    "expRight": "Le timbre.",
+    "expWrong": "Timbre.",
+    "testTip": "Timbre."
+  },
+  {
+    "natureId": "mu_oeuvres",
+    "sentence": "L'air de la Reine de la nuit se situe à l'acte...",
+    "target": "Reine de la nuit",
+    "options": [
+      "I",
+      "II",
+      "III",
+      "IV"
+    ],
+    "answer": 1,
+    "hint": "Vengeance contre Sarastro.",
+    "expRight": "Acte II.",
+    "expWrong": "Acte II.",
+    "testTip": "Acte II."
+  },
+  {
+    "natureId": "mu_ecoute",
+    "sentence": "Musique à texte : l'histoire est comprise grâce...",
+    "target": "Musique à texte",
+    "options": [
+      "Aux paroles chantées",
+      "Aux seuls timbres",
+      "À la frise",
+      "Aux dimensions"
+    ],
+    "answer": 0,
+    "hint": "Bienvenue à Halloween.",
+    "expRight": "Aux paroles, renforcées par les timbres de voix.",
+    "expWrong": "Texte.",
+    "testTip": "Texte."
+  },
+  {
+    "natureId": "mu_epoques",
+    "sentence": "Le Baroque couvre, sur la frise du cours...",
+    "target": "Baroque",
+    "options": [
+      "476-1453",
+      "1600-1750",
+      "1750-1800",
+      "1800-1900"
+    ],
+    "answer": 1,
+    "hint": "Avant le Classique.",
+    "expRight": "1600-1750.",
+    "expWrong": "Baroque.",
+    "testTip": "1600-1750."
+  }
+];
+
+const ALL_SHEETS = [...NATURES_SHEETS, ...PHRASES_SHEETS, ...MUSIQUE_SHEETS];
+const MUSIQUE_SHEET_IDS = new Set(MUSIQUE_SHEETS.map((s) => s.id));
+const NATURES_SHEET_IDS = new Set(NATURES_SHEETS.map((s) => s.id));
+const PHRASES_SHEET_IDS = new Set(PHRASES_SHEETS.map((s) => s.id));
+
+
+// ============================================================================
+// 5. UTILITAIRES, MARKDOWN PROPRE, PARSEUR [[QCM]] & GEMINI API
+// ============================================================================
+
+function shuffle(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function renderHighlighted(sentence, target) {
+  if (!target || !sentence) return sentence;
+  const escaped = target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const parts = sentence.split(new RegExp(`(${escaped})`, 'i'));
+  let done = false;
+  return parts.map((part, idx) => {
+    if (!done && part.toLowerCase() === target.toLowerCase()) {
+      done = true;
+      return (
+        <span
+          key={idx}
+          className="inline-block px-2 py-0.5 mx-0.5 rounded-lg bg-indigo-100/90 text-indigo-950 font-semibold"
+        >
+          {part}
+        </span>
+      );
+    }
+    return <span key={idx}>{part}</span>;
+  });
+}
+
+function renderEqualHighlighted(sentence) {
+  if (!sentence) return null;
+  const parts = sentence.split(/(==[^=]+==)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('==') && part.endsWith('==')) {
+      return (
+        <span
+          key={idx}
+          className="inline-block px-1.5 py-0.5 mx-0.5 rounded-md bg-indigo-100 text-indigo-950 font-semibold"
+        >
+          {part.slice(2, -2)}
+        </span>
+      );
+    }
+    return <span key={idx}>{part}</span>;
+  });
+}
+
+// Parseur Markdown React propre : aucun astérisque brut (* ou **) ne s'affiche jamais
+function renderInlineMarkdown(text) {
+  if (!text) return null;
+  const tokenRegex = /(\*\*[^*]+\*\*|==[^=]+==|`[^`]+`|\*[^*\n]+\*)/g;
+  const parts = text.split(tokenRegex);
+  return parts.map((part, idx) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return <strong key={idx} className="font-semibold text-[#1C1917]">{part.slice(2, -2)}</strong>;
+    }
+    if (part.startsWith('==') && part.endsWith('==') && part.length > 4) {
+      return (
+        <span key={idx} className="px-1.5 py-0.5 mx-0.5 rounded-md bg-indigo-100 text-indigo-950 font-semibold">
+          {part.slice(2, -2)}
+        </span>
+      );
+    }
+    if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+      return (
+        <code key={idx} className="px-1.5 py-0.5 rounded bg-stone-200/70 text-indigo-900 font-mono text-[11px]">
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+      return <em key={idx} className="italic">{part.slice(1, -1)}</em>;
+    }
+    // Nettoie tout astérisque isolé éventuel
+    return <span key={idx}>{part.replace(/\*\*/g, '')}</span>;
+  });
+}
+
+function MarkdownText({ text }) {
+  if (!text) return null;
+  const lines = text.split('\n');
+  const elements = [];
+  let listItems = [];
+  let listType = null;
+
+  const flushList = (keyPrefix) => {
+    if (listItems.length === 0) return;
+    if (listType === 'ol') {
+      elements.push(
+        <ol key={`ol_${keyPrefix}`} className="list-decimal list-inside space-y-1 my-1.5 pl-1">
+          {listItems.map((item, i) => (
+            <li key={i} className="leading-relaxed">{renderInlineMarkdown(item)}</li>
+          ))}
+        </ol>
+      );
+    } else {
+      elements.push(
+        <ul key={`ul_${keyPrefix}`} className="list-disc list-inside space-y-1 my-1.5 pl-1">
+          {listItems.map((item, i) => (
+            <li key={i} className="leading-relaxed">{renderInlineMarkdown(item)}</li>
+          ))}
+        </ul>
+      );
+    }
+    listItems = [];
+    listType = null;
+  };
+
+  lines.forEach((rawLine, idx) => {
+    const line = rawLine.trim();
+    if (!line) {
+      flushList(idx);
+      elements.push(<div key={`sp_${idx}`} className="h-1.5" />);
+      return;
+    }
+
+    const headingMatch = line.match(/^#{1,3}\s+(.*)$/);
+    if (headingMatch) {
+      flushList(idx);
+      elements.push(
+        <div key={`h_${idx}`} className="font-bold text-[#1C1917] text-xs mt-1.5 mb-0.5">
+          {renderInlineMarkdown(headingMatch[1])}
+        </div>
+      );
+      return;
+    }
+
+    const ulMatch = line.match(/^[-•*]\s+(.*)$/);
+    if (ulMatch) {
+      if (listType === 'ol') flushList(idx);
+      listType = 'ul';
+      listItems.push(ulMatch[1]);
+      return;
+    }
+
+    const olMatch = line.match(/^\d+[.)]\s+(.*)$/);
+    if (olMatch) {
+      if (listType === 'ul') flushList(idx);
+      listType = 'ol';
+      listItems.push(olMatch[1]);
+      return;
+    }
+
+    flushList(idx);
+    elements.push(
+      <p key={`p_${idx}`} className="leading-relaxed">
+        {renderInlineMarkdown(line)}
+      </p>
+    );
+  });
+
+  flushList('end');
+  return <div className="space-y-1">{elements}</div>;
+}
+
+// Parseur de blocs [[QCM]] ... [[/QCM]] générés à la volée par Gemini
+function parseAssistantResponse(rawText) {
+  const segments = [];
+  const regex = /\[\[QCM\]\]([\s\S]*?)\[\[\/QCM\]\]/g;
+  let lastIndex = 0;
+  let match;
+
+  while ((match = regex.exec(rawText)) !== null) {
+    const before = rawText.slice(lastIndex, match.index).trim();
+    if (before) segments.push({ type: 'text', content: before });
+
+    const block = match[1];
+    const getField = (name) => {
+      const m = block.match(new RegExp(`${name}\\s*:\\s*([\\s\\S]*?)(?=\\n(?:QUESTION|PHRASE|OPTIONS|REPONSE|NATURE|EXPLICATION)\\s*:|$)`, 'i'));
+      return m ? m[1].trim() : '';
+    };
+
+    const question = getField('QUESTION');
+    const phrase = getField('PHRASE');
+    const optionsRaw = getField('OPTIONS');
+    const reponseRaw = getField('REPONSE');
+    const nature = getField('NATURE');
+    const explication = getField('EXPLICATION');
+
+    const options = optionsRaw
+      .split('|')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const correctIndex = parseInt(reponseRaw, 10);
+
+    if (question && options.length >= 2 && !Number.isNaN(correctIndex) && correctIndex >= 0 && correctIndex < options.length) {
+      segments.push({
+        type: 'qcm',
+        qcm: { question, phrase, options, correctIndex, nature: nature || 'Général', explication }
+      });
+    } else {
+      segments.push({ type: 'text', content: block.trim() });
+    }
+    lastIndex = regex.lastIndex;
+  }
+
+  const after = rawText.slice(lastIndex).trim();
+  if (after) segments.push({ type: 'text', content: after });
+
+  if (segments.length === 0) {
+    segments.push({ type: 'text', content: rawText.trim() });
+  }
+  return segments;
+}
+
+
+
+function formatAxesSummary(axes, selection = null) {
+  if (!Array.isArray(axes)) return '';
+  const labels = [];
+  axes.forEach((ax, idx) => {
+    const chosenIdx = selection ? selection[idx] : ax.answer;
+    if (chosenIdx === undefined) return;
+    if (ax.optional && chosenIdx === 0) return;
+    const val = ax.options?.[chosenIdx];
+    if (val) labels.push(val);
+  });
+  return labels.length > 0 ? labels.join(' · ') : 'Aucune';
+}
+
+
+function mapNatureNameToId(name, topic = 'natures') {
+  if (!name) return 'general';
+  const n = name.toLowerCase();
+  if (n.includes('tessiture') || n.includes('voix') || n.includes('lyrique')) return 'mu_voix';
+  if (n.includes('opéra') || n.includes('opera') || n.includes('singspiel')) return 'mu_opera';
+  if (n.includes('époque') || n.includes('epoque') || n.includes('frise') || n.includes('baroque') || n.includes('romantique') || n.includes('classique')) return 'mu_epoques';
+  if (n.includes('danse macabre') || n.includes('carnaval') || n.includes('flûte') || n.includes('saint-saëns') || n.includes('mozart')) return 'mu_oeuvres';
+  if (n.includes('thème') || n.includes('timbre') || n.includes('intervalle') || n.includes('définition')) return 'mu_definitions';
+  if (n.includes('écoute') || n.includes('orchestre')) return 'mu_ecoute';
+  if (n.includes('période') || n.includes('periode') || n.includes('préhistoire') || n.includes('antiquité') || n.includes('moyen âge') || n.includes('renaissance')) return 'hida_periodes';
+  if (n.includes('domaine')) return 'hida_domaines';
+  if (n.includes('courant') || n.includes('impressionnisme') || n.includes('cubisme') || n.includes('surréalisme')) return 'hida_courants';
+  if (n.includes('rencontre') || n.includes('musée')) return 'hida_rencontre';
+  if (n.includes('vocabulaire') || n.includes('lexique')) return 'hida_vocabulaire';
+  if (n.includes('œuvre') || n.includes('oeuvre') || n.includes('artiste')) return topic === 'phrases' ? 'hida_oeuvres' : 'ap_legende';
+  if (n.includes('land art') || n.includes('goldsworthy') || n.includes('smithson') || n.includes('volume')) return 'ap_landart';
+  if (n.includes('carnet') || n.includes('croquis') || n.includes('observer') || n.includes('soto')) return 'ap_carnet';
+  if (n.includes('démarche') || n.includes('demarche') || n.includes('projection') || n.includes('réflexive')) return 'ap_demarche';
+  if (n.includes('cycle')) return 'ap_cycles';
+  if (n.includes('légende') || n.includes('legende') || n.includes('jospin') || n.includes('uccello')) return 'ap_legende';
+  if (n.includes('notion') || n.includes('espace') || n.includes('matière') || n.includes('couleur') || n.includes('support')) return 'ap_notions';
+  return 'general';
+}
+
+
+
+const LEGACY_STORAGE_KEY = 'artsmaitre_zen_v3';
+const STORAGE_KEY = 'artsmaitre_zen_v4';
+const TOPIC_STORAGE_KEY = 'artsmaitre_topic_v1';
+
+const API_KEY_STORAGE = 'grammamaitre_gemini_api_key_v1';
+const P2P_PREFIX = 'grammamaitre-key-v1-';
+
+function loadApiKey() {
+  try {
+    return localStorage.getItem(API_KEY_STORAGE) || '';
+  } catch {
+    return '';
+  }
+}
+
+function saveApiKey(key) {
+  try {
+    if (key) localStorage.setItem(API_KEY_STORAGE, key.trim());
+    else localStorage.removeItem(API_KEY_STORAGE);
+  } catch {
+    // ignore
+  }
+}
+
+function generateP2PCode(length = 5) {
+  // Alphabet sans caractères ambigus (0/O, 1/I/L)
+  const chars = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  let out = '';
+  const arr = new Uint32Array(length);
+  if (typeof window !== 'undefined' && window.crypto?.getRandomValues) {
+    window.crypto.getRandomValues(arr);
+    for (let i = 0; i < length; i++) out += chars[arr[i] % chars.length];
+  } else {
+    for (let i = 0; i < length; i++) out += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return out;
+}
+
+function detectDeviceLabel() {
+  if (typeof navigator === 'undefined') return 'Appareil inconnu';
+  const ua = navigator.userAgent || '';
+  if (/iPhone/i.test(ua)) return 'iPhone';
+  if (/iPad/i.test(ua)) return 'iPad';
+  if (/Android/i.test(ua)) return 'Mobile Android';
+  if (/Macintosh|Mac OS/i.test(ua)) return 'Mac';
+  if (/Windows/i.test(ua)) return 'PC Windows';
+  if (/Linux/i.test(ua)) return 'Linux';
+  return 'Appareil mobile / web';
+}
+
+let peerJsLoaderPromise = null;
+function loadPeerJS() {
+  if (typeof window === 'undefined') return Promise.reject(new Error('Navigateur requis'));
+  if (window.Peer) return Promise.resolve(window.Peer);
+  if (peerJsLoaderPromise) return peerJsLoaderPromise;
+
+  const urls = [
+    'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js',
+    'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'
+  ];
+
+  peerJsLoaderPromise = new Promise((resolve, reject) => {
+    const tryLoad = (idx) => {
+      if (idx >= urls.length) {
+        peerJsLoaderPromise = null;
+        reject(new Error('Impossible de charger le module P2P (vérifie ta connexion internet).'));
+        return;
+      }
+      const script = document.createElement('script');
+      script.src = urls[idx];
+      script.async = true;
+      script.onload = () => {
+        if (window.Peer) resolve(window.Peer);
+        else tryLoad(idx + 1);
+      };
+      script.onerror = () => tryLoad(idx + 1);
+      document.head.appendChild(script);
+    };
+    tryLoad(0);
+  });
+
+  return peerJsLoaderPromise;
+}
+
+const PEER_CONFIG = {
+  debug: 0,
+  config: {
+    iceServers: [
+      { urls: 'stun:stun.l.google.com:19302' },
+      { urls: 'stun:stun1.l.google.com:19302' },
+      { urls: 'stun:stun2.l.google.com:19302' },
+      { urls: 'stun:global.stun.twilio.com:3478' }
+    ]
+  }
+};
+
+// --- Double techno : Relais HTTPS/SSE chiffré de bout en bout (AES-GCM via Web Crypto) ---
+async function deriveRelayContext(code) {
+  const clean = code.trim().toUpperCase();
+  const enc = new TextEncoder();
+  let topicHash = '';
+  let cryptoKey = null;
+
+  if (typeof window !== 'undefined' && window.crypto?.subtle) {
+    const hashBuf = await window.crypto.subtle.digest('SHA-256', enc.encode(`gm-relay-topic-v2-${clean}`));
+    topicHash = Array.from(new Uint8Array(hashBuf))
+      .slice(0, 12)
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('');
+    const keyBuf = await window.crypto.subtle.digest('SHA-256', enc.encode(`gm-relay-aes-v2-${clean}`));
+    cryptoKey = await window.crypto.subtle.importKey('raw', keyBuf, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+  } else {
+    // Fallback simple si contexte non-HTTPS
+    topicHash = `fallback-${clean.toLowerCase()}`;
+  }
+
+  return { topic: `gm-key-${topicHash}`, cryptoKey };
+}
+
+async function encryptRelayMessage(cryptoKey, payloadObj) {
+  const json = JSON.stringify(payloadObj);
+  if (!cryptoKey || !window.crypto?.subtle) {
+    return `plain:${btoa(unescape(encodeURIComponent(json)))}`;
+  }
+  const iv = window.crypto.getRandomValues(new Uint8Array(12));
+  const enc = new TextEncoder().encode(json);
+  const cipherBuf = await window.crypto.subtle.encrypt({ name: 'AES-GCM', iv }, cryptoKey, enc);
+  const combined = new Uint8Array(iv.length + cipherBuf.byteLength);
+  combined.set(iv, 0);
+  combined.set(new Uint8Array(cipherBuf), iv.length);
+  let bin = '';
+  for (let i = 0; i < combined.length; i++) bin += String.fromCharCode(combined[i]);
+  return `aes:${btoa(bin)}`;
+}
+
+async function decryptRelayMessage(cryptoKey, rawStr) {
+  if (!rawStr || typeof rawStr !== 'string') return null;
+  try {
+    if (rawStr.startsWith('plain:')) {
+      return JSON.parse(decodeURIComponent(escape(atob(rawStr.slice(6)))));
+    }
+    if (rawStr.startsWith('aes:') && cryptoKey && window.crypto?.subtle) {
+      const bin = atob(rawStr.slice(4));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const iv = bytes.slice(0, 12);
+      const data = bytes.slice(12);
+      const plainBuf = await window.crypto.subtle.decrypt({ name: 'AES-GCM', iv }, cryptoKey, data);
+      return JSON.parse(new TextDecoder().decode(plainBuf));
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+async function sendRelayMessage(topic, cryptoKey, payloadObj) {
+  const body = await encryptRelayMessage(cryptoKey, payloadObj);
+  const res = await fetch(`https://ntfy.sh/${topic}`, {
+    method: 'POST',
+    body
+  });
+  if (!res.ok) throw new Error(`Relay HTTP ${res.status}`);
+}
+
+
+
+const DEFAULT_TOPIC_PROGRESS = {
+  completedSteps: [],
+  bestExamL1: null,
+  bestExamL2: null,
+  stats: {},
+  recentErrors: []
+};
+
+const DEFAULT_EVAL_META = {
+  attempts: 0,
+  bestScore: null,
+  lastScore: null,
+  seenSentences: []
+};
+
+const DEFAULT_ALL_PROGRESS = {
+  natures: { ...DEFAULT_TOPIC_PROGRESS },
+  phrases: { ...DEFAULT_TOPIC_PROGRESS },
+  musique: { ...DEFAULT_TOPIC_PROGRESS },
+  evaluations: {
+    natures: { ...DEFAULT_EVAL_META },
+    phrases: { ...DEFAULT_EVAL_META },
+    musique: { ...DEFAULT_EVAL_META },
+    general: { ...DEFAULT_EVAL_META }
+  }
+};
+
+function normalizeTopicProgress(raw) {
+  return { ...DEFAULT_TOPIC_PROGRESS, ...(raw || {}) };
+}
+
+function normalizeEvalMeta(raw, legacyBest = null, legacyHistory = []) {
+  const base = { ...DEFAULT_EVAL_META, ...(raw || {}) };
+  if (!Array.isArray(base.seenSentences)) base.seenSentences = [];
+  if (base.bestScore === null && typeof legacyBest === 'number') {
+    base.bestScore = legacyBest;
+  }
+  if (base.attempts === 0 && (typeof legacyBest === 'number' || (Array.isArray(legacyHistory) && legacyHistory.length > 0))) {
+    base.attempts = Math.max(1, Array.isArray(legacyHistory) ? legacyHistory.length : 0);
+  }
+  return base;
+}
+
+function loadAllProgress() {
+  try {
+    const rawV4 = localStorage.getItem(STORAGE_KEY);
+    if (rawV4) {
+      const parsed = JSON.parse(rawV4);
+      const nat = normalizeTopicProgress(parsed.natures);
+      const phr = normalizeTopicProgress(parsed.phrases);
+      const mus = normalizeTopicProgress(parsed.musique);
+      const evals = parsed.evaluations || {};
+      return {
+        natures: nat,
+        phrases: phr,
+        musique: mus,
+        evaluations: {
+          natures: normalizeEvalMeta(evals.natures, parsed.natures?.bestExamL2, parsed.natures?.examHistory?.l2),
+          phrases: normalizeEvalMeta(evals.phrases, parsed.phrases?.bestExamL2, parsed.phrases?.examHistory?.l2),
+          musique: normalizeEvalMeta(evals.musique, parsed.musique?.bestExamL2, parsed.musique?.examHistory?.l2),
+          general: normalizeEvalMeta(evals.general)
+        }
+      };
+    }
+    const rawV3 = localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (rawV3) {
+      const old = JSON.parse(rawV3);
+      return {
+        natures: normalizeTopicProgress(old),
+        phrases: normalizeTopicProgress(null),
+        musique: normalizeTopicProgress(null),
+        evaluations: {
+          natures: normalizeEvalMeta(null, old?.bestExamL2),
+          phrases: normalizeEvalMeta(null),
+          musique: normalizeEvalMeta(null),
+          general: normalizeEvalMeta(null)
+        }
+      };
+    }
+    return DEFAULT_ALL_PROGRESS;
+  } catch {
+    return DEFAULT_ALL_PROGRESS;
+  }
+}
+
+function loadSavedTopic() {
+  try {
+    const saved = localStorage.getItem(TOPIC_STORAGE_KEY);
+    return saved === 'phrases' || saved === 'musique' ? saved : 'natures';
+  } catch {
+    return 'natures';
+  }
+}
+
+function buildLocalEvaluationQuestions(mode, attemptIndex = 0) {
+  const banks = {
+    natures: [EXAM_BANK_L2, EXAM_BANK_L2_S2],
+    phrases: [PHRASES_EXAM_BANK_L2, PHRASES_EXAM_BANK_L2_S2],
+    musique: [MUSIQUE_EXAM_BANK_L2, MUSIQUE_EXAM_BANK_L2_S2]
+  };
+  if (banks[mode]) {
+    const [b1, b2] = banks[mode];
+    if (attemptIndex === 0) return shuffle(b1).slice(0, 20);
+    if (attemptIndex === 1) return shuffle(b2).slice(0, 20);
+    return shuffle([...b2, ...b1]).slice(0, 20);
+  }
+  // mode === 'general' : arts plastiques + histoire des arts + musique mélangés
+  const pick = (modeKey, n) => {
+    const [b1, b2] = banks[modeKey];
+    const pool = attemptIndex === 0 ? b1 : attemptIndex === 1 ? b2 : [...b2, ...b1];
+    return shuffle(pool).slice(0, n);
+  };
+  return shuffle([...pick('natures', 7), ...pick('phrases', 6), ...pick('musique', 7)]);
+}
+
+async function callGeminiWithBackoff(systemInstruction, messages, apiKey) {
+  const cleanKey = (apiKey || '').trim();
+  if (!cleanKey) {
+    throw new Error('NO_API_KEY');
+  }
+  const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(cleanKey)}`;
+
+  const contents = messages.map((m) => ({
+    role: m.role === 'assistant' ? 'model' : 'user',
+    parts: [{ text: m.rawText || m.text || '' }]
+  }));
+
+  const payload = {
+    contents,
+    systemInstruction: {
+      parts: [{ text: systemInstruction }]
+    }
+  };
+
+  const delays = [1000, 2000, 4000];
+  for (let attempt = 0; attempt <= delays.length; attempt++) {
+    try {
+      const response = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!response.ok) {
+        if (attempt < delays.length) {
+          await new Promise((r) => setTimeout(r, delays[attempt]));
+          continue;
+        }
+        throw new Error(`HTTP ${response.status}`);
+      }
+      const data = await response.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (text) return text;
+      throw new Error('Réponse vide');
+    } catch (err) {
+      if (attempt < delays.length) {
+        await new Promise((r) => setTimeout(r, delays[attempt]));
+      } else {
+        throw err;
+      }
+    }
+  }
+}
+
+
+
+
+async function generateAdaptiveExam({ mode, allProgress, evalMeta, apiKey, signal }) {
+  const cleanKey = (apiKey || '').trim();
+  if (!cleanKey) {
+    throw new Error('NO_API_KEY');
+  }
+
+  const naturesStats = allProgress.natures?.stats || {};
+  const phrasesStats = allProgress.phrases?.stats || {};
+  const musiqueStats = allProgress.musique?.stats || {};
+  const combinedStats =
+    mode === 'natures'
+      ? naturesStats
+      : mode === 'phrases'
+      ? phrasesStats
+      : mode === 'musique'
+      ? musiqueStats
+      : { ...naturesStats, ...phrasesStats, ...musiqueStats };
+
+  const combinedErrors =
+    mode === 'natures'
+      ? allProgress.natures?.recentErrors || []
+      : mode === 'phrases'
+      ? allProgress.phrases?.recentErrors || []
+      : mode === 'musique'
+      ? allProgress.musique?.recentErrors || []
+      : [...(allProgress.natures?.recentErrors || []), ...(allProgress.phrases?.recentErrors || []), ...(allProgress.musique?.recentErrors || [])].slice(0, 10);
+
+  const validSheets =
+    mode === 'natures'
+      ? NATURES_SHEETS
+      : mode === 'phrases'
+      ? PHRASES_SHEETS
+      : mode === 'musique'
+      ? MUSIQUE_SHEETS
+      : ALL_SHEETS;
+  const validNatureIds = validSheets.map((s) => s.id);
+
+  const refScore = typeof evalMeta?.lastScore === 'number' ? evalMeta.lastScore : evalMeta?.bestScore;
+  let adaptiveDirective = 'Niveau d\'évaluation complet et rigoureux (précision des notions et pièges classiques).';
+  if (typeof refScore === 'number') {
+    if (refScore < 12) {
+      adaptiveDirective = `Dernier résultat de ${refScore}/20 : consolide les fondamentaux avec des phrases claires tout en gardant le niveau d'exigence de l'évaluation, en ciblant prioritairement les notions ratées.`;
+    } else if (refScore < 17) {
+      adaptiveDirective = `Dernier résultat de ${refScore}/20 : bon niveau intermédiaire — mélange un tiers de révision ciblée sur les erreurs récentes et deux tiers de pièges précis.`;
+    } else {
+      adaptiveDirective = `Dernier résultat de ${refScore}/20 : excellent niveau — augmente subtilement la richesse des phrases, les homonymes délicats et les cumuls avancés.`;
+    }
+  }
+
+  const weakStats = Object.entries(combinedStats)
+    .map(([id, s]) => {
+      const total = s.right + s.wrong;
+      const rate = total > 0 ? Math.round((s.right / total) * 100) : 100;
+      const sheet = ALL_SHEETS.find((n) => n.id === id);
+      return { id, name: sheet ? sheet.name : id, rate, wrong: s.wrong };
+    })
+    .filter((x) => x.wrong > 0 && validNatureIds.includes(x.id))
+    .sort((a, b) => a.rate - b.rate)
+    .slice(0, 5);
+
+  const weakSummary = weakStats.length
+    ? weakStats.map((w) => `${w.name} (${w.rate}% de réussite)`).join(', ')
+    : 'Aucune lacune particulière détectée.';
+
+  const recentErrorsSummary = combinedErrors
+    .slice(0, 8)
+    .map((e) => `- "${e.sentence}" (cible: ${e.target}) : répondu "${e.chosen}" au lieu de "${e.correct}"`)
+    .join('\n') || 'Aucune erreur récente.';
+
+  const avoidList = (evalMeta?.seenSentences || []).slice(-40).join(' | ');
+
+  const naturesSpec = `ARTS PLASTIQUES (cours Marie Chatellier, ISFEC Bretagne, thème « L'art et la nature : la forêt ») :
+- 9 notions fondamentales : ESPACE, LUMIÈRE, COULEUR, MATIÈRE, SUPPORT, CORPS, TEMPS, OUTIL, FORME.
+- Définition : pratiques de création visuelle (plastikos = modelage) ; peinture, dessin, sculpture, collage, assemblage, photographie, vidéo, installation, performance, art numérique.
+- Démarche de création réflexive : projection, fabrication, recul (pause réflexive), phase évolutive ; logique Projection → Création → Ajustement → Restitution.
+- Cycles : C1 exploration sensible et expression personnelle ; C2 premiers choix plastiques intentionnels et verbalisation ; C3 approfondissement pratique/réflexion et rencontre avec les œuvres.
+- Carnet de croquis : observer et dessiner (Delacroix), explorer et expérimenter matières et couleurs (Laura Soto, Carnet de matières).
+- Sortir du carnet : Land Art (Smithson Spiral Jetty 1970, Goldsworthy 2013), productions in situ en matériaux naturels, du dessin au volume.
+- Légende d'œuvre : artiste, titre en italique, date, critères techniques, dimensions, lieu de conservation. Eva Jospin, La Forêt, 2012, carton et bois, Musée de la chasse et de la nature, Paris. Paolo Uccello, La chasse de nuit, vers 1470, tempera sur bois, Ashmolean Museum, Oxford.
+- Pour ces questions, "target" doit apparaître EXACTEMENT tel quel dans "sentence".`;
+
+  const phrasesSpec = `HISTOIRE DES ARTS (2 cours de 2 h, évaluation QCM sans pièges : vocabulaire, courants, œuvres, artistes, contexte historique) :
+- 5 grandes périodes et 6 domaines artistiques, liste d'exemples d'œuvres de référence.
+- Courants artistiques, œuvres et artistes vus en cours, replacés dans leur contexte historique.
+- Rencontre avec les œuvres : observer, décrire, analyser, interpréter ; vocabulaire précis de l'histoire des arts.
+- Pour les questions histoire des arts, crée majoritairement des QCM (4 choix) ET 3 à 4 questions interactives de type "axes" !
+- Format EXACT d'une question "axes" :
+  "type": "axes", "axes": [
+    {"label":"Période","options":["Renaissance","XIXe siècle"],"answer":0},
+    {"label":"Domaine","options":["Arts du visuel","Arts du son"],"answer":0}
+  ]
+  (2 ou 3 axes binaires vérifiés 2 fois, options adaptées à l'œuvre analysée !).
+- Pour les questions "axes", mets "target": "" et l'œuvre analysée dans "sentence".`;
+
+  const musiqueSpec = `ÉDUCATION MUSICALE (cours ISFEC Bretagne) :
+- Définitions : thème, timbre, intervalle, tessiture, opéra.
+- Les 7 époques de l'histoire de la musique dans l'ordre, d'après la frise du cours.
+- Œuvres : Danse Macabre et Carnaval des Animaux de Saint-Saëns, La Flûte Enchantée de Mozart (genre : singspiel, opéra en allemand avec dialogues parlés).
+- Voix et tessitures (de la plus grave à la plus aiguë), chant lyrique, genres pour la voix : opéra, lied, cantate ; opéra depuis 1600, Opéra de Rennes construit en 1836.
+- Pour les questions musique, crée majoritairement des QCM (4 choix) ET 3 à 4 questions interactives de type "axes" !
+- Format EXACT d'une question "axes" :
+  "type": "axes", "axes": [
+    {"label":"Compositeur","options":["Saint-Saëns","Mozart"],"answer":0},
+    {"label":"Époque","options":["Classique","Romantique"],"answer":1}
+  ]
+  (2 ou 3 axes binaires vérifiés 2 fois !).
+- Pour les questions "axes", mets "target": "" et l'œuvre analysée dans "sentence".`;
+
+  const modeRules =
+    mode === 'natures'
+      ? `SUJET DEMANDÉ : 20 questions QCM exclusivement sur LES ARTS PLASTIQUES.\n${naturesSpec}`
+      : mode === 'phrases'
+      ? `SUJET DEMANDÉ : 20 questions exclusivement sur L'HISTOIRE DES ARTS (dont 4 questions de type "axes" et 16 QCM).\n${phrasesSpec}`
+      : mode === 'musique'
+      ? `SUJET DEMANDÉ : 20 questions exclusivement sur L'ÉDUCATION MUSICALE (dont 4 questions de type "axes" et 16 QCM).\n${musiqueSpec}`
+      : `SUJET DEMANDÉ : ÉVALUATION GÉNÉRALE MÉLANGÉE — 7 questions arts plastiques + 6 questions histoire des arts + 7 questions musique (dont 2 à 3 questions de type "axes").\n\n${naturesSpec}\n\n${phrasesSpec}\n\n${musiqueSpec}`;
+
+  const systemInstruction = `Tu es un enseignant expert en didactique des enseignements artistiques (arts plastiques, histoire des arts, éducation musicale). Tu crées un sujet d'évaluation inédit de EXACTEMENT 20 questions en français.
+
+${modeRules}
+
+ADAPTATION AU PROFIL :
+- Calibrage : ${adaptiveDirective}
+- Points faibles à retravailler en priorité : ${weakSummary}
+- Erreurs récentes :
+${recentErrorsSummary}
+- Phrases déjà vues à NE PAS réutiliser : ${avoidList || 'aucune'}
+
+CONTRAINTES ABSOLUES DE FIABILITÉ :
+1. Retourne UNIQUEMENT un tableau JSON valide de 20 objets (aucun texte avant ou après).
+2. Pour un QCM classique, chaque objet contient :
+   - "natureId" : une des valeurs exactes suivantes : ${validNatureIds.join(', ')}
+   - "sentence" : phrase française naturelle, inédite et sans faute
+   - "target" : mot ou groupe exact présent dans sentence ou "" (pour les questions axes)
+   - "prompt" : consigne claire et courte
+   - "options" : tableau de EXACTEMENT 4 choix distincts, sans ambiguïté grammaticale
+   - "answer" : entier 0, 1, 2 ou 3
+   - "hint", "expRight", "expWrong", "testTip"
+3. Pour une question "axes" (histoire des arts ou musique), chaque objet contient :
+   - "type": "axes"
+   - "natureId": "hida_oeuvres" ou "mu_oeuvres" selon la matière
+   - "sentence", "target": "", "prompt", "axes" (2 ou 3 axes binaires d'analyse)
+   - "hint", "expRight", "expWrong", "testTip"`;
+
+  const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(cleanKey)}`;
+  const payload = {
+    contents: [{ role: 'user', parts: [{ text: 'Génère maintenant le tableau JSON de 20 questions inédites.' }] }],
+    systemInstruction: { parts: [{ text: systemInstruction }] },
+    generationConfig: {
+      responseMimeType: 'application/json',
+      temperature: 0.75
+    }
+  };
+
+  const response = await fetch(apiUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+    signal
+  });
+
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+
+  const data = await response.json();
+  const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+  const cleaned = rawText.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+
+  let parsed = JSON.parse(cleaned);
+  if (!Array.isArray(parsed) && Array.isArray(parsed?.questions)) {
+    parsed = parsed.questions;
+  }
+  if (!Array.isArray(parsed)) {
+    throw new Error('Format de sujet invalide');
+  }
+
+  const validated = [];
+  for (const item of parsed) {
+    if (!item || typeof item !== 'object') continue;
+    const sentence = String(item.sentence || '').trim();
+    if (!sentence) continue;
+
+    // Cas question interactive "axes" (4 couples d'opposés + Emphatique)
+    if (item.type === 'axes' && Array.isArray(item.axes) && item.axes.length >= 2 && mode !== 'natures') {
+      const cleanAxes = [];
+      let allAxesValid = true;
+      for (const ax of item.axes) {
+        const opts = Array.isArray(ax?.options) ? ax.options.map((o) => String(o || '').trim()).filter(Boolean) : [];
+        const ans = Number(ax?.answer);
+        if (opts.length < 2 || opts.length > 3 || !Number.isInteger(ans) || ans < 0 || ans >= opts.length) {
+          allAxesValid = false;
+          break;
+        }
+        cleanAxes.push({
+          label: String(ax.label || `Couple ${cleanAxes.length + 1}`).trim(),
+          options: opts,
+          answer: ans,
+          optional: Boolean(ax.optional || opts[0]?.toLowerCase() === 'absente')
+        });
+      }
+      if (allAxesValid && cleanAxes.length >= 2) {
+        validated.push({
+          type: 'axes',
+          natureId: mode === 'musique' ? 'mu_oeuvres' : 'hida_oeuvres',
+          sentence,
+          target: '',
+          prompt: String(item.prompt || 'Analyse sur chaque axe :').trim(),
+          axes: cleanAxes,
+          hint: String(item.hint || 'Décompose le mot en préfixe, radical et suffixe.').trim(),
+          expRight: String(item.expRight || formatAxesSummary(cleanAxes)).trim(),
+          expWrong: String(item.expWrong || 'Relis chaque axe de l\'analyse un par un.').trim(),
+          testTip: String(item.testTip || 'Replacer l\'œuvre dans sa période et son domaine.').trim()
+        });
+      }
+      continue;
+    }
+
+    const options = Array.isArray(item.options) ? item.options.map((o) => String(o || '').trim()).filter(Boolean) : [];
+    const answer = Number(item.answer);
+    if (options.length !== 4 || !Number.isInteger(answer) || answer < 0 || answer > 3) continue;
+
+    let natureId = validNatureIds.includes(item.natureId) ? item.natureId : '';
+    if (!natureId) {
+      const guessTopic = mode === 'phrases' || mode === 'musique' ? mode : 'natures';
+      const mapped = mapNatureNameToId(item.natureId || options[answer], guessTopic);
+      natureId = validNatureIds.includes(mapped) ? mapped : validNatureIds[0];
+    }
+
+    const isPhraseQuestion = PHRASES_SHEET_IDS.has(natureId);
+    let target = String(item.target || '').trim();
+    if (isPhraseQuestion) {
+      target = '';
+    } else if (target && !sentence.toLowerCase().includes(target.toLowerCase())) {
+      continue;
+    }
+
+    validated.push({
+      natureId,
+      sentence,
+      target,
+      prompt: String(
+        item.prompt || 'Choisis la bonne réponse :'
+      ).trim(),
+      options,
+      answer,
+      hint: String(item.hint || 'Décompose le mot en préfixe, radical et suffixe.').trim(),
+      expRight: String(item.expRight || `La bonne réponse est bien « ${options[answer]} ».`).trim(),
+      expWrong: String(item.expWrong || 'Relis bien la question et les indices du cours.').trim(),
+      testTip: String(item.testTip || 'Vérifie toujours avec la règle de la fiche liée.').trim()
+    });
+  }
+
+  if (validated.length < 12) {
+    throw new Error('Sujet incomplet');
+  }
+
+  if (validated.length < 20) {
+    const fallbackPool = buildLocalEvaluationQuestions(mode, 1);
+    const existingSentences = new Set(validated.map((q) => q.sentence.toLowerCase()));
+    for (const fb of fallbackPool) {
+      if (validated.length >= 20) break;
+      if (!existingSentences.has(fb.sentence.toLowerCase())) {
+        validated.push(fb);
+        existingSentences.add(fb.sentence.toLowerCase());
+      }
+    }
+  }
+
+  return validated.slice(0, 20);
+}
+
+
+// ============================================================================
+// 6. COMPOSANT PRINCIPAL
+// ============================================================================
+
+const EVAL_CATALOG = [
+  {
+    id: 'natures',
+    title: 'Arts plastiques',
+    subtitle: '9 notions, démarche réflexive, carnet de croquis, Land Art et légende d\'œuvre.'
+  },
+  {
+    id: 'phrases',
+    title: 'Histoire des arts',
+    subtitle: 'Périodes, domaines, courants, œuvres, artistes et vocabulaire (QCM).'
+  },
+  {
+    id: 'musique',
+    title: 'Éducation musicale',
+    subtitle: 'Définitions, 7 époques, œuvres et compositeurs, voix et opéra.'
+  },
+  {
+    id: 'general',
+    title: 'Évaluation générale',
+    subtitle: 'Arts plastiques, histoire des arts et musique mélangés, comme le jour J.'
+  }
+];
+
+export default function App() {
+  const [topic, setTopic] = useState(loadSavedTopic); // 'natures' | 'phrases'
+  const [tab, setTab] = useState('parcours'); // 'parcours' | 'fiches' | 'examen'
+  const [allProgress, setAllProgress] = useState(loadAllProgress);
+  const [activeStepId, setActiveStepId] = useState(null);
+  const [examConfig, setExamConfig] = useState(null);
+  const [examLoading, setExamLoading] = useState(null); // { mode, title, done } | null
+  const [confirmReset, setConfirmReset] = useState(false);
+  const [apiKey, setApiKey] = useState(loadApiKey);
+  const [showKeyModal, setShowKeyModal] = useState(false);
+  const examAbortRef = useRef(null);
+
+  const activeSteps = topic === 'natures' ? STEPS_DATA : topic === 'phrases' ? PHRASES_STEPS_DATA : MUSIQUE_STEPS_DATA;
+  const progress = allProgress[topic] || DEFAULT_TOPIC_PROGRESS;
+
+  const handleSelectTopic = useCallback((nextTopic) => {
+    setTopic(nextTopic);
+    setConfirmReset(false);
+    try {
+      localStorage.setItem(TOPIC_STORAGE_KEY, nextTopic);
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const handleUpdateApiKey = useCallback((newKey) => {
+    const trimmed = (newKey || '').trim();
+    setApiKey(trimmed);
+    saveApiKey(trimmed);
+  }, []);
+
+  const [liveContext, setLiveContext] = useState({
+    screen: 'Parcours (accueil)',
+    exercise: null
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(allProgress));
+    } catch {
+      // ignore
+    }
+  }, [allProgress]);
+
+  const recordResult = useCallback(
+    (natureId, isCorrect, errorMeta = null) => {
+      setAllProgress((prevAll) => {
+        const targetTopic = NATURES_SHEET_IDS.has(natureId)
+          ? 'natures'
+          : PHRASES_SHEET_IDS.has(natureId)
+          ? 'phrases'
+          : MUSIQUE_SHEET_IDS.has(natureId)
+          ? 'musique'
+          : topic;
+        const prev = prevAll[targetTopic] || DEFAULT_TOPIC_PROGRESS;
+        const key = natureId || 'general';
+        const current = prev.stats[key] || { right: 0, wrong: 0 };
+        const updatedStats = {
+          ...prev.stats,
+          [key]: {
+            right: current.right + (isCorrect ? 1 : 0),
+            wrong: current.wrong + (isCorrect ? 0 : 1)
+          }
+        };
+        let updatedErrors = prev.recentErrors;
+        if (!isCorrect && errorMeta) {
+          updatedErrors = [errorMeta, ...prev.recentErrors].slice(0, 10);
+        }
+        return {
+          ...prevAll,
+          [targetTopic]: { ...prev, stats: updatedStats, recentErrors: updatedErrors }
+        };
+      });
+    },
+    [topic]
+  );
+
+  const markStepDone = useCallback(
+    (stepId) => {
+      setAllProgress((prevAll) => {
+        const prev = prevAll[topic] || DEFAULT_TOPIC_PROGRESS;
+        return {
+          ...prevAll,
+          [topic]: {
+            ...prev,
+            completedSteps: prev.completedSteps.includes(stepId)
+              ? prev.completedSteps
+              : [...prev.completedSteps, stepId]
+          }
+        };
+      });
+    },
+    [topic]
+  );
+
+  const saveEvaluationResult = useCallback((mode, score, questions) => {
+    setAllProgress((prevAll) => {
+      const prevMeta = prevAll.evaluations?.[mode] || { ...DEFAULT_EVAL_META };
+      const newSentences = (questions || []).map((q) => q?.sentence).filter(Boolean);
+      const mergedSeen = Array.from(new Set([...(prevMeta.seenSentences || []), ...newSentences])).slice(-60);
+      const updatedMeta = {
+        attempts: (prevMeta.attempts || 0) + 1,
+        bestScore: prevMeta.bestScore === null ? score : Math.max(prevMeta.bestScore, score),
+        lastScore: score,
+        seenSentences: mergedSeen
+      };
+
+      const nextAll = {
+        ...prevAll,
+        evaluations: {
+          ...prevAll.evaluations,
+          [mode]: updatedMeta
+        }
+      };
+
+      if (mode === 'natures' || mode === 'phrases' || mode === 'musique') {
+        const tProg = prevAll[mode] || DEFAULT_TOPIC_PROGRESS;
+        nextAll[mode] = {
+          ...tProg,
+          bestExamL2: tProg.bestExamL2 === null ? score : Math.max(tProg.bestExamL2, score)
+        };
+      }
+
+      return nextAll;
+    });
+  }, []);
+
+  const handleStartEvaluation = useCallback(
+    async (mode) => {
+      const meta = allProgress.evaluations?.[mode] || DEFAULT_EVAL_META;
+      const item = EVAL_CATALOG.find((e) => e.id === mode) || EVAL_CATALOG[0];
+      const attempts = meta.attempts || 0;
+
+      // 1re fois : toujours le sujet fixe déjà prêt (fonctionne immédiatement sans clé API)
+      if (attempts === 0) {
+        const questions = buildLocalEvaluationQuestions(mode, 0);
+        setExamConfig({
+          mode,
+          title: item.title,
+          questions,
+          isRetryErrors: false
+        });
+        return;
+      }
+
+      // 2e fois et suivantes : si clé API configurée, barre de chargement + création d'un nouveau sujet adapté
+      if (apiKey) {
+        if (examAbortRef.current) {
+          try {
+            examAbortRef.current.abort();
+          } catch {
+            // ignore
+          }
+        }
+        const controller = new AbortController();
+        examAbortRef.current = controller;
+
+        setExamLoading({ mode, title: item.title, done: false });
+
+        try {
+          const generated = await generateAdaptiveExam({
+            mode,
+            allProgress,
+            evalMeta: meta,
+            apiKey,
+            signal: controller.signal
+          });
+
+          if (controller.signal.aborted) return;
+          setExamLoading({ mode, title: item.title, done: true });
+          await new Promise((r) => setTimeout(r, 260));
+          if (controller.signal.aborted) return;
+
+          setExamLoading(null);
+          setExamConfig({
+            mode,
+            title: item.title,
+            questions: generated,
+            isRetryErrors: false
+          });
+          return;
+        } catch (err) {
+          if (err?.name === 'AbortError') return;
+          // Secours silencieux sur la 2e banque locale si erreur réseau/API
+          setExamLoading(null);
+        }
+      }
+
+      // Sans clé API (ou secours réseau) : lance une nouvelle série locale variée
+      const fallbackQuestions = buildLocalEvaluationQuestions(mode, attempts);
+      setExamConfig({
+        mode,
+        title: item.title,
+        questions: fallbackQuestions,
+        isRetryErrors: false
+      });
+    },
+    [allProgress, apiKey]
+  );
+
+  const handleCancelExamLoading = useCallback(() => {
+    if (examAbortRef.current) {
+      try {
+        examAbortRef.current.abort();
+      } catch {
+        // ignore
+      }
+    }
+    setExamLoading(null);
+  }, []);
+
+  const handleReset = () => {
+    setAllProgress((prevAll) => ({
+      ...prevAll,
+      [topic]: normalizeTopicProgress(null),
+      evaluations: {
+        ...prevAll.evaluations,
+        [topic]: { ...DEFAULT_EVAL_META }
+      }
+    }));
+    setConfirmReset(false);
+  };
+
+  useEffect(() => {
+    if (activeStepId === null && examConfig === null && examLoading === null) {
+      const topicLabel = topic === 'natures' ? 'Arts plastiques' : topic === 'phrases' ? 'Histoire des arts' : 'Éducation musicale';
+      const labels = {
+        parcours: `${topicLabel} — Parcours (${activeSteps.length} étapes)`,
+        fiches: `${topicLabel} — Fiches de révision`,
+        examen: 'Évaluations /20'
+      };
+      setLiveContext({ screen: labels[tab] || 'Accueil', exercise: null });
+    }
+  }, [tab, topic, activeStepId, examConfig, examLoading, activeSteps.length]);
+
+  const nextStep = activeSteps.find((s) => !progress.completedSteps.includes(s.id)) || activeSteps[0];
+
+  const assistantProgress = useMemo(() => {
+    if (examConfig?.mode === 'general' || tab === 'examen') {
+      return {
+        ...progress,
+        stats: { ...(allProgress.natures?.stats || {}), ...(allProgress.phrases?.stats || {}), ...(allProgress.musique?.stats || {}) },
+        recentErrors: [
+          ...(allProgress.natures?.recentErrors || []),
+          ...(allProgress.phrases?.recentErrors || []),
+          ...(allProgress.musique?.recentErrors || [])
+        ].slice(0, 10)
+      };
+    }
+    return progress;
+  }, [allProgress, progress, examConfig, tab]);
+
+  return (
+    <div className="min-h-screen bg-[#FAF9F6] text-[#1C1917] font-sans selection:bg-indigo-100 selection:text-indigo-900">
+      {activeStepId !== null ? (
+        <StepPlayer
+          step={activeSteps.find((s) => s.id === activeStepId)}
+          totalSteps={activeSteps.length}
+          onClose={() => setActiveStepId(null)}
+          onComplete={() => markStepDone(activeStepId)}
+          onRecordResult={recordResult}
+          onContextChange={setLiveContext}
+          onNextStep={
+            activeStepId < activeSteps.length
+              ? () => setActiveStepId(activeStepId + 1)
+              : () => {
+                  setActiveStepId(null);
+                  setTab('examen');
+                }
+          }
+        />
+      ) : examLoading !== null ? (
+        <ExamLoadingScreen
+          title={examLoading.title}
+          done={examLoading.done}
+          onCancel={handleCancelExamLoading}
+        />
+      ) : examConfig !== null ? (
+        <ExamPlayer
+          mode={examConfig.mode}
+          examTitle={examConfig.title}
+          initialQuestions={examConfig.questions}
+          isRetryErrors={Boolean(examConfig.isRetryErrors)}
+          onClose={() => setExamConfig(null)}
+          onRecordResult={recordResult}
+          onContextChange={setLiveContext}
+          onFinish={(score) => {
+            if (!examConfig.isRetryErrors) {
+              saveEvaluationResult(examConfig.mode, score, examConfig.questions);
+            }
+          }}
+          onRetryErrors={(wrongQs) =>
+            setExamConfig({
+              ...examConfig,
+              questions: wrongQs,
+              isRetryErrors: true
+            })
+          }
+          onNewEvaluation={() => {
+            const m = examConfig.mode;
+            setExamConfig(null);
+            handleStartEvaluation(m);
+          }}
+        />
+      ) : (
+        <>
+          <header className="sticky top-0 z-20 bg-[#FAF9F6]/95 backdrop-blur-md border-b border-[#E7E5E0]">
+            <div className="max-w-2xl mx-auto px-4 sm:px-5 h-14 sm:h-16 flex items-center justify-between gap-2">
+              <button
+                onClick={() => setTab('parcours')}
+                className="font-bold text-base sm:text-lg tracking-tight text-[#1C1917] shrink-0"
+              >
+                ArtsMaître
+              </button>
+
+              <nav className="hidden sm:flex items-center gap-1">
+                {[
+                  { id: 'parcours', label: 'Parcours' },
+                  { id: 'fiches', label: 'Fiches' },
+                  { id: 'examen', label: 'Examen' }
+                ].map((item) => (
+                  <button
+                    key={item.id}
+                    onClick={() => setTab(item.id)}
+                    className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition shrink-0 ${
+                      tab === item.id
+                        ? 'bg-[#1C1917] text-white'
+                        : 'text-stone-500 hover:text-[#1C1917] hover:bg-stone-200/60'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </nav>
+
+              <button
+                onClick={() => setShowKeyModal(true)}
+                className="p-2 rounded-full text-stone-400 hover:text-[#1C1917] hover:bg-stone-200/60 transition shrink-0"
+                title="Clé API"
+                aria-label="Paramètres clé API"
+              >
+                <Key className="w-4 h-4" />
+              </button>
+            </div>
+          </header>
+
+          <main className="max-w-2xl mx-auto px-4 sm:px-5 py-5 sm:py-8 pb-36 sm:pb-24 space-y-6">
+            {/* SÉLECTEUR DE CHAPITRE (UNIQUEMENT SUR PARCOURS ET FICHES) */}
+            {tab !== 'examen' && (
+              <div className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-stone-200/60 border border-[#E7E5E0]">
+                <button
+                  type="button"
+                  onClick={() => handleSelectTopic('natures')}
+                  className={`px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 ${
+                    topic === 'natures'
+                      ? 'bg-white text-[#1C1917] shadow-xs'
+                      : 'text-stone-500 hover:text-[#1C1917]'
+                  }`}
+                >
+                  <span className="truncate">Arts plastiques</span>
+                  <span
+                    className={`text-[10px] px-1.5 py-0.5 rounded-full tabular-nums ${
+                      topic === 'natures' ? 'bg-indigo-50 text-indigo-700' : 'bg-stone-200/80 text-stone-500'
+                    }`}
+                  >
+                    {allProgress.natures.completedSteps.length}/{STEPS_DATA.length}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSelectTopic('phrases')}
+                  className={`px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 ${
+                    topic === 'phrases'
+                      ? 'bg-white text-[#1C1917] shadow-xs'
+                      : 'text-stone-500 hover:text-[#1C1917]'
+                  }`}
+                >
+                  <span className="truncate">Histoire des arts</span>
+                  <span
+                    className={`text-[10px] px-1.5 py-0.5 rounded-full tabular-nums ${
+                      topic === 'phrases' ? 'bg-indigo-50 text-indigo-700' : 'bg-stone-200/80 text-stone-500'
+                    }`}
+                  >
+                    {allProgress.phrases.completedSteps.length}/{PHRASES_STEPS_DATA.length}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSelectTopic('musique')}
+                  className={`px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 ${
+                    topic === 'musique'
+                      ? 'bg-white text-[#1C1917] shadow-xs'
+                      : 'text-stone-500 hover:text-[#1C1917]'
+                  }`}
+                >
+                  <span className="truncate">Musique</span>
+                  <span
+                    className={`text-[10px] px-1.5 py-0.5 rounded-full tabular-nums ${
+                      topic === 'musique' ? 'bg-indigo-50 text-indigo-700' : 'bg-stone-200/80 text-stone-500'
+                    }`}
+                  >
+                    {allProgress.musique.completedSteps.length}/{MUSIQUE_STEPS_DATA.length}
+                  </span>
+                </button>
+              </div>
+            )}
+
+            {tab === 'parcours' && (
+              <div className="space-y-6 sm:space-y-8">
+                <div className="space-y-3">
+                  <div>
+                    <h1 className="text-xl sm:text-2xl font-bold text-[#1C1917]">
+                      {topic === 'natures' ? 'Parcours : Arts plastiques' : topic === 'phrases' ? 'Parcours : Histoire des arts' : 'Parcours : Éducation musicale'}
+                    </h1>
+                    <p className="text-xs sm:text-sm text-stone-500 mt-1">
+                      {topic === 'natures'
+                        ? '9 notions, démarche réflexive, carnet de croquis et Land Art — environ 20 minutes.'
+                        : topic === 'phrases'
+                        ? 'Périodes, domaines, courants, œuvres et vocabulaire — environ 20 minutes.'
+                        : 'Définitions, 7 époques, œuvres, voix et opéra — environ 20 minutes.'}
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-between text-sm text-stone-500">
+                    <span>{progress.completedSteps.length} / {activeSteps.length} étapes terminées</span>
+                    <span>{Math.round((progress.completedSteps.length / activeSteps.length) * 100)}%</span>
+                  </div>
+                  <div className="w-full h-2 bg-stone-200/80 rounded-full overflow-hidden">
+                    <div
+                      className="h-full bg-indigo-600 rounded-full transition-all duration-500"
+                      style={{ width: `${(progress.completedSteps.length / activeSteps.length) * 100}%` }}
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  {activeSteps.map((s) => {
+                    const done = progress.completedSteps.includes(s.id);
+                    const isCurrent = s.id === nextStep.id;
+                    const exoCount = s.cards.filter((c) => c.type !== 'memo').length;
+                    return (
+                      <div
+                        key={s.id}
+                        className={`p-4 sm:p-5 rounded-3xl border transition duration-200 ${
+                          isCurrent
+                            ? 'bg-white border-indigo-200 shadow-xs'
+                            : 'bg-white/80 border-[#E7E5E0] hover:bg-white'
+                        }`}
+                      >
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+                          <div className="flex items-start gap-3 sm:gap-4 min-w-0">
+                            <div
+                              className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold shrink-0 mt-0.5 ${
+                                done
+                                  ? 'bg-emerald-100 text-emerald-700'
+                                  : isCurrent
+                                  ? 'bg-indigo-100 text-indigo-700'
+                                  : 'bg-stone-100 text-stone-500'
+                              }`}
+                            >
+                              {done ? <Check className="w-4 h-4" /> : s.id}
+                            </div>
+                            <div className="min-w-0">
+                              <div className="font-semibold text-[#1C1917] text-sm sm:text-base">{s.title}</div>
+                              <div className="text-xs text-stone-500 mt-0.5 leading-relaxed">
+                                {s.subtitle} · {exoCount} exercices
+                              </div>
+                            </div>
+                          </div>
+
+                          <button
+                            onClick={() => setActiveStepId(s.id)}
+                            className={`w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-2xl text-xs font-semibold shrink-0 transition active:scale-[0.98] inline-flex items-center justify-center gap-1.5 ${
+                              isCurrent
+                                ? 'bg-indigo-600 hover:bg-indigo-700 text-white'
+                                : 'bg-stone-100 hover:bg-stone-200 text-stone-700'
+                            }`}
+                          >
+                            {done ? 'Refaire' : isCurrent && progress.completedSteps.length > 0 ? 'Reprendre' : 'Commencer'}
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="pt-4 text-center">
+                  {!confirmReset ? (
+                    <button
+                      onClick={() => setConfirmReset(true)}
+                      className="text-xs text-stone-400 hover:text-stone-600 transition py-2"
+                    >
+                      Réinitialiser ma progression ({topic === 'natures' ? 'Arts plastiques' : topic === 'phrases' ? 'Histoire des arts' : 'Musique'})
+                    </button>
+                  ) : (
+                    <div className="inline-flex items-center gap-3 bg-white px-4 py-2.5 rounded-2xl border border-[#E7E5E0] text-xs">
+                      <span className="text-stone-600">Remettre à zéro ce chapitre ?</span>
+                      <button onClick={handleReset} className="font-semibold text-rose-600 hover:underline">
+                        Oui
+                      </button>
+                      <button onClick={() => setConfirmReset(false)} className="text-stone-400 hover:text-stone-600">
+                        Annuler
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {tab === 'fiches' && <SheetsView topic={topic} />}
+
+            {tab === 'examen' && (
+              <ExamIntroView
+                evaluations={allProgress.evaluations}
+                onStart={handleStartEvaluation}
+              />
+            )}
+          </main>
+
+          {/* BARRE DE NAVIGATION MOBILE FIXE EN BAS (3 ONGLETS) */}
+          <nav
+            className="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#E7E5E0] px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+            aria-label="Navigation mobile"
+          >
+            <div className="grid grid-cols-3 gap-1 max-w-md mx-auto">
+              {[
+                { id: 'parcours', label: 'Parcours', Icon: Map },
+                { id: 'fiches', label: 'Fiches', Icon: BookOpen },
+                { id: 'examen', label: 'Examen', Icon: GraduationCap }
+              ].map(({ id, label, Icon }) => {
+                const active = tab === id;
+                return (
+                  <button
+                    key={id}
+                    onClick={() => setTab(id)}
+                    className={`flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-2xl transition active:scale-95 ${
+                      active ? 'text-indigo-600 bg-indigo-50/70 font-semibold' : 'text-stone-500'
+                    }`}
+                  >
+                    <Icon className="w-5 h-5" />
+                    <span className="text-[11px] leading-tight">{label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </nav>
+        </>
+      )}
+
+      {/* MODAL CLÉ API & PARTAGE P2P */}
+      {showKeyModal && (
+        <ApiKeyP2PModal
+          apiKey={apiKey}
+          onSaveKey={handleUpdateApiKey}
+          onClose={() => setShowKeyModal(false)}
+        />
+      )}
+
+      {/* ASSISTANT DISCRET */}
+      <FloatingAssistant
+        topic={examConfig?.mode === 'phrases' || examConfig?.mode === 'musique' || examConfig?.mode === 'natures' ? examConfig.mode : topic}
+        liveContext={liveContext}
+        progress={assistantProgress}
+        onRecordResult={recordResult}
+        apiKey={apiKey}
+        onOpenKeyModal={() => setShowKeyModal(true)}
+      />
+    </div>
+  );
+}
+
+
+// ============================================================================
+// 7. BLOC DE CORRECTION PÉDAGOGIQUE + FICHE INTÉGRÉE
+// ============================================================================
+
+function InlineSheetDrawer({ natureId }) {
+  const [open, setOpen] = useState(false);
+  const sheet = ALL_SHEETS.find((s) => s.id === natureId);
+  if (!sheet) return null;
+
+  const categoryLabels = {
+    variable: 'Arts plastiques',
+    invariable: 'Arts plastiques',
+    type: 'Histoire des arts',
+    forme: 'Histoire des arts'
+  };
+
+  return (
+    <div className="pt-2 border-t border-black/5">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 hover:text-indigo-900 transition"
+      >
+        <BookOpen className="w-3.5 h-3.5" />
+        {open ? 'Masquer la fiche liée' : `Voir la fiche liée (${sheet.name})`}
+        {open ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+      </button>
+
+      {open && (
+        <div className="mt-3 p-4 rounded-2xl bg-white border border-[#E7E5E0] space-y-3 text-left">
+          <div>
+            <div className="text-xs font-bold uppercase tracking-wider text-indigo-600">
+              {categoryLabels[sheet.category] || 'Fiche'} — {sheet.name}
+            </div>
+            <p className="text-xs text-stone-600 mt-1">{sheet.summary}</p>
+          </div>
+          <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
+            {sheet.items.map((it, idx) => (
+              <div key={idx} className="p-2.5 rounded-xl bg-[#FAF9F6] border border-[#E7E5E0]/80 text-xs space-y-1">
+                <div className="font-semibold text-[#1C1917]">
+                  {it.title} <span className="font-normal text-stone-500">— {it.desc}</span>
+                </div>
+                <div className="font-mono text-[11px] text-stone-700">{it.words}</div>
+                <div className="italic text-stone-500">Ex : {it.example}</div>
+              </div>
+            ))}
+          </div>
+          {sheet.pitfalls && (
+            <div className="text-xs text-amber-900 bg-amber-50/80 border border-amber-200/70 p-2.5 rounded-xl">
+              <strong>Piège à éviter :</strong> {sheet.pitfalls}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function FeedbackBlock({ isCorrect, correctLabel, explanationRight, explanationWrong, testTip, natureId, onContinue, continueLabel = 'Continuer (Entrée)' }) {
+  return (
+    <div
+      className={`rounded-3xl p-5 border space-y-3.5 ${
+        isCorrect ? 'bg-emerald-50/80 border-emerald-200' : 'bg-amber-50/80 border-amber-200'
+      }`}
+    >
+      <div className="flex items-start gap-3">
+        {isCorrect ? (
+          <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+        ) : (
+          <XCircle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
+        )}
+        <div className="text-sm space-y-1.5 flex-1">
+          <div className={`font-bold ${isCorrect ? 'text-emerald-900' : 'text-amber-950'}`}>
+            {isCorrect ? 'Bonne réponse ! Pourquoi tu as eu bon :' : `Pas tout à fait — Bonne réponse : ${correctLabel}`}
+          </div>
+          {isCorrect ? (
+            <p className="text-stone-700 leading-relaxed">{explanationRight}</p>
+          ) : (
+            <div className="space-y-1.5 text-stone-700 leading-relaxed">
+              <p>{explanationWrong}</p>
+              <p className="text-stone-800"><strong>Pourquoi « {correctLabel} » :</strong> {explanationRight}</p>
+            </div>
+          )}
+          {testTip && (
+            <div className="text-xs font-medium text-stone-700 bg-white/80 px-3 py-2 rounded-xl border border-black/5">
+              💡 <strong>Test infaillible :</strong> {testTip}
+            </div>
+          )}
+        </div>
+      </div>
+
+      <InlineSheetDrawer natureId={natureId} />
+
+      <button
+        onClick={onContinue}
+        className={`w-full py-3.5 sm:py-3 rounded-2xl font-semibold text-sm text-white transition active:scale-[0.98] ${
+          isCorrect ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-[#1C1917] hover:bg-stone-800'
+        }`}
+      >
+        {continueLabel === 'Continuer (Entrée)' ? (
+          <>
+            Continuer <span className="hidden sm:inline">(Entrée)</span>
+          </>
+        ) : (
+          continueLabel
+        )}
+      </button>
+    </div>
+  );
+}
+
+
+
+// ============================================================================
+// 8. LECTEUR D'ÉTAPE (MODE FOCUS + COUPLES D'OPPOSÉS + ARDOISE + BOUCLE ERREURS)
+// ============================================================================
+
+function StepPlayer({ step, totalSteps, onClose, onComplete, onRecordResult, onContextChange, onNextStep }) {
+  const [queue, setQueue] = useState(() => step.cards.map((c, i) => ({ ...c, _uid: `${step.id}_${i}`, _isRetry: false })));
+  const [index, setIndex] = useState(0);
+  const [finished, setFinished] = useState(false);
+  const [selectedOpt, setSelectedOpt] = useState(null);
+  const [axesSelection, setAxesSelection] = useState({});
+  const [axesSubmitted, setAxesSubmitted] = useState(false);
+  const [showHint, setShowHint] = useState(false);
+  const [ardoiseRevealed, setArdoiseRevealed] = useState(false);
+  const [ardoiseChecked, setArdoiseChecked] = useState({});
+  const [ardoiseTimerOn, setArdoiseTimerOn] = useState(false);
+  const [ardoiseSeconds, setArdoiseSeconds] = useState(0);
+  const [firstTryCorrect, setFirstTryCorrect] = useState(0);
+  const [seenIds, setSeenIds] = useState({});
+
+  useEffect(() => {
+    setQueue(step.cards.map((c, i) => ({ ...c, _uid: `${step.id}_${i}`, _isRetry: false })));
+    setIndex(0);
+    setFinished(false);
+    setSelectedOpt(null);
+    setAxesSelection({});
+    setAxesSubmitted(false);
+    setShowHint(false);
+    setArdoiseRevealed(false);
+    setArdoiseChecked({});
+    setArdoiseTimerOn(false);
+    setArdoiseSeconds(0);
+    setFirstTryCorrect(0);
+    setSeenIds({});
+  }, [step]);
+
+  const card = queue[index];
+  const interactiveTotal = useMemo(() => step.cards.filter((c) => c.type !== 'memo').length, [step.cards]);
+
+  useEffect(() => {
+    if (!ardoiseTimerOn || ardoiseRevealed || card?.type !== 'ardoise') return;
+    const id = setInterval(() => setArdoiseSeconds((s) => s + 1), 1000);
+    return () => clearInterval(id);
+  }, [ardoiseTimerOn, ardoiseRevealed, card]);
+
+  useEffect(() => {
+    if (finished || !card) {
+      onContextChange({ screen: `Étape ${step.id} terminée (${step.title})`, exercise: null });
+      return;
+    }
+    if (card.type === 'memo') {
+      onContextChange({ screen: `Étape ${step.id} : ${step.title} (Mémo)`, exercise: null });
+      return;
+    }
+    if (card.type === 'ardoise') {
+      onContextChange({
+        screen: `Étape ${step.id} : ${step.title} (Exercice sur ardoise)`,
+        exercise: { type: 'ardoise', sentence: card.prompt, target: card.title, prompt: card.prompt, options: card.checklist, userChoice: null, correctAnswer: card.checklist.join(' ; ') }
+      });
+      return;
+    }
+    if (card.type === 'axes') {
+      const expectedStr = formatAxesSummary(card.axes);
+      const userStr = axesSubmitted
+        ? formatAxesSummary(card.axes, axesSelection)
+        : null;
+      onContextChange({
+        screen: `Étape ${step.id} : ${step.title}`,
+        exercise: {
+          type: 'axes',
+          sentence: card.sentence || '',
+          target: '',
+          prompt: card.prompt,
+          options: card.axes.map((a) => a.options.join(' / ')),
+          userChoice: userStr,
+          correctAnswer: expectedStr,
+          explanation: card.explanationRight
+        }
+      });
+      return;
+    }
+    const correctIdx = card.type === 'clickword' ? card.correctIndex : card.answer;
+    const optionsList = card.type === 'clickword' ? card.tokens : card.options;
+    onContextChange({
+      screen: `Étape ${step.id} : ${step.title}`,
+      exercise: {
+        type: card.type,
+        sentence: card.type === 'duel' ? `A : ${card.sentenceA} | B : ${card.sentenceB}` : card.type === 'clickword' ? card.tokens.join(' ') : card.sentence || '',
+        target: card.target || card.word || '',
+        prompt: card.prompt,
+        options: optionsList,
+        userChoice: selectedOpt !== null ? optionsList[selectedOpt] : null,
+        correctAnswer: optionsList[correctIdx],
+        explanation: card.explanationRight
+      }
+    });
+  }, [step, card, finished, selectedOpt, axesSubmitted, axesSelection, onContextChange]);
+
+  const goNext = useCallback(
+    (shouldRepeat = false) => {
+      let nextQueue = queue;
+      if (shouldRepeat && card) {
+        nextQueue = [...queue, { ...card, _uid: `${card._uid}_r${queue.length}`, _isRetry: true }];
+        setQueue(nextQueue);
+      }
+      if (index + 1 >= nextQueue.length) {
+        setFinished(true);
+        onComplete();
+      } else {
+        setIndex((i) => i + 1);
+        setSelectedOpt(null);
+        setAxesSelection({});
+        setAxesSubmitted(false);
+        setShowHint(false);
+        setArdoiseRevealed(false);
+        setArdoiseChecked({});
+        setArdoiseTimerOn(false);
+        setArdoiseSeconds(0);
+      }
+    },
+    [queue, card, index, onComplete]
+  );
+
+  const handleArdoiseDecision = useCallback(
+    (isMastered) => {
+      if (!card) return;
+      const baseId = card._uid.split('_r')[0];
+      if (!seenIds[baseId]) {
+        setSeenIds((prev) => ({ ...prev, [baseId]: true }));
+        if (isMastered) setFirstTryCorrect((n) => n + 1);
+      }
+      onRecordResult(
+        card.natureId,
+        isMastered,
+        !isMastered
+          ? {
+              sentence: card.prompt,
+              target: card.title,
+              chosen: 'À revoir sur ardoise',
+              correct: card.checklist[0] || card.title,
+              natureId: card.natureId
+            }
+          : null
+      );
+      goNext(!isMastered);
+    },
+    [card, seenIds, onRecordResult, goNext]
+  );
+
+  const handleAnswer = useCallback(
+    (choiceIdx) => {
+      if (selectedOpt !== null || !card) return;
+      setSelectedOpt(choiceIdx);
+      const correctIdx = card.type === 'clickword' ? card.correctIndex : card.answer;
+      const isRight = choiceIdx === correctIdx;
+      const optionsList = card.type === 'clickword' ? card.tokens : card.options;
+
+      const baseId = card._uid.split('_r')[0];
+      if (!seenIds[baseId]) {
+        setSeenIds((prev) => ({ ...prev, [baseId]: true }));
+        if (isRight) setFirstTryCorrect((n) => n + 1);
+      }
+
+      onRecordResult(
+        card.natureId,
+        isRight,
+        !isRight
+          ? {
+              sentence: card.type === 'duel' ? `${card.sentenceA} / ${card.sentenceB}` : card.type === 'clickword' ? card.tokens.join(' ') : card.sentence || card.prompt,
+              target: card.target || card.word || '',
+              chosen: optionsList[choiceIdx],
+              correct: optionsList[correctIdx],
+              natureId: card.natureId
+            }
+          : null
+      );
+    },
+    [selectedOpt, card, seenIds, onRecordResult]
+  );
+
+  const allAxesPicked =
+    card?.type === 'axes' &&
+    Array.isArray(card.axes) &&
+    card.axes.every((_, idx) => axesSelection[idx] !== undefined);
+
+  const axesAllRight =
+    card?.type === 'axes' &&
+    Array.isArray(card.axes) &&
+    card.axes.every((ax, idx) => axesSelection[idx] === ax.answer);
+
+  const handleSubmitAxes = useCallback(() => {
+    if (!card || card.type !== 'axes' || axesSubmitted || !allAxesPicked) return;
+    setAxesSubmitted(true);
+    const isRight = card.axes.every((ax, idx) => axesSelection[idx] === ax.answer);
+
+    const baseId = card._uid.split('_r')[0];
+    if (!seenIds[baseId]) {
+      setSeenIds((prev) => ({ ...prev, [baseId]: true }));
+      if (isRight) setFirstTryCorrect((n) => n + 1);
+    }
+
+    onRecordResult(
+      card.natureId,
+      isRight,
+      !isRight
+        ? {
+            sentence: card.sentence,
+            target: card.prompt,
+            chosen: formatAxesSummary(card.axes, axesSelection),
+            correct: formatAxesSummary(card.axes),
+            natureId: card.natureId
+          }
+        : null
+    );
+  }, [card, axesSubmitted, allAxesPicked, axesSelection, seenIds, onRecordResult]);
+
+  useEffect(() => {
+    if (finished || !card) return;
+    const onKeyDown = (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (card.type === 'memo' && e.key === 'Enter') {
+        e.preventDefault();
+        goNext(false);
+        return;
+      }
+      if (card.type === 'axes') {
+        if (e.key.toLowerCase() === 'h' && !axesSubmitted && card.hint) {
+          e.preventDefault();
+          setShowHint((h) => !h);
+          return;
+        }
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (!axesSubmitted && allAxesPicked) handleSubmitAxes();
+          else if (axesSubmitted) goNext(!axesAllRight);
+        }
+        return;
+      }
+      if (e.key.toLowerCase() === 'h' && selectedOpt === null && card.hint) {
+        e.preventDefault();
+        setShowHint((h) => !h);
+        return;
+      }
+      if ((card.type === 'qcm' || card.type === 'duel') && selectedOpt === null && ['1', '2', '3', '4'].includes(e.key)) {
+        const idx = Number(e.key) - 1;
+        if (idx < card.options.length) handleAnswer(idx);
+      } else if (selectedOpt !== null && e.key === 'Enter') {
+        e.preventDefault();
+        const correctIdx = card.type === 'clickword' ? card.correctIndex : card.answer;
+        goNext(selectedOpt !== correctIdx);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [finished, card, selectedOpt, axesSubmitted, allAxesPicked, axesAllRight, goNext, handleAnswer, handleSubmitAxes]);
+
+  const progressPct = finished ? 100 : Math.round((index / queue.length) * 100);
+  const correctIdx =
+    card && card.type !== 'memo' && card.type !== 'ardoise' && card.type !== 'axes'
+      ? card.type === 'clickword' ? card.correctIndex : card.answer
+      : -1;
+  const optionsList =
+    card && card.type !== 'memo' && card.type !== 'ardoise' && card.type !== 'axes'
+      ? card.type === 'clickword' ? card.tokens : card.options
+      : [];
+  const formatTime = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+
+  return (
+    <div className="min-h-screen bg-[#FAF9F6] flex flex-col pb-20">
+      <div className="max-w-2xl w-full mx-auto px-4 sm:px-5 pt-4 sm:pt-6 pb-3 sm:pb-4 flex items-center gap-3 sm:gap-4">
+        <button onClick={onClose} className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-500 hover:text-[#1C1917] transition">
+          <X className="w-4 h-4" /> Quitter
+        </button>
+        <div className="flex-1 h-2 bg-stone-200/80 rounded-full overflow-hidden">
+          <div className="h-full bg-indigo-600 rounded-full transition-all duration-300" style={{ width: `${progressPct}%` }} />
+        </div>
+        <span className="text-xs font-medium text-stone-400 tabular-nums">
+          {finished ? queue.length : index + 1}/{queue.length}
+        </span>
+      </div>
+
+      <div className="flex-1 flex items-center justify-center px-4 sm:px-5 py-4 sm:py-6">
+        <div className="max-w-2xl w-full">
+          {finished ? (
+            <div className="bg-white rounded-3xl border border-[#E7E5E0] p-8 text-center space-y-6 shadow-xs">
+              <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
+                <Check className="w-7 h-7" />
+              </div>
+              <div>
+                <h2 className="text-2xl font-bold text-[#1C1917]">Étape {step.id} terminée !</h2>
+                <p className="text-sm text-stone-500 mt-1">
+                  Réussi du premier coup : {firstTryCorrect} / {interactiveTotal}
+                </p>
+              </div>
+              <div className="space-y-2.5 pt-2 max-w-sm mx-auto">
+                <button
+                  onClick={onNextStep}
+                  className="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition inline-flex items-center justify-center gap-2"
+                >
+                  {step.id < totalSteps ? 'Étape suivante' : 'Passer à l\'Examen'}
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+                <button onClick={onClose} className="w-full py-3 rounded-2xl text-stone-500 hover:bg-stone-100 text-sm font-medium transition">
+                  Retour au parcours
+                </button>
+              </div>
+            </div>
+          ) : card.type === 'memo' ? (
+            <div className="bg-white rounded-3xl border border-[#E7E5E0] p-7 sm:p-8 space-y-6 shadow-xs">
+              <span className="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold">
+                {card.tag}
+              </span>
+              <h2 className="text-2xl font-bold text-[#1C1917]">{card.title}</h2>
+              <p className="text-sm sm:text-base text-stone-700 whitespace-pre-line leading-relaxed">
+                {card.body}
+              </p>
+              {card.tip && (
+                <div className="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/70 flex gap-3 text-sm text-amber-900">
+                  <Lightbulb className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                  <span>{card.tip}</span>
+                </div>
+              )}
+              <button
+                onClick={() => goNext(false)}
+                className="w-full py-3.5 rounded-2xl bg-[#1C1917] hover:bg-stone-800 text-white font-semibold transition inline-flex items-center justify-center gap-2"
+              >
+                Commencer les exercices <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          ) : card.type === 'ardoise' ? (
+            <div className="space-y-4">
+              {card._isRetry && (
+                <div className="text-center text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200/80 py-1.5 px-3 rounded-full w-fit mx-auto">
+                  On revoit cet exercice sur ardoise pour bien ancrer
+                </div>
+              )}
+              <div className="bg-white rounded-3xl border border-[#E7E5E0] p-6 sm:p-8 space-y-6 shadow-xs">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold">
+                    <PenTool className="w-3.5 h-3.5" /> {card.title}
+                  </span>
+
+                  {!ardoiseRevealed && (
+                    <button
+                      type="button"
+                      onClick={() => setArdoiseTimerOn((t) => !t)}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border transition ${
+                        ardoiseTimerOn
+                          ? 'bg-stone-100 border-stone-300 text-[#1C1917]'
+                          : 'bg-white border-[#E7E5E0] text-stone-400 hover:text-stone-600'
+                      }`}
+                    >
+                      <Timer className="w-3.5 h-3.5" />
+                      {ardoiseTimerOn ? formatTime(ardoiseSeconds) : 'Chrono'}
+                    </button>
+                  )}
+                </div>
+
+                <p className="text-base sm:text-lg font-medium text-[#1C1917] leading-relaxed">{card.prompt}</p>
+
+                {!ardoiseRevealed ? (
+                  <button
+                    onClick={() => setArdoiseRevealed(true)}
+                    className="w-full py-3.5 rounded-2xl bg-[#1C1917] hover:bg-stone-800 text-white font-semibold text-sm transition active:scale-[0.98]"
+                  >
+                    J'ai écrit sur mon ardoise — Vérifier
+                  </button>
+                ) : (
+                  <div className="space-y-4 pt-2 border-t border-[#E7E5E0]">
+                    <div className="text-xs font-semibold uppercase tracking-wider text-stone-400">
+                      Coche ce que tu as bien écrit sur ton ardoise :
+                    </div>
+                    <div className="space-y-2">
+                      {card.checklist.map((item, idx) => {
+                        const isChecked = Boolean(ardoiseChecked[idx]);
+                        return (
+                          <button
+                            key={idx}
+                            type="button"
+                            onClick={() => setArdoiseChecked((c) => ({ ...c, [idx]: !c[idx] }))}
+                            className={`w-full text-left p-3.5 rounded-2xl border text-sm transition flex items-start gap-3 ${
+                              isChecked
+                                ? 'bg-emerald-50/70 border-emerald-300 text-emerald-950'
+                                : 'bg-[#FAF9F6] border-[#E7E5E0] text-stone-700 hover:border-stone-300'
+                            }`}
+                          >
+                            <div
+                              className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 mt-0.5 transition ${
+                                isChecked ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-white border-stone-300'
+                              }`}
+                            >
+                              {isChecked && <Check className="w-3.5 h-3.5" />}
+                            </div>
+                            <span>{item}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {card.tip && (
+                      <div className="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/70 text-xs text-amber-950">
+                        💡 {card.tip}
+                      </div>
+                    )}
+
+                    <InlineSheetDrawer natureId={card.natureId} />
+
+                    <div className="grid grid-cols-2 gap-3 pt-1">
+                      <button
+                        onClick={() => handleArdoiseDecision(false)}
+                        className="py-3 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-semibold text-sm transition"
+                      >
+                        À revoir
+                      </button>
+                      <button
+                        onClick={() => handleArdoiseDecision(true)}
+                        className="py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition"
+                      >
+                        C'est bon !
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          ) : card.type === 'axes' ? (
+            <div className="space-y-4">
+              {card._isRetry && (
+                <div className="text-center text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200/80 py-1.5 px-3 rounded-full w-fit mx-auto">
+                  On revoit tes erreurs pour bien ancrer
+                </div>
+              )}
+
+              <div className="bg-white rounded-3xl border border-[#E7E5E0] p-5 sm:p-8 space-y-5 shadow-xs">
+                <div className="text-xl sm:text-2xl font-medium text-[#1C1917] text-center py-2 leading-relaxed">
+                  {card.sentence}
+                </div>
+
+                <p className="text-sm sm:text-base font-semibold text-stone-600 text-center">{card.prompt}</p>
+
+                <div className="space-y-2.5">
+                  {card.axes.map((ax, axIdx) => {
+                    const picked = axesSelection[axIdx];
+                    const cols = ax.options.length === 3 ? 'grid-cols-3' : 'grid-cols-2';
+                    return (
+                      <div key={axIdx} className="space-y-1">
+                        <div className="text-[11px] font-semibold uppercase tracking-wider text-stone-400 px-1">
+                          {ax.label}
+                        </div>
+                        <div className={`grid ${cols} gap-2`}>
+                          {ax.options.map((opt, optIdx) => {
+                            const isSelected = picked === optIdx;
+                            let cls = isSelected
+                              ? 'bg-indigo-600 border-indigo-600 text-white font-semibold shadow-xs'
+                              : 'bg-[#FAF9F6] border-[#E7E5E0] text-[#1C1917] hover:border-indigo-300 hover:bg-indigo-50/40';
+                            if (axesSubmitted) {
+                              if (optIdx === ax.answer) {
+                                cls = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold';
+                              } else if (isSelected) {
+                                cls = 'bg-amber-50 border-amber-400 text-amber-950 line-through';
+                              } else {
+                                cls = 'bg-[#FAF9F6] border-[#E7E5E0] text-stone-400';
+                              }
+                            }
+                            return (
+                              <button
+                                key={optIdx}
+                                type="button"
+                                disabled={axesSubmitted}
+                                onClick={() => setAxesSelection((prev) => ({ ...prev, [axIdx]: optIdx }))}
+                                className={`px-3 py-3 rounded-2xl border text-xs sm:text-sm transition active:scale-[0.98] text-center ${cls}`}
+                              >
+                                {opt}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {!axesSubmitted && (
+                  <div className="space-y-3 pt-1">
+                    <button
+                      type="button"
+                      disabled={!allAxesPicked}
+                      onClick={handleSubmitAxes}
+                      className="w-full py-3.5 rounded-2xl bg-[#1C1917] hover:bg-stone-800 disabled:opacity-35 text-white font-semibold text-sm transition active:scale-[0.98]"
+                    >
+                      Valider mes choix
+                    </button>
+
+                    {card.hint && (
+                      <div className="text-center">
+                        <button
+                          type="button"
+                          onClick={() => setShowHint((h) => !h)}
+                          className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-400 hover:text-indigo-600 transition"
+                        >
+                          <HelpCircle className="w-3.5 h-3.5" />
+                          {showHint ? (
+                            'Masquer l\'indice'
+                          ) : (
+                            <>
+                              Indice & méthode <span className="hidden sm:inline">(H)</span>
+                            </>
+                          )}
+                        </button>
+                        {showHint && (
+                          <div className="mt-3 p-3.5 rounded-2xl bg-indigo-50/60 border border-indigo-100 text-xs text-indigo-950 text-left">
+                            <strong>Méthode :</strong> {card.hint}
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              {axesSubmitted && (
+                <FeedbackBlock
+                  isCorrect={axesAllRight}
+                  correctLabel={formatAxesSummary(card.axes)}
+                  explanationRight={card.explanationRight}
+                  explanationWrong={card.explanationWrong}
+                  testTip={card.testTip}
+                  natureId={card.natureId}
+                  onContinue={() => goNext(!axesAllRight)}
+                />
+              )}
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {card._isRetry && (
+                <div className="text-center text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200/80 py-1.5 px-3 rounded-full w-fit mx-auto">
+                  On revoit tes erreurs pour bien ancrer
+                </div>
+              )}
+
+              <div className="bg-white rounded-3xl border border-[#E7E5E0] p-5 sm:p-8 space-y-5 sm:space-y-6 shadow-xs">
+                {card.type === 'duel' && (
+                  <div className="space-y-3">
+                    <div className="text-xs font-semibold uppercase tracking-wider text-indigo-600 text-center">
+                      Duel de piège{card.word ? ` — Indice : « ${card.word} »` : ''}
+                    </div>
+                    <div className="p-4 rounded-2xl bg-[#FAF9F6] border border-[#E7E5E0] text-base sm:text-lg text-[#1C1917]">
+                      <span className="text-xs font-bold text-stone-400 mr-2">A</span>
+                      {renderHighlighted(card.sentenceA, card.word)}
+                    </div>
+                    <div className="p-4 rounded-2xl bg-[#FAF9F6] border border-[#E7E5E0] text-base sm:text-lg text-[#1C1917]">
+                      <span className="text-xs font-bold text-stone-400 mr-2">B</span>
+                      {renderHighlighted(card.sentenceB, card.word)}
+                    </div>
+                  </div>
+                )}
+
+                {card.type === 'qcm' && card.sentence && (
+                  <div className="text-xl sm:text-2xl font-medium text-[#1C1917] text-center py-3 leading-relaxed">
+                    {renderHighlighted(card.sentence, card.target)}
+                  </div>
+                )}
+
+                <p className="text-base font-semibold text-stone-700 text-center">{card.prompt}</p>
+
+                {(card.type === 'qcm' || card.type === 'duel') && (
+                  <div className="space-y-2.5">
+                    {card.options.map((opt, idx) => {
+                      const answered = selectedOpt !== null;
+                      let cls = 'bg-white border-[#E7E5E0] text-[#1C1917] hover:border-indigo-400 hover:bg-indigo-50/30';
+                      if (answered) {
+                        if (idx === card.answer) cls = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold';
+                        else if (idx === selectedOpt) cls = 'bg-amber-50 border-amber-400 text-amber-950';
+                        else cls = 'bg-white border-[#E7E5E0] text-stone-400';
+                      }
+                      return (
+                        <button
+                          key={idx}
+                          disabled={answered}
+                          onClick={() => handleAnswer(idx)}
+                          className={`w-full text-left px-4 sm:px-5 py-3.5 sm:py-4 rounded-2xl border text-sm sm:text-base transition active:scale-[0.99] flex items-center justify-between gap-2 ${cls}`}
+                        >
+                          <span>{opt}</span>
+                          <span className="hidden sm:inline text-xs text-stone-400 font-mono">{idx + 1}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {card.type === 'clickword' && (
+                  <div className="flex flex-wrap justify-center gap-2.5 py-3">
+                    {card.tokens.map((tok, idx) => {
+                      const answered = selectedOpt !== null;
+                      let cls = 'bg-[#FAF9F6] border-[#E7E5E0] text-[#1C1917] hover:border-indigo-400 hover:bg-indigo-50';
+                      if (answered) {
+                        if (idx === card.correctIndex) cls = 'bg-emerald-100 border-emerald-500 text-emerald-900';
+                        else if (idx === selectedOpt) cls = 'bg-amber-100 border-amber-400 text-amber-950';
+                        else cls = 'bg-[#FAF9F6] border-[#E7E5E0] text-stone-400';
+                      }
+                      return (
+                        <button
+                          key={idx}
+                          disabled={answered}
+                          onClick={() => handleAnswer(idx)}
+                          className={`px-4 py-2.5 rounded-2xl border text-lg font-medium transition ${cls}`}
+                        >
+                          {tok}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {selectedOpt === null && card.hint && (
+                  <div className="pt-1 text-center">
+                    <button
+                      type="button"
+                      onClick={() => setShowHint((h) => !h)}
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-400 hover:text-indigo-600 transition"
+                    >
+                      <HelpCircle className="w-3.5 h-3.5" />
+                      {showHint ? (
+                        'Masquer l\'indice'
+                      ) : (
+                        <>
+                          Indice & méthode <span className="hidden sm:inline">(H)</span>
+                        </>
+                      )}
+                    </button>
+                    {showHint && (
+                      <div className="mt-3 p-3.5 rounded-2xl bg-indigo-50/60 border border-indigo-100 text-xs text-indigo-950 text-left">
+                        <strong>Méthode :</strong> {card.hint}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              {selectedOpt !== null && (
+                <FeedbackBlock
+                  isCorrect={selectedOpt === correctIdx}
+                  correctLabel={optionsList[correctIdx]}
+                  explanationRight={card.explanationRight}
+                  explanationWrong={card.explanationWrong}
+                  testTip={card.testTip}
+                  natureId={card.natureId}
+                  onContinue={() => goNext(selectedOpt !== correctIdx)}
+                />
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
+
+// ============================================================================
+// 9. ONGLET FICHES (ACCORDÉON + MODE MASQUER + 4 COUPLES + EMPHATIQUE)
+// ============================================================================
+
+const PHRASES_COUPLES_OVERVIEW = [
+  { id: '1', left: 'Préhistoire', right: 'Antiquité' },
+  { id: '2', left: 'Moyen Âge', right: 'Temps modernes' },
+  { id: '3', left: 'XIXe siècle', right: 'XXe siècle et notre époque' }
+];
+
+function SheetsView({ topic }) {
+  const [openId, setOpenId] = useState(null);
+  const [hideMode, setHideMode] = useState(false);
+  const [revealed, setRevealed] = useState({});
+
+  useEffect(() => {
+    setOpenId(null);
+    setRevealed({});
+  }, [topic]);
+
+  const toggleRow = (key) => {
+    if (!hideMode) return;
+    setRevealed((r) => ({ ...r, [key]: !r[key] }));
+  };
+
+  const sheetsSource = topic === 'natures' ? NATURES_SHEETS : topic === 'phrases' ? PHRASES_SHEETS : MUSIQUE_SHEETS;
+  const pitfallsSource = topic === 'natures' ? CLASSIC_PITFALLS_MEMO : topic === 'phrases' ? PHRASES_PITFALLS_MEMO : MUSIQUE_PITFALLS_MEMO;
+
+  const renderGroup = (title, colorClass, category) => (
+    <div className="space-y-3">
+      <h2 className={`text-xs font-bold uppercase tracking-wider px-1 ${colorClass}`}>{title}</h2>
+      <div className="space-y-2.5">
+        {sheetsSource.filter((s) => s.category === category).map((sheet) => {
+          const isOpen = openId === sheet.id;
+          return (
+            <div key={sheet.id} className="bg-white rounded-3xl border border-[#E7E5E0] overflow-hidden">
+              <button
+                onClick={() => setOpenId(isOpen ? null : sheet.id)}
+                className="w-full text-left px-5 py-4 flex items-center justify-between hover:bg-stone-50/60 transition"
+              >
+                <div className="pr-2">
+                  <div className="font-semibold text-[#1C1917]">{sheet.name}</div>
+                  <div className="text-xs text-stone-500 mt-0.5">{sheet.summary}</div>
+                </div>
+                {isOpen ? <ChevronUp className="w-4 h-4 text-stone-400 shrink-0" /> : <ChevronDown className="w-4 h-4 text-stone-400 shrink-0" />}
+              </button>
+
+              {isOpen && (
+                <div className="px-5 pb-5 pt-2 border-t border-[#E7E5E0]/70 space-y-2.5">
+                  {sheet.items.map((item, idx) => {
+                    const rowKey = `${sheet.id}_${idx}`;
+                    const isHidden = hideMode && !revealed[rowKey];
+                    return (
+                      <div
+                        key={idx}
+                        onClick={() => toggleRow(rowKey)}
+                        className={`p-3.5 rounded-2xl bg-[#FAF9F6] border border-[#E7E5E0]/80 ${hideMode ? 'cursor-pointer hover:border-indigo-300' : ''}`}
+                      >
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                          <span className="font-semibold text-sm text-[#1C1917]">{item.title}</span>
+                          <span className="text-xs text-stone-500">{item.desc}</span>
+                        </div>
+                        {isHidden ? (
+                          <div className="mt-2 text-xs text-indigo-600 font-medium">
+                            Clique pour révéler la règle et l'exemple...
+                          </div>
+                        ) : (
+                          <div className="mt-2 space-y-1">
+                            <div className="text-xs font-mono text-stone-700 bg-white px-2.5 py-1.5 rounded-xl border border-[#E7E5E0]/70">
+                              {item.words}
+                            </div>
+                            <div className="text-xs text-stone-600 italic">Ex : {item.example}</div>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                  {sheet.pitfalls && (
+                    <div className="p-3 rounded-2xl bg-amber-50/80 border border-amber-200/70 text-xs text-amber-950">
+                      <strong>Piège à éviter :</strong> {sheet.pitfalls}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="space-y-8">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold text-[#1C1917]">Fiches de cours</h1>
+          <p className="text-sm text-stone-500 mt-1">
+            100 % fidèles à tes cours d'arts ({topic === 'natures' ? 'Arts plastiques' : topic === 'phrases' ? 'Histoire des arts' : 'Éducation musicale'}).
+          </p>
+        </div>
+        <button
+          onClick={() => {
+            setHideMode((h) => !h);
+            setRevealed({});
+          }}
+          className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold border transition ${
+            hideMode
+              ? 'bg-indigo-600 text-white border-indigo-600'
+              : 'bg-white text-stone-600 border-[#E7E5E0] hover:border-stone-300'
+          }`}
+        >
+          {hideMode ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+          Mode révision {hideMode ? 'actif' : '(masquer)'}
+        </button>
+      </div>
+
+      {topic === 'natures' ? (
+        <>
+          {renderGroup('Notions et démarche', 'text-indigo-600', 'variable')}
+          {renderGroup('Pratiques et œuvres', 'text-emerald-600', 'invariable')}
+        </>
+      ) : topic === 'musique' ? (
+        <>
+          {renderGroup('Définitions et époques', 'text-indigo-600', 'variable')}
+          {renderGroup('Œuvres, voix et écoute', 'text-emerald-600', 'invariable')}
+        </>
+      ) : (
+        <>
+          <div className="bg-white rounded-3xl border border-[#E7E5E0] p-5 space-y-4">
+            <div className="space-y-2 text-xs sm:text-sm text-stone-700 leading-relaxed">
+              <div>
+                <strong className="text-[#1C1917]">5 grandes périodes</strong> : de la Préhistoire à notre époque, pour situer chaque œuvre.
+              </div>
+              <div>
+                <strong className="text-[#1C1917]">6 domaines artistiques</strong> : arts de l'espace, du langage, du quotidien, du son, du spectacle vivant et du visuel.
+              </div>
+            </div>
+            <div className="space-y-1.5 pt-1">
+              {PHRASES_COUPLES_OVERVIEW.map((c) => (
+                <div
+                  key={c.id}
+                  className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 py-2 rounded-2xl bg-[#FAF9F6] border border-[#E7E5E0]/80 text-xs font-medium text-[#1C1917]"
+                >
+                  <span className="text-right">{c.left}</span>
+                  <span className="text-indigo-500 font-bold">↔</span>
+                  <span className="text-left">{c.right}</span>
+                </div>
+              ))}
+              <div className="flex items-center justify-center gap-2 px-3 py-2 rounded-2xl bg-indigo-50/60 border border-indigo-200/70 text-xs font-medium text-indigo-950">
+                <span className="font-semibold">Rencontre avec les œuvres</span>
+                <span className="text-indigo-500">·</span>
+                <span className="text-stone-600">observer, décrire, analyser, interpréter</span>
+              </div>
+            </div>
+          </div>
+          {renderGroup('I. Périodes, domaines et courants', 'text-indigo-600', 'type')}
+          {renderGroup('II. Œuvres, rencontre et vocabulaire', 'text-emerald-600', 'forme')}
+        </>
+      )}
+
+      <div className="space-y-3 pt-2">
+        <h2 className="text-xs font-bold uppercase tracking-wider text-amber-700 px-1">
+          {topic === 'natures'
+            ? 'Mémo des pièges classiques (Arts plastiques)'
+            : topic === 'phrases'
+            ? 'Mémo des pièges classiques (Histoire des arts)'
+            : 'Mémo des pièges classiques (Musique)'}
+        </h2>
+        <div className="bg-white rounded-3xl border border-[#E7E5E0] overflow-hidden">
+          <button
+            onClick={() => setOpenId(openId === 'pitfalls' ? null : 'pitfalls')}
+            className="w-full text-left px-5 py-4 flex items-center justify-between hover:bg-stone-50/60 transition"
+          >
+            <div>
+              <div className="font-semibold text-[#1C1917]">
+                {topic === 'natures' ? 'Les pièges incontournables en arts plastiques' : topic === 'phrases' ? 'Les pièges incontournables en histoire des arts' : 'Les pièges incontournables en musique'}
+              </div>
+              <div className="text-xs text-stone-500 mt-0.5">
+                {topic === 'natures'
+                  ? '9 notions, démarche réflexive, Land Art, légende d\'œuvre, Eva Jospin, Paolo Uccello...'
+                  : topic === 'phrases'
+                  ? 'périodes, domaines, courants, œuvres, artistes, contexte, vocabulaire...'
+                  : 'thème, timbre, intervalle, tessiture, 7 époques, Saint-Saëns, Mozart, opéra...'}
+              </div>
+            </div>
+            {openId === 'pitfalls' ? <ChevronUp className="w-4 h-4 text-stone-400" /> : <ChevronDown className="w-4 h-4 text-stone-400" />}
+          </button>
+
+          {openId === 'pitfalls' && (
+            <div className="px-5 pb-5 pt-2 border-t border-[#E7E5E0]/70 space-y-2.5">
+              {pitfallsSource.map((p, idx) => (
+                <div key={idx} className="p-3.5 rounded-2xl bg-[#FAF9F6] border border-[#E7E5E0]/80 text-xs space-y-1">
+                  <div className="font-bold text-indigo-800">{p.word}</div>
+                  <div className="text-stone-700">• {p.caseA}</div>
+                  <div className="text-stone-700">• {p.caseB}</div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
+// ============================================================================
+// 10. ONGLET EXAMEN (3 ÉVALUATIONS SIMPLES + BARRE DE CHARGEMENT)
+// ============================================================================
+
+function ExamLoadingScreen({ title, done, onCancel }) {
+  const [pct, setPct] = useState(12);
+
+  useEffect(() => {
+    if (done) {
+      setPct(100);
+      return;
+    }
+    const id = setInterval(() => {
+      setPct((prev) => {
+        if (prev >= 92) return prev;
+        const step = prev < 45 ? 7 : prev < 75 ? 4 : 1.5;
+        return Math.min(92, Math.round((prev + step) * 10) / 10);
+      });
+    }, 320);
+    return () => clearInterval(id);
+  }, [done]);
+
+  const statusText =
+    pct < 35
+      ? 'Analyse du parcours…'
+      : pct < 70
+      ? 'Création du nouveau questionnaire…'
+      : pct < 98
+      ? 'Vérification des questions et corrigés…'
+      : 'Prêt !';
+
+  return (
+    <div className="min-h-screen bg-[#FAF9F6] flex items-center justify-center px-4">
+      <div className="max-w-md w-full bg-white rounded-3xl border border-[#E7E5E0] p-7 sm:p-8 space-y-6 shadow-xs">
+        <div className="space-y-1 text-center">
+          <div className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+            {title}
+          </div>
+          <h2 className="text-xl font-bold text-[#1C1917]">
+            Préparation de l'évaluation
+          </h2>
+        </div>
+
+        <div className="space-y-2.5">
+          <div className="w-full h-2.5 bg-stone-200/80 rounded-full overflow-hidden">
+            <div
+              className="h-full bg-indigo-600 rounded-full transition-all duration-300 ease-out"
+              style={{ width: `${Math.round(pct)}%` }}
+            />
+          </div>
+          <div className="flex items-center justify-between text-xs text-stone-500">
+            <span>{statusText}</span>
+            <span className="tabular-nums font-medium">{Math.round(pct)}%</span>
+          </div>
+        </div>
+
+        <div className="text-center pt-1">
+          <button
+            type="button"
+            onClick={onCancel}
+            className="px-4 py-2 rounded-2xl text-xs font-medium text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition"
+          >
+            Annuler
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ExamIntroView({ evaluations, onStart }) {
+  return (
+    <div className="space-y-6 sm:space-y-8">
+      <div>
+        <h1 className="text-xl sm:text-2xl font-bold text-[#1C1917]">Évaluations /20</h1>
+        <p className="text-xs sm:text-sm text-stone-500 mt-1">
+          20 questions par évaluation, avec correction détaillée et fiches liées.
+        </p>
+      </div>
+
+      <div className="space-y-3">
+        {EVAL_CATALOG.map((item, idx) => {
+          const meta = evaluations?.[item.id] || DEFAULT_EVAL_META;
+          const doneOnce = (meta.attempts || 0) > 0;
+          const isGeneral = item.id === 'general';
+
+          return (
+            <div
+              key={item.id}
+              className={`p-5 rounded-3xl border transition duration-200 ${
+                isGeneral
+                  ? 'bg-white border-indigo-200 shadow-xs'
+                  : 'bg-white/90 border-[#E7E5E0] hover:bg-white'
+              }`}
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex items-start gap-3.5 min-w-0">
+                  <div
+                    className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold shrink-0 mt-0.5 ${
+                      doneOnce
+                        ? 'bg-emerald-100 text-emerald-700'
+                        : isGeneral
+                        ? 'bg-indigo-100 text-indigo-700'
+                        : 'bg-stone-100 text-stone-600'
+                    }`}
+                  >
+                    {doneOnce ? <Check className="w-4 h-4" /> : idx + 1}
+                  </div>
+
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="font-semibold text-[#1C1917] text-sm sm:text-base">
+                        {item.title}
+                      </span>
+                      {meta.bestScore !== null && (
+                        <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">
+                          Record : {meta.bestScore}/20
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs text-stone-500 mt-1 leading-relaxed">
+                      {item.subtitle}
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  onClick={() => onStart(item.id)}
+                  className={`w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-2xl text-xs font-semibold shrink-0 transition active:scale-[0.98] inline-flex items-center justify-center gap-1.5 ${
+                    isGeneral
+                      ? 'bg-indigo-600 hover:bg-indigo-700 text-white'
+                      : 'bg-[#1C1917] hover:bg-stone-800 text-white'
+                  }`}
+                >
+                  {doneOnce ? 'Nouveau sujet' : 'Commencer'}
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+
+
+function isExamAnswerCorrect(item, ans) {
+  if (!item) return false;
+  if (item.type === 'axes') {
+    if (!ans || typeof ans !== 'object') return false;
+    return item.axes.every((ax, idx) => ans[idx] === ax.answer);
+  }
+  return ans === item.answer;
+}
+
+function ExamPlayer({
+  mode,
+  examTitle,
+  initialQuestions,
+  isRetryErrors,
+  onClose,
+  onRecordResult,
+  onContextChange,
+  onFinish,
+  onRetryErrors,
+  onNewEvaluation
+}) {
+  const [index, setIndex] = useState(0);
+  const [answers, setAnswers] = useState({});
+  const [draftAxes, setDraftAxes] = useState({});
+  const [finished, setFinished] = useState(false);
+  const [showHint, setShowHint] = useState(false);
+
+  useEffect(() => {
+    setIndex(0);
+    setAnswers({});
+    setDraftAxes({});
+    setFinished(false);
+    setShowHint(false);
+  }, [initialQuestions]);
+
+  const q = initialQuestions[index];
+  const getQuestionPrompt = useCallback((item) => {
+    if (item?.prompt) return item.prompt;
+    return 'Quelle est la nature précise (ou le groupe) ?';
+  }, []);
+
+  useEffect(() => {
+    if (finished || !q) {
+      onContextChange({ screen: `Évaluation « ${examTitle} » terminée`, exercise: null });
+      return;
+    }
+    const isAxes = q.type === 'axes';
+    onContextChange({
+      screen: `Évaluation « ${examTitle} » (Question ${index + 1}/${initialQuestions.length})`,
+      exercise: {
+        type: isAxes ? 'axes' : 'exam',
+        sentence: q.sentence,
+        target: q.target || '',
+        prompt: getQuestionPrompt(q),
+        options: isAxes ? q.axes.map((a) => a.options.join(' / ')) : q.options,
+        userChoice: null,
+        correctAnswer: isAxes ? formatAxesSummary(q.axes) : q.options[q.answer],
+        explanation: q.expRight
+      }
+    });
+  }, [finished, q, index, initialQuestions.length, examTitle, onContextChange, getQuestionPrompt]);
+
+  const advanceWithAnswer = useCallback(
+    (recordedAns, isRight, chosenStr, correctStr) => {
+      onRecordResult(
+        q.natureId,
+        isRight,
+        !isRight
+          ? {
+              sentence: q.sentence,
+              target: q.target || getQuestionPrompt(q),
+              chosen: chosenStr,
+              correct: correctStr,
+              natureId: q.natureId
+            }
+          : null
+      );
+      const updated = { ...answers, [index]: recordedAns };
+      setAnswers(updated);
+      setDraftAxes({});
+      setShowHint(false);
+      if (index + 1 >= initialQuestions.length) {
+        const finalScore = initialQuestions.reduce(
+          (acc, item, i) => acc + (isExamAnswerCorrect(item, updated[i]) ? 1 : 0),
+          0
+        );
+        setFinished(true);
+        onFinish(finalScore);
+      } else {
+        setIndex((i) => i + 1);
+      }
+    },
+    [answers, index, initialQuestions, q, onFinish, onRecordResult, getQuestionPrompt]
+  );
+
+  const handlePick = useCallback(
+    (optIdx) => {
+      const isRight = optIdx === q.answer;
+      advanceWithAnswer(optIdx, isRight, q.options[optIdx], q.options[q.answer]);
+    },
+    [q, advanceWithAnswer]
+  );
+
+  const allDraftAxesPicked =
+    q?.type === 'axes' &&
+    Array.isArray(q.axes) &&
+    q.axes.every((_, idx) => draftAxes[idx] !== undefined);
+
+  const handleSubmitDraftAxes = useCallback(() => {
+    if (!q || q.type !== 'axes' || !allDraftAxesPicked) return;
+    const isRight = q.axes.every((ax, idx) => draftAxes[idx] === ax.answer);
+    const chosenStr = formatAxesSummary(q.axes, draftAxes);
+    const correctStr = formatAxesSummary(q.axes);
+    advanceWithAnswer({ ...draftAxes }, isRight, chosenStr, correctStr);
+  }, [q, allDraftAxesPicked, draftAxes, advanceWithAnswer]);
+
+  useEffect(() => {
+    if (finished || !q) return;
+    const onKeyDown = (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.key.toLowerCase() === 'h' && q.hint) {
+        e.preventDefault();
+        setShowHint((h) => !h);
+        return;
+      }
+      if (q.type === 'axes') {
+        if (e.key === 'Enter' && allDraftAxesPicked) {
+          e.preventDefault();
+          handleSubmitDraftAxes();
+        }
+        return;
+      }
+      if (['1', '2', '3', '4'].includes(e.key)) {
+        const idx = Number(e.key) - 1;
+        if (idx < q.options.length) handlePick(idx);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [finished, q, allDraftAxesPicked, handlePick, handleSubmitDraftAxes]);
+
+  const score = initialQuestions.reduce((acc, item, i) => acc + (isExamAnswerCorrect(item, answers[i]) ? 1 : 0), 0);
+  const wrongItems = initialQuestions.filter((item, i) => !isExamAnswerCorrect(item, answers[i]));
+  const progressPct = finished ? 100 : Math.round(((index + 1) / initialQuestions.length) * 100);
+
+  return (
+    <div className="min-h-screen bg-[#FAF9F6] flex flex-col pb-24">
+      <div className="max-w-2xl w-full mx-auto px-4 sm:px-5 pt-4 sm:pt-6 pb-3 sm:pb-4 flex items-center gap-3 sm:gap-4">
+        <button onClick={onClose} className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-500 hover:text-[#1C1917] transition">
+          <X className="w-4 h-4" /> Quitter
+        </button>
+        <div className="flex-1 h-2 bg-stone-200/80 rounded-full overflow-hidden">
+          <div className="h-full bg-indigo-600 rounded-full transition-all duration-300" style={{ width: `${progressPct}%` }} />
+        </div>
+        <span className="text-xs font-medium text-stone-400 tabular-nums">
+          {finished ? initialQuestions.length : index + 1}/{initialQuestions.length}
+        </span>
+      </div>
+
+      <div className="flex-1 flex items-center justify-center px-4 sm:px-5 py-4 sm:py-6">
+        <div className="max-w-2xl w-full">
+          {finished ? (
+            <div className="space-y-6">
+              <div className="bg-white rounded-3xl border border-[#E7E5E0] p-8 text-center space-y-5 shadow-xs">
+                <div className="text-xs font-semibold uppercase tracking-wider text-stone-400">
+                  {isRetryErrors ? 'Rattrapage des erreurs' : examTitle}
+                </div>
+                <div className="text-5xl font-bold text-indigo-600">
+                  {score} <span className="text-2xl text-stone-300">/ {initialQuestions.length}</span>
+                </div>
+                <div className="space-y-2.5 pt-2 max-w-sm mx-auto">
+                  {wrongItems.length > 0 && (
+                    <button
+                      onClick={() => onRetryErrors(wrongItems)}
+                      className="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition inline-flex items-center justify-center gap-2"
+                    >
+                      <RotateCcw className="w-4 h-4" />
+                      Rejouer uniquement mes erreurs ({wrongItems.length})
+                    </button>
+                  )}
+                  <button
+                    onClick={onNewEvaluation}
+                    className="w-full py-3 rounded-2xl bg-[#1C1917] hover:bg-stone-800 text-white font-semibold text-sm transition inline-flex items-center justify-center gap-2"
+                  >
+                    <RefreshCw className="w-4 h-4" />
+                    Nouvelle évaluation
+                  </button>
+                  <button onClick={onClose} className="w-full py-2.5 rounded-2xl text-stone-500 hover:text-stone-800 text-sm transition">
+                    Retour aux évaluations
+                  </button>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                <h3 className="text-sm font-bold text-stone-500 px-1">Correction détaillée</h3>
+                {initialQuestions.map((item, i) => {
+                  const isOk = isExamAnswerCorrect(item, answers[i]);
+                  const isAxes = item.type === 'axes';
+                  const userLabel = isAxes
+                    ? formatAxesSummary(item.axes, answers[i])
+                    : item.options[answers[i]];
+                  const correctLabel = isAxes
+                    ? formatAxesSummary(item.axes)
+                    : item.options[item.answer];
+                  return (
+                    <div key={i} className="bg-white rounded-3xl border border-[#E7E5E0] p-5 space-y-2.5 text-sm">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="font-medium text-[#1C1917]">{renderHighlighted(item.sentence, item.target)}</div>
+                        {isOk ? <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" /> : <XCircle className="w-5 h-5 text-amber-600 shrink-0" />}
+                      </div>
+                      {item.prompt && <div className="text-xs text-stone-500">{item.prompt}</div>}
+                      {!isOk && <div className="text-xs text-amber-800">Ta réponse : {userLabel}</div>}
+                      <div className="text-xs font-semibold text-emerald-700">Bonne réponse : {correctLabel}</div>
+                      <p className="text-xs text-stone-600">{isOk ? item.expRight : `${item.expWrong} ${item.expRight}`}</p>
+                      <div className="text-xs text-stone-500">💡 {item.testTip}</div>
+                      <InlineSheetDrawer natureId={item.natureId} />
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ) : (
+            <div className="bg-white rounded-3xl border border-[#E7E5E0] p-6 sm:p-8 space-y-6 shadow-xs">
+              {mode === 'general' && (
+                <div className="text-center">
+                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-500 text-[11px] font-medium">
+                    {PHRASES_SHEET_IDS.has(q.natureId) ? 'Types & Formes' : '10 Natures'}
+                  </span>
+                </div>
+              )}
+              <div className="text-xl sm:text-2xl font-medium text-[#1C1917] text-center py-3 leading-relaxed">
+                {renderHighlighted(q.sentence, q.target)}
+              </div>
+              <p className="text-sm font-semibold text-stone-500 text-center">
+                {getQuestionPrompt(q)}
+              </p>
+
+              {q.type === 'axes' ? (
+                <div className="space-y-4">
+                  <div className="space-y-2.5">
+                    {q.axes.map((ax, axIdx) => {
+                      const picked = draftAxes[axIdx];
+                      const cols = ax.options.length === 3 ? 'grid-cols-3' : 'grid-cols-2';
+                      return (
+                        <div key={axIdx} className="space-y-1">
+                          <div className="text-[11px] font-semibold uppercase tracking-wider text-stone-400 px-1">
+                            {ax.label}
+                          </div>
+                          <div className={`grid ${cols} gap-2`}>
+                            {ax.options.map((opt, optIdx) => {
+                              const isSelected = picked === optIdx;
+                              return (
+                                <button
+                                  key={optIdx}
+                                  type="button"
+                                  onClick={() => setDraftAxes((prev) => ({ ...prev, [axIdx]: optIdx }))}
+                                  className={`px-3 py-3 rounded-2xl border text-xs sm:text-sm transition active:scale-[0.98] text-center ${
+                                    isSelected
+                                      ? 'bg-indigo-600 border-indigo-600 text-white font-semibold shadow-xs'
+                                      : 'bg-[#FAF9F6] border-[#E7E5E0] text-[#1C1917] hover:border-indigo-300 hover:bg-indigo-50/40'
+                                  }`}
+                                >
+                                  {opt}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  <button
+                    type="button"
+                    disabled={!allDraftAxesPicked}
+                    onClick={handleSubmitDraftAxes}
+                    className="w-full py-3.5 rounded-2xl bg-[#1C1917] hover:bg-stone-800 disabled:opacity-35 text-white font-semibold text-sm transition active:scale-[0.98]"
+                  >
+                    Valider mes choix
+                  </button>
+                </div>
+              ) : (
+                <div className="space-y-2.5">
+                  {q.options.map((opt, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => handlePick(idx)}
+                      className="w-full text-left px-4 sm:px-5 py-3.5 sm:py-4 rounded-2xl border border-[#E7E5E0] hover:border-indigo-400 hover:bg-indigo-50/40 text-sm sm:text-base text-[#1C1917] transition active:scale-[0.99] flex items-center justify-between gap-2"
+                    >
+                      <span>{opt}</span>
+                      <span className="hidden sm:inline text-xs text-stone-400 font-mono">{idx + 1}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {q.hint && (
+                <div className="pt-1 text-center">
+                  <button onClick={() => setShowHint((h) => !h)} className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-400 hover:text-indigo-600 transition">
+                    <HelpCircle className="w-3.5 h-3.5" /> {showHint ? 'Masquer l\'indice' : 'Indice & méthode (H)'}
+                  </button>
+                  {showHint && (
+                    <div className="mt-3 p-3.5 rounded-2xl bg-indigo-50/60 border border-indigo-100 text-xs text-indigo-950 text-left">
+                      <strong>Méthode :</strong> {q.hint}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
+
+// ============================================================================
+// 11. ASSISTANT DISCRET (GÉNÉRATEUR DE QCM À LA VOLÉE + MARKDOWN PROPRE)
+// ============================================================================
+
+function ChatQcmCard({ qcm, onAnswered, onFollowUp }) {
+  const [picked, setPicked] = useState(null);
+
+  const handleChoose = (idx) => {
+    if (picked !== null) return;
+    setPicked(idx);
+    onAnswered(idx === qcm.correctIndex, qcm.options[idx]);
+  };
+
+  return (
+    <div className="mt-2 p-3.5 rounded-2xl bg-[#FAF9F6] border border-[#E7E5E0] space-y-2.5 text-xs">
+      {qcm.nature && (
+        <div className="text-[10px] font-bold uppercase tracking-wider text-indigo-600">
+          Exercice sur mesure · {qcm.nature}
+        </div>
+      )}
+      {qcm.phrase && (
+        <div className="text-sm font-medium text-[#1C1917] leading-relaxed">
+          {renderEqualHighlighted(qcm.phrase)}
+        </div>
+      )}
+      <div className="font-semibold text-stone-700">{renderInlineMarkdown(qcm.question)}</div>
+      <div className="space-y-1.5">
+        {qcm.options.map((opt, idx) => {
+          let cls = 'bg-white border-[#E7E5E0] text-[#1C1917] hover:border-indigo-400';
+          if (picked !== null) {
+            if (idx === qcm.correctIndex) cls = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold';
+            else if (idx === picked) cls = 'bg-rose-50 border-rose-400 text-rose-900';
+            else cls = 'bg-white border-[#E7E5E0] text-stone-400';
+          }
+          return (
+            <button
+              key={idx}
+              disabled={picked !== null}
+              onClick={() => handleChoose(idx)}
+              className={`w-full text-left px-3 py-2 rounded-xl border transition ${cls}`}
+            >
+              {opt}
+            </button>
+          );
+        })}
+      </div>
+
+      {picked !== null && (
+        <div className="space-y-2">
+          <div
+            className={`p-2.5 rounded-xl border text-[11px] space-y-1 ${
+              picked === qcm.correctIndex
+                ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
+                : 'bg-rose-50 border-rose-200 text-rose-950'
+            }`}
+          >
+            <div className="font-bold">
+              {picked === qcm.correctIndex ? 'Bonne réponse !' : `Pas tout à fait — Bonne réponse : ${qcm.options[qcm.correctIndex]}`}
+            </div>
+            {qcm.explication && <MarkdownText text={qcm.explication} />}
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            <button
+              type="button"
+              onClick={() => onFollowUp(`Crée-moi un autre QCM sur ce même point (${qcm.nature}) avec une nouvelle phrase.`)}
+              className="px-2.5 py-1 rounded-full bg-white border border-[#E7E5E0] hover:border-indigo-300 text-[11px] text-stone-600 transition"
+            >
+              Un autre sur ce point
+            </button>
+            <button
+              type="button"
+              onClick={() => onFollowUp(`Explique-moi autrement la règle de ce QCM (${qcm.nature}) avec une astuce simple.`)}
+              className="px-2.5 py-1 rounded-full bg-white border border-[#E7E5E0] hover:border-indigo-300 text-[11px] text-stone-600 transition"
+            >
+              Explique autrement
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function FloatingAssistant({ topic, liveContext, progress, onRecordResult, apiKey, onOpenKeyModal }) {
+  const [open, setOpen] = useState(false);
+  const [input, setInput] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [messages, setMessages] = useState([
+    {
+      role: 'assistant',
+      rawText: 'Bonjour ! Je suis là si tu bloques sur un exercice d\'arts (arts plastiques, histoire des arts ou musique), si tu veux comprendre un piège ou t\'entraîner sur un point précis.',
+      segments: [{ type: 'text', content: 'Bonjour ! Je suis là si tu bloques sur un exercice d\'arts (arts plastiques, histoire des arts ou musique), si tu veux comprendre un piège ou t\'entraîner sur un point précis.' }]
+    }
+  ]);
+  const scrollRef = useRef(null);
+
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+    }
+  }, [messages, open, loading]);
+
+  const buildSystemPrompt = useCallback(() => {
+    const activeSteps = topic === 'natures' ? STEPS_DATA : topic === 'phrases' ? PHRASES_STEPS_DATA : MUSIQUE_STEPS_DATA;
+
+    const statsEntries = Object.entries(progress.stats).map(([id, s]) => {
+      const total = s.right + s.wrong;
+      const rate = total > 0 ? Math.round((s.right / total) * 100) : 100;
+      const sheet = ALL_SHEETS.find((n) => n.id === id);
+      return { id, name: sheet ? sheet.name : id, right: s.right, wrong: s.wrong, rate };
+    });
+    const weak = statsEntries.filter((e) => e.wrong > 0).sort((a, b) => a.rate - b.rate).slice(0, 3);
+
+    const statsSummary = statsEntries.length
+      ? statsEntries.map((e) => `${e.name}: ${e.right}/${e.right + e.wrong} (${e.rate}%)`).join(', ')
+      : 'Aucune statistique enregistrée.';
+
+    const weakSummary = weak.length
+      ? weak.map((w) => `${w.name} (${w.rate}% de réussite)`).join(', ')
+      : 'Aucune lacune détectée pour le moment.';
+
+    const errorsSummary = progress.recentErrors.length
+      ? progress.recentErrors
+          .map((e, i) => `${i + 1}. "${e.sentence}" (cible: "${e.target}") -> choisi "${e.chosen}", attendu "${e.correct}" (${e.natureId})`)
+          .join('\n')
+      : 'Aucune erreur récente.';
+
+    const currentExoSummary = liveContext.exercise
+      ? `Exercice affiché : "${liveContext.exercise.sentence}" | Cible : "${liveContext.exercise.target}" | Consigne : "${liveContext.exercise.prompt}" | Choix : ${(liveContext.exercise.options || []).join(', ')} | Réponse élève : ${liveContext.exercise.userChoice || 'pas encore répondu'} | Bonne réponse : ${liveContext.exercise.correctAnswer}`
+      : 'Aucun exercice affiché à l\'écran.';
+
+    return `Tu es un tuteur d'enseignements artistiques calme, précis, concis et bienveillant intégré dans la plateforme "ArtsMaître".
+Tu aides un étudiant de L1 Licence professorat des écoles (ISFEC Bretagne) à réviser pour son évaluation d'Arts du 15 décembre 2026 (arts plastiques /15, histoire des arts /10 en QCM, éducation musicale /15), première évaluation d'arts de l'année, programme du semestre entier.
+
+RÉFÉRENTIEL EXACT DES COURS :
+- Arts plastiques (Marie Chatellier, thème « L'art et la nature : la forêt ») : 9 notions fondamentales (ESPACE, LUMIÈRE, COULEUR, MATIÈRE, SUPPORT, CORPS, TEMPS, OUTIL, FORME) ; démarche de création réflexive (projection, fabrication, recul, phase évolutive) ; cycles C1 exploration sensible, C2 choix intentionnels et verbalisation, C3 approfondissement et rencontre avec les œuvres ; carnet de croquis (observer/dessiner, explorer/expérimenter, Laura Soto) ; Land Art (Smithson Spiral Jetty 1970, Goldsworthy 2013), du dessin au volume ; légende d'œuvre (artiste, titre italique, date, critères techniques, dimensions, lieu) ; Eva Jospin La Forêt 2012 carton et bois Paris ; Paolo Uccello La chasse de nuit vers 1470 tempera sur bois Oxford.
+- Histoire des arts : 5 périodes, 6 domaines, courants, œuvres et artistes des 2 cours, contexte historique, vocabulaire, rencontre avec les œuvres.
+- Musique : définitions thème, timbre, intervalle, tessiture, opéra ; 7 époques dans l'ordre ; Danse Macabre et Carnaval des Animaux (Saint-Saëns), La Flûte Enchantée (Mozart, singspiel) ; voix et tessitures, chant lyrique, opéra, lied, cantate.
+- Chapitre actif : ${topic === 'natures' ? 'Arts plastiques' : topic === 'phrases' ? 'Histoire des arts' : 'Éducation musicale'}
+- Écran actif : ${liveContext.screen}
+- Étapes du parcours terminées dans ce chapitre : ${progress.completedSteps.length}/${activeSteps.length} (${progress.completedSteps.join(', ') || 'aucune'})
+- ${currentExoSummary}
+- Statistiques : ${statsSummary}
+- Notions les plus faibles : ${weakSummary}
+- 10 dernières erreurs :
+${errorsSummary}
+
+PROTOCOLE DE CRÉATION DE QCM INTERACTIFS :
+Dès que l'élève te demande un exercice, un QCM, de s'entraîner, ou que tu estimes utile de tester un point précis sur ses lacunes (dans le chapitre actif par défaut), INVENTE toi-même un QCM original en utilisant STRICTEMENT ce format exact :
+[[QCM]]
+QUESTION: La consigne courte
+PHRASE: La phrase complète avec le mot cible entouré de ==mot== si pertinent (facultatif si question pure de cours ou portant sur toute la phrase)
+OPTIONS: Choix 1 | Choix 2 | Choix 3 | Choix 4
+REPONSE: 0
+NATURE: Nom de la notion travaillée (ex: Pronom, Type impératif, Forme emphatique...)
+EXPLICATION: Explication claire et rigoureuse + test infaillible pour retenir
+[[/QCM]]
+(REPONSE est l'index 0, 1, 2 ou 3 de la bonne réponse dans OPTIONS. Vérifie toujours que REPONSE correspond exactement au bon choix !)`;
+  }, [topic, liveContext, progress]);
+
+  const sendMessage = async (textToSend) => {
+    const trimmed = textToSend.trim();
+    if (!trimmed || loading) return;
+
+    const userMsg = { role: 'user', rawText: trimmed, segments: [{ type: 'text', content: trimmed }] };
+    const newMessages = [...messages, userMsg];
+    setMessages(newMessages);
+    setInput('');
+    setLoading(true);
+
+    try {
+      const replyRaw = await callGeminiWithBackoff(buildSystemPrompt(), newMessages.slice(-10), apiKey);
+      const segments = parseAssistantResponse(replyRaw);
+      setMessages((prev) => [...prev, { role: 'assistant', rawText: replyRaw, segments }]);
+    } catch (err) {
+      const isNoKey = err?.message === 'NO_API_KEY';
+      const errText = isNoKey
+        ? 'Aucune clé API n\'est configurée. Clique sur l\'icône clé en haut pour en ajouter une.'
+        : 'Désolé, je n\'ai pas réussi à joindre l\'assistant pour le moment. Vérifie ta clé ou réessaie dans un instant.';
+      setMessages((prev) => [...prev, { role: 'assistant', rawText: errText, segments: [{ type: 'text', content: errText }] }]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (!open) {
+    return (
+      <button
+        onClick={() => setOpen(true)}
+        className="fixed bottom-20 right-4 sm:bottom-5 sm:right-5 z-30 inline-flex items-center gap-2 px-4 py-2.5 sm:px-3.5 sm:py-2 rounded-full bg-[#1C1917] sm:bg-white/95 border border-[#1C1917] sm:border-[#E7E5E0] text-white sm:text-stone-600 hover:sm:text-[#1C1917] hover:sm:border-stone-300 shadow-md sm:shadow-xs text-xs font-semibold sm:font-medium transition active:scale-95"
+        aria-label="Ouvrir l'assistant d'aide"
+      >
+        <MessageCircle className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-white/80 sm:text-stone-400" />
+        Aide
+      </button>
+    );
+  }
+
+  return (
+    <div className="fixed inset-0 sm:inset-auto sm:bottom-5 sm:right-5 z-50 sm:w-[380px] sm:h-[540px] sm:max-h-[82vh] bg-white sm:rounded-3xl sm:border border-[#E7E5E0] shadow-xl flex flex-col overflow-hidden">
+      <div className="px-4 py-3.5 sm:py-3 border-b border-[#E7E5E0] flex items-center justify-between bg-[#FAF9F6]">
+        <div className="flex items-center gap-2">
+          <Sparkles className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-indigo-600 sm:text-stone-400" />
+          <span className="text-sm sm:text-xs font-semibold text-[#1C1917]">Assistant arts</span>
+        </div>
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={() => onOpenKeyModal?.()}
+            className="p-1.5 sm:p-1 rounded-full text-stone-400 hover:text-[#1C1917] hover:bg-stone-200/60 transition"
+            title="Clé API"
+            aria-label="Configurer la clé API"
+          >
+            <Key className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
+          </button>
+          <button
+            onClick={() => setOpen(false)}
+            className="p-1.5 sm:p-1 rounded-full text-stone-400 hover:text-[#1C1917] hover:bg-stone-200/60 transition"
+            aria-label="Fermer"
+          >
+            <X className="w-5 h-5 sm:w-4 sm:h-4" />
+          </button>
+        </div>
+      </div>
+
+      {!apiKey && (
+        <div className="px-4 py-2 bg-stone-50 border-b border-[#E7E5E0] flex items-center justify-between gap-2 text-xs text-stone-600">
+          <span>Clé API non configurée.</span>
+          <button
+            type="button"
+            onClick={() => onOpenKeyModal?.()}
+            className="px-2.5 py-1 rounded-xl bg-[#1C1917] text-white font-medium text-[11px] shrink-0 active:scale-95 transition"
+          >
+            Configurer
+          </button>
+        </div>
+      )}
+
+      <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-3">
+        {messages.map((m, idx) => (
+          <div key={idx} className={`flex flex-col ${m.role === 'user' ? 'items-end' : 'items-start'}`}>
+            {m.segments.map((seg, sIdx) =>
+              seg.type === 'text' ? (
+                <div
+                  key={sIdx}
+                  className={`max-w-[90%] px-3.5 py-2.5 rounded-2xl text-xs leading-relaxed ${
+                    m.role === 'user'
+                      ? 'bg-[#1C1917] text-white rounded-br-md'
+                      : 'bg-[#FAF9F6] border border-[#E7E5E0] text-[#1C1917] rounded-bl-md'
+                  }`}
+                >
+                  {m.role === 'user' ? seg.content : <MarkdownText text={seg.content} />}
+                </div>
+              ) : (
+                <div key={sIdx} className="w-full">
+                  <ChatQcmCard
+                    qcm={seg.qcm}
+                    onAnswered={(isRight, chosenLabel) => {
+                      const natureId = mapNatureNameToId(seg.qcm.nature, topic);
+                      onRecordResult(
+                        natureId,
+                        isRight,
+                        !isRight
+                          ? {
+                              sentence: seg.qcm.phrase || seg.qcm.question,
+                              target: seg.qcm.nature,
+                              chosen: chosenLabel,
+                              correct: seg.qcm.options[seg.qcm.correctIndex],
+                              natureId
+                            }
+                          : null
+                      );
+                    }}
+                    onFollowUp={(msg) => sendMessage(msg)}
+                  />
+                </div>
+              )
+            )}
+          </div>
+        ))}
+        {loading && (
+          <div className="flex items-center gap-2 text-xs text-stone-400 px-2">
+            <Loader2 className="w-3.5 h-3.5 animate-spin" /> Réflexion...
+          </div>
+        )}
+      </div>
+
+      <div className="p-3 border-t border-[#E7E5E0] bg-[#FAF9F6]/70 space-y-2">
+        <div className="flex flex-wrap gap-1.5">
+          <button
+            type="button"
+            disabled={loading}
+            onClick={() =>
+              sendMessage(
+                liveContext.exercise
+                  ? 'Aide-moi sur l\'exercice affiché sans me donner tout de suite la réponse.'
+                  : 'Par quoi me conseilles-tu de commencer dans ce chapitre ?'
+              )
+            }
+            className="px-2.5 py-1 rounded-full bg-white border border-[#E7E5E0] hover:border-stone-300 text-[11px] text-stone-600 transition"
+          >
+            {liveContext.exercise ? 'Aide sur cet exo' : 'Conseil révision'}
+          </button>
+          <button
+            type="button"
+            disabled={loading}
+            onClick={() => sendMessage('Quelles sont mes lacunes actuelles d\'après mes erreurs ?')}
+            className="px-2.5 py-1 rounded-full bg-white border border-[#E7E5E0] hover:border-stone-300 text-[11px] text-stone-600 transition"
+          >
+            Mes lacunes
+          </button>
+          <button
+            type="button"
+            disabled={loading}
+            onClick={() =>
+              sendMessage(
+                topic === 'natures'
+                  ? 'Crée-moi un QCM sur mesure sur les arts plastiques (mes lacunes ou un piège classique).'
+                  : topic === 'musique' ? 'Crée-moi un QCM sur mesure sur la musique (mes lacunes ou un piège classique).' : 'Crée-moi un QCM sur mesure sur l\'histoire des arts (mes lacunes ou un piège classique).'
+              )
+            }
+            className="px-2.5 py-1 rounded-full bg-white border border-[#E7E5E0] hover:border-stone-300 text-[11px] text-stone-600 transition"
+          >
+            Crée-moi un QCM
+          </button>
+        </div>
+
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            sendMessage(input);
+          }}
+          className="flex items-center gap-2"
+        >
+          <input
+            type="text"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="Pose une question ou demande un exercice..."
+            className="flex-1 bg-white border border-[#E7E5E0] rounded-2xl px-3.5 py-2 text-xs text-[#1C1917] placeholder:text-stone-400 focus:outline-none focus:border-indigo-400"
+          />
+          <button
+            type="submit"
+            disabled={loading || !input.trim()}
+            className="p-2.5 sm:p-2 rounded-2xl bg-[#1C1917] hover:bg-stone-800 disabled:opacity-40 text-white transition"
+            aria-label="Envoyer"
+          >
+            <Send className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+
+
+
+
+// ============================================================================
+// 13. GESTION CLÉ API + PARTAGE DOUBLE TECHNO (WEBRTC P2P + RELAIS HTTPS E2EE)
+// ============================================================================
+
+function ApiKeyP2PModal({ apiKey, onSaveKey, onClose }) {
+  const [mode, setMode] = useState('manual'); // 'manual' | 'receive' | 'share'
+
+  // --- État Partage (Host) ---
+  const [shareCode, setShareCode] = useState('');
+  const [hostStatus, setHostStatus] = useState('idle'); // 'idle' | 'starting' | 'waiting' | 'error'
+  const [hostError, setHostError] = useState('');
+  const [copied, setCopied] = useState(false);
+  const [pendingReq, setPendingReq] = useState(null); // { reqId, deviceName, conn?, via }
+  const [sentCount, setSentCount] = useState(0);
+  const hostPeerRef = useRef(null);
+  const hostEsRef = useRef(null);
+  const hostRelayRef = useRef(null); // { topic, cryptoKey, senderId }
+  const seenReqIdsRef = useRef(new Set());
+
+  // --- État Réception (Client) ---
+  const [codeInput, setCodeInput] = useState('');
+  const [clientStatus, setClientStatus] = useState('idle'); // 'idle' | 'connecting' | 'waiting_approval' | 'success' | 'error'
+  const [clientMessage, setClientMessage] = useState('');
+  const clientPeerRef = useRef(null);
+  const clientEsRef = useRef(null);
+  const clientTimeoutRef = useRef(null);
+  const clientDoneRef = useRef(false);
+
+  // --- État Manuel ---
+  const [manualKey, setManualKey] = useState(apiKey || '');
+  const [manualSaved, setManualSaved] = useState(false);
+
+  const cleanupHost = useCallback(() => {
+    if (hostPeerRef.current) {
+      try {
+        hostPeerRef.current.destroy();
+      } catch {
+        // ignore
+      }
+      hostPeerRef.current = null;
+    }
+    if (hostEsRef.current) {
+      try {
+        hostEsRef.current.close();
+      } catch {
+        // ignore
+      }
+      hostEsRef.current = null;
+    }
+    hostRelayRef.current = null;
+    seenReqIdsRef.current.clear();
+    setPendingReq(null);
+    setHostStatus('idle');
+    setShareCode('');
+  }, []);
+
+  const cleanupClient = useCallback(() => {
+    if (clientTimeoutRef.current) {
+      clearTimeout(clientTimeoutRef.current);
+      clientTimeoutRef.current = null;
+    }
+    if (clientPeerRef.current) {
+      try {
+        clientPeerRef.current.destroy();
+      } catch {
+        // ignore
+      }
+      clientPeerRef.current = null;
+    }
+    if (clientEsRef.current) {
+      try {
+        clientEsRef.current.close();
+      } catch {
+        // ignore
+      }
+      clientEsRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      cleanupHost();
+      cleanupClient();
+    };
+  }, [cleanupHost, cleanupClient]);
+
+  const switchMode = (nextMode) => {
+    if (nextMode !== 'share') cleanupHost();
+    if (nextMode !== 'receive') {
+      cleanupClient();
+      setClientStatus('idle');
+      setClientMessage('');
+    }
+    setMode(nextMode);
+  };
+
+  // --- Démarrer le partage (Double techno : WebRTC + Relais HTTPS/SSE E2EE) ---
+  const startSharing = async () => {
+    if (!apiKey) {
+      setHostError('Ajoute d\'abord ta clé API dans l\'onglet « Ma clé ».');
+      setHostStatus('error');
+      return;
+    }
+    cleanupHost();
+    setHostError('');
+    setHostStatus('starting');
+
+    try {
+      const code = generateP2PCode(5);
+      const senderId = `host_${Math.random().toString(36).slice(2, 10)}`;
+      const { topic, cryptoKey } = await deriveRelayContext(code);
+      hostRelayRef.current = { topic, cryptoKey, senderId };
+
+      const handleIncomingRequest = (reqId, deviceName, conn = null) => {
+        const key = reqId || `${deviceName}_${Date.now()}`;
+        if (seenReqIdsRef.current.has(key)) {
+          // Si on reçoit la même demande sur le 2e canal, on attache juste la connexion WebRTC si dispo
+          if (conn) {
+            setPendingReq((curr) => (curr && curr.reqId === key ? { ...curr, conn } : curr));
+          }
+          return;
+        }
+        seenReqIdsRef.current.add(key);
+        setPendingReq({
+          reqId: key,
+          deviceName: typeof deviceName === 'string' ? deviceName : 'Un appareil',
+          conn
+        });
+      };
+
+      // Techno 1 : Relais HTTPS/SSE chiffré de bout en bout (fonctionne sur tous les mobiles 4G/5G/iOS/Android)
+      const es = new EventSource(`https://ntfy.sh/${topic}/sse`);
+      hostEsRef.current = es;
+
+      es.addEventListener('message', async (ev) => {
+        try {
+          const parsed = JSON.parse(ev.data);
+          if (!parsed?.message) return;
+          const payload = await decryptRelayMessage(cryptoKey, parsed.message);
+          if (!payload || payload.senderId === senderId) return;
+          if (payload.type === 'REQUEST_KEY') {
+            handleIncomingRequest(payload.reqId, payload.deviceName, null);
+          }
+        } catch {
+          // ignore
+        }
+      });
+
+      // Dès que le canal HTTPS est prêt, on affiche immédiatement le code (pas besoin d'attendre WebRTC)
+      setShareCode(code);
+      setHostStatus('waiting');
+
+      // Techno 2 : WebRTC P2P direct (en parallèle, silencieux si bloqué par un réseau mobile/pare-feu)
+      loadPeerJS()
+        .then((Peer) => {
+          if (!hostRelayRef.current || hostRelayRef.current.senderId !== senderId) return;
+          const peer = new Peer(`${P2P_PREFIX}${code}`, PEER_CONFIG);
+          hostPeerRef.current = peer;
+          peer.on('connection', (conn) => {
+            conn.on('data', (data) => {
+              if (data && data.type === 'REQUEST_KEY') {
+                handleIncomingRequest(data.reqId, data.deviceName, conn);
+              }
+            });
+          });
+          peer.on('error', () => {
+            // Silencieux : le relais HTTPS E2EE reste actif
+          });
+        })
+        .catch(() => {
+          // Silencieux : le relais HTTPS E2EE reste actif
+        });
+    } catch (err) {
+      setHostError(err?.message || 'Impossible d\'ouvrir le partage.');
+      setHostStatus('error');
+    }
+  };
+
+  const handleApproveRequest = async () => {
+    if (!pendingReq) return;
+    const req = pendingReq;
+    setPendingReq(null);
+    let sent = false;
+
+    // Envoi via WebRTC si connecté
+    if (req.conn && req.conn.open) {
+      try {
+        req.conn.send({ type: 'API_KEY', reqId: req.reqId, apiKey });
+        sent = true;
+        setTimeout(() => {
+          try {
+            req.conn.close();
+          } catch {
+            // ignore
+          }
+        }, 1200);
+      } catch {
+        // fallback sur relais
+      }
+    }
+
+    // Envoi via Relais HTTPS E2EE (garantit la réception sur mobile)
+    if (hostRelayRef.current) {
+      try {
+        const { topic, cryptoKey, senderId } = hostRelayRef.current;
+        await sendRelayMessage(topic, cryptoKey, {
+          type: 'API_KEY',
+          reqId: req.reqId,
+          senderId,
+          apiKey
+        });
+        sent = true;
+      } catch {
+        // ignore si WebRTC a déjà envoyé
+      }
+    }
+
+    if (sent) {
+      setSentCount((c) => c + 1);
+    } else {
+      setHostError('Échec de l\'envoi. Demande à l\'autre appareil de réessayer.');
+    }
+  };
+
+  const handleRejectRequest = async () => {
+    if (!pendingReq) return;
+    const req = pendingReq;
+    setPendingReq(null);
+
+    if (req.conn && req.conn.open) {
+      try {
+        req.conn.send({ type: 'REJECTED', reqId: req.reqId });
+        setTimeout(() => {
+          try {
+            req.conn.close();
+          } catch {
+            // ignore
+          }
+        }, 400);
+      } catch {
+        // ignore
+      }
+    }
+    if (hostRelayRef.current) {
+      try {
+        const { topic, cryptoKey, senderId } = hostRelayRef.current;
+        await sendRelayMessage(topic, cryptoKey, {
+          type: 'REJECTED',
+          reqId: req.reqId,
+          senderId
+        });
+      } catch {
+        // ignore
+      }
+    }
+  };
+
+  const handleCopyCode = async () => {
+    if (!shareCode) return;
+    try {
+      await navigator.clipboard.writeText(shareCode);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // ignore
+    }
+  };
+
+  // --- Demander la clé via code (Double techno : Relais HTTPS/SSE E2EE + WebRTC P2P) ---
+  const requestKeyByCode = async (e) => {
+    if (e) e.preventDefault();
+    const cleaned = codeInput.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (cleaned.length < 4 || cleaned.length > 5) {
+      setClientStatus('error');
+      setClientMessage('Entre le code de 4 ou 5 caractères affiché sur l\'autre écran.');
+      return;
+    }
+
+    cleanupClient();
+    clientDoneRef.current = false;
+    setClientStatus('connecting');
+    setClientMessage('Envoi de la demande...');
+
+    const reqId = `req_${Math.random().toString(36).slice(2, 10)}`;
+    const senderId = `client_${Math.random().toString(36).slice(2, 10)}`;
+    const deviceName = detectDeviceLabel();
+
+    const finishSuccess = (receivedKey) => {
+      if (clientDoneRef.current) return;
+      clientDoneRef.current = true;
+      onSaveKey(receivedKey.trim());
+      setManualKey(receivedKey.trim());
+      cleanupClient();
+      setClientStatus('success');
+      setClientMessage('Clé API reçue et enregistrée sur cet appareil.');
+    };
+
+    const finishRejected = () => {
+      if (clientDoneRef.current) return;
+      clientDoneRef.current = true;
+      cleanupClient();
+      setClientStatus('error');
+      setClientMessage('La demande a été refusée par l\'autre appareil.');
+    };
+
+    clientTimeoutRef.current = setTimeout(() => {
+      if (clientDoneRef.current) return;
+      cleanupClient();
+      setClientStatus('error');
+      setClientMessage('Aucune réponse : vérifie que le code est exact et que l\'autre écran est ouvert sur « Partager ».');
+    }, 30000);
+
+    try {
+      const { topic, cryptoKey } = await deriveRelayContext(cleaned);
+
+      // Techno 1 : Relais HTTPS/SSE E2EE (écoute d'abord, puis POST de la demande)
+      const es = new EventSource(`https://ntfy.sh/${topic}/sse`);
+      clientEsRef.current = es;
+
+      es.addEventListener('message', async (ev) => {
+        try {
+          const parsed = JSON.parse(ev.data);
+          if (!parsed?.message) return;
+          const payload = await decryptRelayMessage(cryptoKey, parsed.message);
+          if (!payload || payload.senderId === senderId) return;
+          if (payload.reqId && payload.reqId !== reqId) return;
+          if (payload.type === 'API_KEY' && typeof payload.apiKey === 'string' && payload.apiKey.trim()) {
+            finishSuccess(payload.apiKey);
+          } else if (payload.type === 'REJECTED') {
+            finishRejected();
+          }
+        } catch {
+          // ignore
+        }
+      });
+
+      // Envoie la demande chiffrée sur le relais HTTPS
+      await sendRelayMessage(topic, cryptoKey, {
+        type: 'REQUEST_KEY',
+        reqId,
+        senderId,
+        deviceName
+      });
+
+      if (!clientDoneRef.current) {
+        setClientStatus('waiting_approval');
+        setClientMessage('Demande envoyée — valide sur l\'autre écran pour recevoir la clé.');
+      }
+
+      // Techno 2 : WebRTC P2P en parallèle (silencieux si bloqué sur mobile)
+      loadPeerJS()
+        .then((Peer) => {
+          if (clientDoneRef.current) return;
+          const peer = new Peer(PEER_CONFIG);
+          clientPeerRef.current = peer;
+          peer.on('open', () => {
+            if (clientDoneRef.current) return;
+            const conn = peer.connect(`${P2P_PREFIX}${cleaned}`, { reliable: true });
+            conn.on('open', () => {
+              conn.send({ type: 'REQUEST_KEY', reqId, deviceName });
+            });
+            conn.on('data', (data) => {
+              if (data && data.type === 'API_KEY' && typeof data.apiKey === 'string' && data.apiKey.trim()) {
+                finishSuccess(data.apiKey);
+              } else if (data && data.type === 'REJECTED') {
+                finishRejected();
+              }
+            });
+          });
+          peer.on('error', () => {
+            // Silencieux : le relais HTTPS E2EE gère la transmission
+          });
+        })
+        .catch(() => {
+          // Silencieux
+        });
+    } catch {
+      if (!clientDoneRef.current) {
+        cleanupClient();
+        setClientStatus('error');
+        setClientMessage('Impossible d\'envoyer la demande. Vérifie ta connexion internet.');
+      }
+    }
+  };
+
+  const maskedKey = apiKey
+    ? `${apiKey.slice(0, 6)}••••••••${apiKey.slice(-4)}`
+    : '';
+
+  return (
+    <div
+      className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-3xl border border-[#E7E5E0] shadow-xl overflow-hidden max-h-[92vh] flex flex-col">
+        {/* Header */}
+        <div className="px-5 py-4 border-b border-[#E7E5E0] bg-[#FAF9F6] flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <Key className="w-4 h-4 text-stone-500" />
+            <h2 className="font-bold text-sm sm:text-base text-[#1C1917]">Clé API</h2>
+          </div>
+          <button
+            onClick={onClose}
+            className="p-1.5 rounded-full text-stone-400 hover:text-[#1C1917] hover:bg-stone-200/60 transition"
+            aria-label="Fermer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        {/* Onglets */}
+        <div className="px-4 pt-3 pb-1 bg-white">
+          <div className="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-stone-100 text-xs font-semibold">
+            <button
+              type="button"
+              onClick={() => switchMode('manual')}
+              className={`py-2 rounded-xl transition flex items-center justify-center gap-1.5 ${
+                mode === 'manual' ? 'bg-white text-[#1C1917] shadow-xs' : 'text-stone-500 hover:text-stone-700'
+              }`}
+            >
+              <Key className="w-3.5 h-3.5" />
+              Ma clé
+            </button>
+            <button
+              type="button"
+              onClick={() => switchMode('receive')}
+              className={`py-2 rounded-xl transition flex items-center justify-center gap-1.5 ${
+                mode === 'receive' ? 'bg-white text-[#1C1917] shadow-xs' : 'text-stone-500 hover:text-stone-700'
+              }`}
+            >
+              <Download className="w-3.5 h-3.5" />
+              Recevoir
+            </button>
+            <button
+              type="button"
+              onClick={() => switchMode('share')}
+              className={`py-2 rounded-xl transition flex items-center justify-center gap-1.5 ${
+                mode === 'share' ? 'bg-white text-[#1C1917] shadow-xs' : 'text-stone-500 hover:text-stone-700'
+              }`}
+            >
+              <Share2 className="w-3.5 h-3.5" />
+              Partager
+            </button>
+          </div>
+        </div>
+
+        {/* Contenu */}
+        <div className="p-5 overflow-y-auto space-y-4">
+          {/* ONGLET MA CLÉ (PAR DÉFAUT) */}
+          {mode === 'manual' && (
+            <div className="space-y-4">
+              {apiKey && (
+                <div className="p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200 flex items-center justify-between gap-2 text-xs">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span className="font-mono text-emerald-900 truncate">{maskedKey}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onSaveKey('');
+                      setManualKey('');
+                    }}
+                    className="p-1.5 rounded-xl text-rose-600 hover:bg-rose-100 transition shrink-0"
+                    title="Supprimer la clé"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              )}
+
+              <div className="space-y-2">
+                <label className="block text-xs font-semibold text-stone-700">Clé API Google Gemini</label>
+                <input
+                  type="password"
+                  value={manualKey}
+                  onChange={(e) => {
+                    setManualKey(e.target.value);
+                    setManualSaved(false);
+                  }}
+                  placeholder="AIzaSy..."
+                  className="w-full px-3.5 py-3 rounded-2xl bg-[#FAF9F6] border border-[#E7E5E0] text-sm font-mono text-[#1C1917] placeholder:text-stone-400 focus:outline-none focus:border-indigo-500"
+                />
+                <p className="text-[11px] text-stone-500 leading-relaxed">
+                  Stockée uniquement dans ton navigateur (localStorage).
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  onSaveKey(manualKey);
+                  setManualSaved(true);
+                  setTimeout(() => setManualSaved(false), 2000);
+                }}
+                disabled={!manualKey.trim()}
+                className="w-full py-3 rounded-2xl bg-[#1C1917] hover:bg-stone-800 disabled:opacity-40 text-white font-semibold text-sm transition"
+              >
+                {manualSaved ? 'Clé enregistrée !' : 'Enregistrer'}
+              </button>
+            </div>
+          )}
+
+          {/* ONGLET RECEVOIR */}
+          {mode === 'receive' && (
+            <div className="space-y-4">
+              <div className="text-xs text-stone-600 leading-relaxed">
+                Entre le code à 5 caractères affiché sur un autre appareil connecté pour lui demander sa clé.
+              </div>
+
+              <form onSubmit={requestKeyByCode} className="space-y-3">
+                <input
+                  type="text"
+                  inputMode="text"
+                  autoCapitalize="characters"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  maxLength={5}
+                  value={codeInput}
+                  onChange={(e) => setCodeInput(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))}
+                  placeholder="EX: K7M9P"
+                  disabled={clientStatus === 'connecting' || clientStatus === 'waiting_approval'}
+                  className="w-full text-center font-mono text-2xl sm:text-3xl font-bold tracking-[0.25em] py-3.5 px-4 rounded-2xl bg-[#FAF9F6] border border-[#E7E5E0] text-[#1C1917] placeholder:text-stone-300 focus:outline-none focus:border-indigo-500 uppercase"
+                />
+
+                <button
+                  type="submit"
+                  disabled={codeInput.trim().length < 4 || clientStatus === 'connecting' || clientStatus === 'waiting_approval'}
+                  className="w-full py-3.5 rounded-2xl bg-[#1C1917] hover:bg-stone-800 disabled:opacity-40 text-white font-semibold text-sm transition active:scale-[0.98] inline-flex items-center justify-center gap-2"
+                >
+                  {clientStatus === 'connecting' || clientStatus === 'waiting_approval' ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      {clientStatus === 'connecting' ? 'Envoi...' : 'En attente de validation...'}
+                    </>
+                  ) : (
+                    'Demander la clé'
+                  )}
+                </button>
+              </form>
+
+              {clientMessage && (
+                <div
+                  className={`p-3.5 rounded-2xl border text-xs leading-relaxed flex items-start gap-2.5 ${
+                    clientStatus === 'success'
+                      ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                      : clientStatus === 'error'
+                      ? 'bg-rose-50 border-rose-200 text-rose-900'
+                      : 'bg-indigo-50 border-indigo-200 text-indigo-900'
+                  }`}
+                >
+                  {clientStatus === 'success' ? (
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  ) : clientStatus === 'error' ? (
+                    <XCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                  ) : (
+                    <Loader2 className="w-4 h-4 text-indigo-600 animate-spin shrink-0 mt-0.5" />
+                  )}
+                  <span>{clientMessage}</span>
+                </div>
+              )}
+
+              {clientStatus === 'success' && (
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition"
+                >
+                  Fermer
+                </button>
+              )}
+            </div>
+          )}
+
+          {/* ONGLET PARTAGER */}
+          {mode === 'share' && (
+            <div className="space-y-4">
+              {!apiKey ? (
+                <div className="p-4 rounded-2xl bg-stone-50 border border-[#E7E5E0] text-xs text-stone-600 space-y-2.5">
+                  <p>Ajoute d'abord ta clé dans l'onglet <strong>Ma clé</strong> pour pouvoir la partager.</p>
+                  <button
+                    type="button"
+                    onClick={() => switchMode('manual')}
+                    className="px-3 py-1.5 rounded-xl bg-[#1C1917] text-white font-semibold text-xs"
+                  >
+                    Aller à Ma clé
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <div className="text-xs text-stone-600 leading-relaxed">
+                    Affiche un code temporaire pour transmettre ta clé de manière chiffrée à un autre appareil (mobile ou PC).
+                  </div>
+
+                  {hostStatus === 'idle' || hostStatus === 'error' ? (
+                    <button
+                      type="button"
+                      onClick={startSharing}
+                      className="w-full py-3.5 rounded-2xl bg-[#1C1917] hover:bg-stone-800 text-white font-semibold text-sm transition active:scale-[0.98]"
+                    >
+                      Générer un code
+                    </button>
+                  ) : hostStatus === 'starting' ? (
+                    <div className="py-6 flex flex-col items-center gap-2 text-xs text-stone-500">
+                      <Loader2 className="w-5 h-5 animate-spin text-stone-500" />
+                      Préparation...
+                    </div>
+                  ) : (
+                    <div className="space-y-3">
+                      <div className="p-5 rounded-3xl bg-[#FAF9F6] border border-[#E7E5E0] text-center space-y-2.5">
+                        <div className="text-[11px] font-semibold uppercase tracking-wider text-stone-400">
+                          Code à saisir sur l'autre appareil
+                        </div>
+                        <div className="font-mono text-3xl sm:text-4xl font-bold tracking-[0.28em] text-[#1C1917] select-all pl-2">
+                          {shareCode}
+                        </div>
+                        <div className="flex items-center justify-center gap-2 pt-1">
+                          <button
+                            type="button"
+                            onClick={handleCopyCode}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#E7E5E0] hover:border-stone-300 text-xs font-medium text-stone-600 transition"
+                          >
+                            {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                            {copied ? 'Copié' : 'Copier'}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={cleanupHost}
+                            className="px-3 py-1.5 rounded-full bg-white border border-[#E7E5E0] hover:border-rose-200 text-xs font-medium text-stone-500 hover:text-rose-600 transition"
+                          >
+                            Arrêter
+                          </button>
+                        </div>
+                      </div>
+
+                      {pendingReq ? (
+                        <div className="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 space-y-3">
+                          <div className="flex items-start gap-2.5">
+                            <Smartphone className="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" />
+                            <div className="text-xs text-indigo-950">
+                              <div className="font-bold">Demande reçue</div>
+                              <p className="mt-0.5">
+                                <strong>{pendingReq.deviceName}</strong> demande ta clé API.
+                              </p>
+                            </div>
+                          </div>
+                          <div className="grid grid-cols-2 gap-2">
+                            <button
+                              type="button"
+                              onClick={handleRejectRequest}
+                              className="py-2.5 rounded-xl bg-white border border-stone-200 text-stone-700 font-semibold text-xs hover:bg-stone-50 transition"
+                            >
+                              Refuser
+                            </button>
+                            <button
+                              type="button"
+                              onClick={handleApproveRequest}
+                              className="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition"
+                            >
+                              Accepter et envoyer
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="flex items-center justify-center gap-2 text-xs text-stone-500 py-1">
+                          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                          En attente d'une demande...
+                        </div>
+                      )}
+
+                      {sentCount > 0 && (
+                        <div className="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex items-center gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                          Clé transmise ({sentCount} appareil{sentCount > 1 ? 's' : ''}).
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {hostError && (
+                    <div className="p-3 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-900">
+                      {hostError}
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
