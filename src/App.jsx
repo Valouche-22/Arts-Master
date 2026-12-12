@@ -48,6 +48,11 @@ import {
 // essentiels pour l'évaluation du 15 décembre 2026 (Hida /10, AP /15, Musique /15).
 // Contenu fidèle aux cours ISFEC Bretagne et aux Digipads d'arts plastiques.
 // ============================================================================
+// ArtiMaître — Données arts (arts plastiques, histoire des arts, musique)
+// Mêmes schémas que GrammaMaître/LexiMaître. Parcours courts (~20 min),
+// essentiels pour l'évaluation du 15 décembre 2026 (Hida /10, AP /15, Musique /15).
+// Contenu fidèle aux cours ISFEC Bretagne et aux Digipads d'arts plastiques.
+// ============================================================================
 
 const NATURES_SHEETS = [
   {
@@ -62,7 +67,7 @@ const NATURES_SHEETS = [
         "title": "Espace / Lumière",
         "desc": "Organisation, profondeur, cadrage / clair-obscur, ombre, transparence",
         "words": "premier plan, arrière-plan, perspective, ombre portée",
-        "example": "Uccello : la forêt sombre, les chasseurs en lumière"
+        "example": "Uccello : la forêt de nuit, lumière faible et ombres"
       },
       {
         "title": "Couleur / Matière",
@@ -354,14 +359,14 @@ const STEPS_DATA = [
         ],
         "correctIndex": 1,
         "hint": "Cherche celle qui occupe l'espace réel.",
-        "explanationRight": "Bien vu ! Installation et performance occupent l'espace ou se déroulent en public.",
-        "explanationWrong": "Dessin, peinture et photographie restent sur un support plan ; l'installation occupe l'espace.",
+        "explanationRight": "Bien vu ! L'installation est une œuvre tridimensionnelle qui occupe l'espace réel.",
+        "explanationWrong": "Dessin, peinture et photographie produisent une image sur un support plan ; seule l'installation occupe l'espace en trois dimensions.",
         "testTip": "Installation = espace occupé."
       },
       {
         "type": "qcm",
         "natureId": "ap_notions",
-        "prompt": "Dans La Forêt d'Eva Jospin (carton et bois), la notion la plus immédiatement en jeu est...",
+        "prompt": "Dans La Forêt d'Eva Jospin, « carton et bois » désigne les matériaux utilisés : de quelle notion relève ce choix ?",
         "options": [
           "La matière",
           "Le corps",
@@ -370,7 +375,7 @@ const STEPS_DATA = [
         "answer": 0,
         "hint": "De quoi l'œuvre est-elle faite ?",
         "explanationRight": "Exact ! Carton découpé et assemblé : la matière, sa texture et sa matérialité font l'effet de forêt.",
-        "explanationWrong": "Le corps et le temps peuvent être évoqués, mais le carton et le bois relèvent d'abord de la matière.",
+        "explanationWrong": "Le carton et le bois sont les matériaux de l'œuvre : c'est la notion de matière, pas le corps ni le temps.",
         "testTip": "Carton/bois = matière."
       },
       {
@@ -412,7 +417,7 @@ const STEPS_DATA = [
         "type": "memo",
         "tag": "Mémo — Étape 2",
         "title": "Créer en réfléchissant, transmettre par cycles",
-        "body": "• DÉMARCHE RÉFLEXIVE (4 phases qui peuvent se répéter) : 1. PROJECTION (première intention, croquis schématiques) → 2. FABRICATION (confrontation à la matière) → 3. RECUL (pause, observer, analyser) → 4. PHASE ÉVOLUTIVE (changer de direction, affiner, continuer). Logique de projet : Projection → Création → Ajustement(s) → Restitution. Les 3 grandes étapes à retenir : projeter, créer/fabriquer, prendre du recul et restituer.\n• TRANSMETTRE : FAIRE (produire), PARLER (verbaliser), OUVRIR (découvrir œuvres et lieux).\n• C1 exploration sensible sans maîtrise technique ; C2 premiers choix intentionnels + verbalisation centrale ; C3 approfondissement + rencontre avec les œuvres.",
+        "body": "• DÉMARCHE RÉFLEXIVE (4 phases qui peuvent se répéter) : 1. PROJECTION (première intention, croquis schématiques) → 2. FABRICATION (confrontation à la matière) → 3. RECUL (pause, observer, analyser) → 4. PHASE ÉVOLUTIVE (changer de direction, affiner, continuer). Logique de projet : Projection → Création → Ajustement(s) → Restitution.\n• TRANSMETTRE : FAIRE (produire), PARLER (verbaliser), OUVRIR (découvrir œuvres et lieux).\n• C1 exploration sensible sans maîtrise technique ; C2 premiers choix intentionnels + verbalisation centrale ; C3 approfondissement + rencontre avec les œuvres.",
         "tip": "L'erreur et l'inattendu sont des ressources : après le recul, on ajuste."
       },
       {
@@ -450,8 +455,8 @@ const STEPS_DATA = [
         "natureId": "ap_cycles",
         "word": "verbalisation",
         "sentenceA": "En maternelle, les enfants décrivent collectivement : « j'ai appuyé fort », « ça coule ».",
-        "sentenceB": "Au cycle 2, la verbalisation est centrale : l'élève décrit sa production et ses intentions.",
-        "prompt": "Dans quelle phrase la verbalisation est-elle dite CENTRALE dans la progression ?",
+        "sentenceB": "Au cycle 2, l'élève décrit sa production, explique ses choix et ses intentions à la classe.",
+        "prompt": "Selon la progression du cours, dans quelle phrase la verbalisation a-t-elle une place CENTRALE ?",
         "options": [
           "Phrase A",
           "Phrase B"
@@ -469,12 +474,12 @@ const STEPS_DATA = [
         "options": [
           "La maîtrise technique",
           "L'exploration sensible et l'expression personnelle",
-          "L'analyse d'œuvres de référence"
+          "La copie exacte d'un modèle parfait"
         ],
         "answer": 1,
         "hint": "Maternelle : explorer d'abord.",
         "explanationRight": "Exact ! Sans recherche de maîtrise technique : trace, matière, geste, supports variés.",
-        "explanationWrong": "La maîtrise technique n'est pas visée en C1 ; l'analyse d'œuvres s'articule surtout en C3.",
+        "explanationWrong": "En C1, ni maîtrise technique ni copie d'un modèle : exploration sensible et expression personnelle.",
         "testTip": "C1 = exploration sensible."
       },
       {
@@ -498,7 +503,7 @@ const STEPS_DATA = [
         "title": "Ardoise — Démarche et cycles",
         "prompt": "Écris de mémoire les 4 phases de la démarche réflexive, les 3 axes de transmission et la progression C1/C2/C3 en une phrase chacun.",
         "checklist": [
-          "Projection → fabrication → recul → phase évolutive (ajustement, restitution)",
+          "Projection → fabrication → recul → phase évolutive ; logique de projet : projection → création → ajustement(s) → restitution",
           "Faire, parler, ouvrir",
           "C1 exploration sensible ; C2 choix intentionnels + verbalisation ; C3 approfondissement + rencontre avec les œuvres"
         ],
@@ -582,7 +587,7 @@ const STEPS_DATA = [
       {
         "type": "qcm",
         "natureId": "ap_carnet",
-        "prompt": "Rendre la complexité chromatique de la forêt, c'est travailler surtout...",
+        "prompt": "Nuances de verts et de marrons, superpositions, mélanges : quelle notion est travaillée ?",
         "options": [
           "La couleur",
           "Le support",
@@ -839,7 +844,7 @@ const EXAM_BANK_L2 = [
   },
   {
     "natureId": "ap_carnet",
-    "sentence": "Carnet de matières de Laura Soto.",
+    "sentence": "Dans le module « Explorer et expérimenter », le Carnet de matières est l'œuvre de...",
     "target": "matières",
     "options": [
       "Smithson",
@@ -1190,8 +1195,8 @@ const PHRASES_SHEETS = [
       {
         "title": "Préhistoire / Antiquité gallo-romaine",
         "desc": "Avant l'écriture ; Gaulois, romanisation, christianisation",
-        "words": "Chauvet 36 000 ans BP, Lascaux, portraits du Fayoum",
-        "example": "Grotte Chauvet, Ebih-Il vers 2400-2250 av. J.-C."
+        "words": "Chauvet 36 000 ans BP, Lascaux, portraits du Fayoum (Égypte romaine)",
+        "example": "Grotte Chauvet ; Ebih-Il (Mésopotamie, vers 2400-2250 av. J.-C.), autre repère antique du cours"
       },
       {
         "title": "Moyen Âge (476-1492)",
@@ -1611,7 +1616,7 @@ const PHRASES_STEPS_DATA = [
       {
         "type": "qcm",
         "natureId": "hida_courants",
-        "prompt": "Le Radeau de la Méduse (1818-1819) de Géricault est une œuvre pionnière du...",
+        "prompt": "Dans le cours, Le Radeau de la Méduse (1818-1819) de Géricault est présenté comme une œuvre pionnière du...",
         "options": [
           "Classicisme",
           "Romantisme",
@@ -1712,7 +1717,7 @@ const PHRASES_STEPS_DATA = [
         "natureId": "hida_oeuvres",
         "prompt": "Les portraits du Fayoum sont peints...",
         "options": [
-          "À la tempera sur bois",
+          "En huile sur toile monumentale",
           "À l'encaustique, grandeur nature",
           "En sérigraphie"
         ],
@@ -2226,8 +2231,8 @@ const PHRASES_EXAM_BANK_L2_S2 = [
   },
   {
     "natureId": "hida_periodes",
-    "sentence": "Révolution française, industrie, installation de la démocratie : quel siècle ?",
-    "target": "Révolution française",
+    "sentence": "Premier Empire, expansion industrielle et urbaine, installation de la démocratie et de la République : quel siècle, selon les repères du cours ?",
+    "target": "expansion industrielle",
     "options": [
       "XVIIe",
       "XIXe",
@@ -2839,7 +2844,7 @@ const MUSIQUE_STEPS_DATA = [
         "natureId": "mu_oeuvres",
         "word": "violon",
         "sentenceA": "Dans Danse Macabre, le violon solo représente la mort, avec une quinte diminuée dissonante.",
-        "sentenceB": "Dans Volières du Carnaval des animaux, on cherche la famille de l'instrument qui joue l'oiseau.",
+        "sentenceB": "Dans Volières du Carnaval des animaux, un instrument aigu joue le thème de l'oiseau.",
         "prompt": "Dans quelle phrase le violon représente-t-il la mort ?",
         "options": [
           "Phrase A",
@@ -2910,7 +2915,7 @@ const MUSIQUE_STEPS_DATA = [
       {
         "type": "qcm",
         "natureId": "mu_ecoute",
-        "prompt": "Dans la musique instrumentale, l'histoire est racontée surtout par...",
+        "prompt": "Dans la musique instrumentale, sans paroles, l'histoire est racontée par...",
         "options": [
           "Les paroles",
           "Les thèmes associés aux personnages et les timbres",
@@ -2929,9 +2934,9 @@ const MUSIQUE_STEPS_DATA = [
         "prompt": "Analyse :",
         "axes": [
           {
-            "label": "Aigu et brillant décrivent d'abord...",
+            "label": "« Brillant » décrit la couleur du son, c'est-à-dire...",
             "options": [
-              "La tessiture et le timbre",
+              "Le timbre",
               "L'intervalle"
             ],
             "answer": 0
