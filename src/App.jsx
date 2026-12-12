@@ -4375,6 +4375,7 @@ ${recentErrorsSummary}
 - Phrases déjà vues à NE PAS réutiliser : ${avoidList || 'aucune'}
 
 CONTRAINTES ABSOLUES DE FIABILITÉ :
+0. QUESTIONS COURTES ET DU COURS UNIQUEMENT : énoncé bref (une phrase courte), options très courtes (1 à 4 mots, jamais de phrases complètes ni d'explications dans les options), uniquement les notions et exemples du cours décrits ci-dessus, rien qui n'y figure pas. L'élève doit pouvoir répondre d'un clic, sans long texte à lire.
 1. Retourne UNIQUEMENT un tableau JSON valide de 20 objets (aucun texte avant ou après).
 2. Pour un QCM classique, chaque objet contient :
    - "natureId" : une des valeurs exactes suivantes : ${validNatureIds.join(', ')}
