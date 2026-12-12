@@ -68,6 +68,11 @@ import {
 // essentiels pour l'évaluation du 15 décembre 2026 (Hida /10, AP /15, Musique /15).
 // Contenu fidèle aux cours ISFEC Bretagne et aux Digipads d'arts plastiques.
 // ============================================================================
+// ArtiMaître — Données arts (arts plastiques, histoire des arts, musique)
+// Mêmes schémas que GrammaMaître/LexiMaître. Parcours courts (~20 min),
+// essentiels pour l'évaluation du 15 décembre 2026 (Hida /10, AP /15, Musique /15).
+// Contenu fidèle aux cours ISFEC Bretagne et aux Digipads d'arts plastiques.
+// ============================================================================
 
 const NATURES_SHEETS = [
   {
@@ -322,15 +327,15 @@ const CLASSIC_PITFALLS_MEMO = [
 const STEPS_DATA = [
   {
     "id": 1,
-    "title": "Les 9 notions fondamentales et les pratiques",
-    "subtitle": "Le vocabulaire pour lire Laura Soto, Eva Jospin et Uccello",
+    "title": "Les arts plastiques, c'est quoi ?",
+    "subtitle": "Définition, pratiques et thème du semestre",
     "cards": [
       {
         "type": "memo",
         "tag": "Mémo — Étape 1",
-        "title": "Arts plastiques et 9 notions",
-        "body": "• DÉFINITION : ensemble de pratiques qui rendent visible et tactile une intention (idée, émotion, concept) par transformation. Plastikos (grec) = art de modeler, donner une forme à une matière malléable.\n• PRATIQUES : dessin, peinture, sculpture, architecture, photographie et vidéo, installation et performance, arts numériques (aussi collage, assemblage).\n• THÈME DU SEMESTRE : « L'art et la nature : la forêt ».\n• 9 NOTIONS : ESPACE, LUMIÈRE, COULEUR, MATIÈRE, SUPPORT, CORPS, TEMPS, OUTIL, FORME. Chacune renvoie à un lexique : forme → ligne, aplat, contour, cadre ; matière → texture, matérialité, relief…",
-        "tip": "À l'évaluation, on te demandera de reconnaître ces notions dans des documents : entraîne-toi à les repérer, pas seulement à les réciter."
+        "title": "Rendre visible une intention",
+        "body": "• Arts plastiques : pratiques qui rendent visible et tactile une intention (idée, émotion, concept) par transformation.\n• Plastikos (grec) : art de modeler, donner une forme à une matière malléable.\n• Thème du semestre : « L'art et la nature : la forêt ».",
+        "tip": "Une intention, une matière, une transformation."
       },
       {
         "type": "qcm",
@@ -342,30 +347,30 @@ const STEPS_DATA = [
           "La peinture sur toile"
         ],
         "answer": 1,
-        "hint": "Pense au modelage de l'argile.",
-        "explanationRight": "Exact ! Donner une forme précise à une matière malléable.",
+        "hint": "Pense au modelage.",
+        "explanationRight": "Exact ! Donner une forme à une matière malléable.",
         "explanationWrong": "Pas le plastique industriel : plastikos renvoie au modelage.",
         "testTip": "plastikos = modeler."
       },
       {
         "type": "qcm",
         "natureId": "ap_notions",
-        "prompt": "Laquelle n'est PAS une des 9 notions fondamentales ?",
+        "prompt": "Le thème du semestre est...",
         "options": [
-          "La matière",
-          "Le support",
-          "La perspective"
+          "L'art et la ville",
+          "L'art et la nature : la forêt",
+          "L'art et le corps"
         ],
-        "answer": 2,
-        "hint": "La perspective relève d'une notion plus large.",
-        "explanationRight": "Exact ! La perspective se rattache à l'espace. Les 9 notions : espace, lumière, couleur, matière, support, corps, temps, outil, forme.",
-        "explanationWrong": "Espace, lumière, couleur, matière, support, corps, temps, outil, forme : la perspective n'est pas dans la liste, elle relève de l'espace.",
-        "testTip": "9 notions, pas une de plus."
+        "answer": 1,
+        "hint": "Carnet, Land Art...",
+        "explanationRight": "Exact ! Tout le semestre tourne autour de la forêt.",
+        "explanationWrong": "Carnet en forêt, Land Art : le thème est la forêt.",
+        "testTip": "Semestre = forêt."
       },
       {
         "type": "clickword",
         "natureId": "ap_notions",
-        "prompt": "Clique sur la pratique qui produit une œuvre tridimensionnelle occupant un espace :",
+        "prompt": "Clique sur la pratique qui occupe l'espace réel en trois dimensions :",
         "tokens": [
           "Dessin",
           "Installation",
@@ -373,53 +378,80 @@ const STEPS_DATA = [
           "Peinture"
         ],
         "correctIndex": 1,
-        "hint": "Cherche celle qui occupe l'espace réel.",
-        "explanationRight": "Bien vu ! L'installation est une œuvre tridimensionnelle qui occupe l'espace réel.",
-        "explanationWrong": "Dessin, peinture et photographie produisent une image sur un support plan ; seule l'installation occupe l'espace en trois dimensions.",
+        "hint": "Cherche celle qui occupe l'espace.",
+        "explanationRight": "Bien vu ! L'installation occupe l'espace réel.",
+        "explanationWrong": "Dessin, peinture, photo : image sur support plan. L'installation occupe l'espace.",
         "testTip": "Installation = espace occupé."
       },
       {
         "type": "qcm",
         "natureId": "ap_notions",
-        "prompt": "Dans La Forêt d'Eva Jospin, « carton et bois » désigne les matériaux utilisés : de quelle notion relève ce choix ?",
-        "image": "eva-jospin.jpg",
-        "imageAlt": "La Forêt d'Eva Jospin, carton et bois",
+        "prompt": "Laquelle est une pratique des arts plastiques ?",
         "options": [
-          "La matière",
-          "Le corps",
-          "Le temps"
+          "La sculpture",
+          "Le calcul mental",
+          "La conjugaison"
         ],
         "answer": 0,
-        "hint": "De quoi l'œuvre est-elle faite ?",
-        "explanationRight": "Exact ! Carton découpé et assemblé : la matière, sa texture et sa matérialité font l'effet de forêt.",
-        "explanationWrong": "Le carton et le bois sont les matériaux de l'œuvre : c'est la notion de matière, pas le corps ni le temps.",
-        "testTip": "Carton/bois = matière."
+        "hint": "On transforme une matière.",
+        "explanationRight": "Exact ! Sculpture, comme dessin, peinture, collage, assemblage.",
+        "explanationWrong": "Seule la sculpture transforme une matière pour rendre une intention visible.",
+        "testTip": "Sculpture = pratique."
       },
       {
-        "type": "qcm",
+        "type": "duel",
         "natureId": "ap_notions",
-        "prompt": "Le thème du semestre en arts plastiques est...",
+        "word": "intention",
+        "sentenceA": "L'élève copie un modèle sans rien changer, pour s'entraîner au geste.",
+        "sentenceB": "L'élève transforme des feuilles ramassées pour évoquer un nid.",
+        "prompt": "Dans quelle phrase une intention est-elle rendue visible par transformation ?",
         "options": [
-          "L'art et la ville",
-          "L'art et la nature : la forêt",
-          "L'art et le corps"
+          "Phrase A",
+          "Phrase B"
         ],
         "answer": 1,
-        "hint": "Carnet, Land Art, école du dehors...",
-        "explanationRight": "Exact ! Tout le semestre tourne autour de la forêt.",
-        "explanationWrong": "Carnet en forêt, Land Art, Eva Jospin, Uccello : le thème est la forêt.",
-        "testTip": "Semestre = forêt."
+        "hint": "Cherche l'idée rendue visible.",
+        "explanationRight": "Exact ! Une intention (le nid) rendue visible en transformant la matière.",
+        "explanationWrong": "Copier sans transformer ne rend pas une intention personnelle visible.",
+        "testTip": "Intention + transformation."
+      },
+      {
+        "type": "axes",
+        "natureId": "ap_notions",
+        "sentence": "Dessin au crayon ; installation de branches dans la cour",
+        "prompt": "Classe chaque pratique :",
+        "axes": [
+          {
+            "label": "Dessin au crayon",
+            "options": [
+              "Sur support plan",
+              "Dans l'espace réel"
+            ],
+            "answer": 0
+          },
+          {
+            "label": "Installation de branches",
+            "options": [
+              "Sur support plan",
+              "Dans l'espace réel"
+            ],
+            "answer": 1
+          }
+        ],
+        "hint": "Plan contre espace.",
+        "explanationRight": "Parfait ! Le dessin est sur un support plan, l'installation occupe l'espace.",
+        "explanationWrong": "Dessin = plan ; installation = espace réel.",
+        "testTip": "Plan / espace."
       },
       {
         "type": "ardoise",
         "natureId": "ap_notions",
-        "title": "Ardoise — Les 9 notions",
-        "prompt": "Écris de mémoire les 9 notions fondamentales, puis pour trois d'entre elles, deux mots de leur champ lexical.",
+        "title": "Ardoise — Définition",
+        "prompt": "Écris de mémoire la définition des arts plastiques et le thème du semestre.",
         "checklist": [
-          "ESPACE, LUMIÈRE, COULEUR, MATIÈRE, SUPPORT, CORPS, TEMPS, OUTIL, FORME",
-          "Forme : ligne, aplat, contour, cadre",
-          "Matière : texture, matérialité, relief",
-          "Couleur : nuances, dégradé, gamme chromatique"
+          "Pratiques qui rendent visible et tactile une intention par transformation",
+          "Plastikos : art de modeler",
+          "Thème : l'art et la nature, la forêt"
         ],
         "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
       }
@@ -427,15 +459,149 @@ const STEPS_DATA = [
   },
   {
     "id": 2,
-    "title": "Démarche de création réflexive et cycles",
-    "subtitle": "Projection, fabrication, recul, ajustement ; faire, parler, ouvrir",
+    "title": "Les 9 notions fondamentales",
+    "subtitle": "Le vocabulaire pour analyser une œuvre",
     "cards": [
       {
         "type": "memo",
         "tag": "Mémo — Étape 2",
-        "title": "Créer en réfléchissant, transmettre par cycles",
-        "body": "• DÉMARCHE RÉFLEXIVE (4 phases qui peuvent se répéter) : 1. PROJECTION (première intention, croquis schématiques) → 2. FABRICATION (confrontation à la matière) → 3. RECUL (pause, observer, analyser) → 4. PHASE ÉVOLUTIVE (changer de direction, affiner, continuer). Logique de projet : Projection → Création → Ajustement(s) → Restitution.\n• TRANSMETTRE : FAIRE (produire), PARLER (verbaliser), OUVRIR (découvrir œuvres et lieux).\n• C1 exploration sensible sans maîtrise technique ; C2 premiers choix intentionnels + verbalisation centrale ; C3 approfondissement + rencontre avec les œuvres.",
-        "tip": "L'erreur et l'inattendu sont des ressources : après le recul, on ajuste."
+        "title": "9 notions à reconnaître",
+        "body": "ESPACE, LUMIÈRE, COULEUR, MATIÈRE, SUPPORT, CORPS, TEMPS, OUTIL, FORME.\nChacune a son champ lexical : forme → ligne, contour, cadre ; matière → texture, relief ; couleur → nuances, dégradé.",
+        "tip": "À l'évaluation, reconnais-les dans un document."
+      },
+      {
+        "type": "qcm",
+        "natureId": "ap_notions",
+        "prompt": "Laquelle n'est PAS une des 9 notions ?",
+        "options": [
+          "La matière",
+          "Le support",
+          "La perspective"
+        ],
+        "answer": 2,
+        "hint": "Elle relève d'une notion plus large.",
+        "explanationRight": "Exact ! La perspective relève de l'espace.",
+        "explanationWrong": "Les 9 notions ne contiennent pas la perspective, qui relève de l'espace.",
+        "testTip": "9 notions, pas une de plus."
+      },
+      {
+        "type": "qcm",
+        "natureId": "ap_notions",
+        "prompt": "« Carton et bois » dans La Forêt d'Eva Jospin, c'est la notion de...",
+        "options": [
+          "Matière",
+          "Corps",
+          "Temps"
+        ],
+        "answer": 0,
+        "hint": "De quoi l'œuvre est-elle faite ?",
+        "explanationRight": "Exact ! Les matériaux, leur texture, font l'effet de forêt.",
+        "explanationWrong": "Carton et bois sont les matériaux : notion de matière.",
+        "testTip": "Carton/bois = matière.",
+        "image": "eva-jospin.jpg",
+        "imageAlt": "La Forêt d'Eva Jospin, carton et bois"
+      },
+      {
+        "type": "clickword",
+        "natureId": "ap_notions",
+        "prompt": "Clique sur le mot du champ lexical de la FORME :",
+        "tokens": [
+          "Nuance",
+          "Contour",
+          "Texture",
+          "Ombre"
+        ],
+        "correctIndex": 1,
+        "hint": "Forme : ligne, cadre...",
+        "explanationRight": "Bien vu ! Contour, ligne, aplat, cadre : c'est la forme.",
+        "explanationWrong": "Nuance = couleur, texture = matière, ombre = lumière. Contour = forme.",
+        "testTip": "Contour = forme."
+      },
+      {
+        "type": "axes",
+        "natureId": "ap_notions",
+        "sentence": "Feuilles de platane bordant des racines, œuvre éphémère en forêt",
+        "prompt": "Quelles notions sont en jeu ?",
+        "axes": [
+          {
+            "label": "« Éphémère » renvoie à...",
+            "options": [
+              "Le temps",
+              "L'outil"
+            ],
+            "answer": 0
+          },
+          {
+            "label": "« Feuilles de platane » renvoie à...",
+            "options": [
+              "Le support",
+              "La matière"
+            ],
+            "answer": 1
+          }
+        ],
+        "hint": "Durée contre matériau.",
+        "explanationRight": "Parfait ! Éphémère = temps, feuilles = matière.",
+        "explanationWrong": "Éphémère parle de durée (temps), les feuilles sont le matériau (matière).",
+        "testTip": "Temps / matière."
+      },
+      {
+        "type": "qcm",
+        "natureId": "ap_notions",
+        "prompt": "La toile, le bois ou le carnet qui reçoit l'œuvre, c'est...",
+        "options": [
+          "L'outil",
+          "Le support",
+          "La forme"
+        ],
+        "answer": 1,
+        "hint": "Surface qui reçoit.",
+        "explanationRight": "Exact ! Le support est la surface qui reçoit l'œuvre.",
+        "explanationWrong": "L'outil est l'instrument du geste ; la surface qui reçoit est le support.",
+        "testTip": "Support = surface."
+      },
+      {
+        "type": "duel",
+        "natureId": "ap_notions",
+        "word": "lumière",
+        "sentenceA": "La forêt de nuit d'Uccello joue sur l'ombre et la lumière faible.",
+        "sentenceB": "Les feuilles d'automne offrent un dégradé de verts et de marrons.",
+        "prompt": "Dans quelle phrase la notion de LUMIÈRE est-elle centrale ?",
+        "options": [
+          "Phrase A",
+          "Phrase B"
+        ],
+        "answer": 0,
+        "hint": "Ombre contre dégradé.",
+        "explanationRight": "Exact ! Ombre et lumière faible : notion de lumière.",
+        "explanationWrong": "Le dégradé de verts et marrons relève de la couleur.",
+        "testTip": "Ombre = lumière."
+      },
+      {
+        "type": "ardoise",
+        "natureId": "ap_notions",
+        "title": "Ardoise — Les 9 notions",
+        "prompt": "Écris de mémoire les 9 notions, puis deux mots du champ lexical de la forme et de la matière.",
+        "checklist": [
+          "ESPACE, LUMIÈRE, COULEUR, MATIÈRE, SUPPORT, CORPS, TEMPS, OUTIL, FORME",
+          "Forme : ligne, contour, aplat, cadre",
+          "Matière : texture, matérialité, relief"
+        ],
+        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "La démarche de création réflexive",
+    "subtitle": "Projeter, fabriquer, prendre du recul, ajuster",
+    "cards": [
+      {
+        "type": "memo",
+        "tag": "Mémo — Étape 3",
+        "title": "Créer en réfléchissant",
+        "body": "4 phases qui peuvent se répéter :\n1. PROJECTION : première intention, croquis schématiques.\n2. FABRICATION : confrontation à la matière.\n3. RECUL : pause, observer, analyser.\n4. PHASE ÉVOLUTIVE : changer de direction, affiner.\nLogique de projet : Projection → Création → Ajustement(s) → Restitution.",
+        "tip": "L'erreur et l'inattendu sont des ressources."
       },
       {
         "type": "qcm",
@@ -448,8 +614,8 @@ const STEPS_DATA = [
         ],
         "answer": 1,
         "hint": "Avant de fabriquer, on...",
-        "explanationRight": "Exact ! Projeter une première intention, souvent par des croquis schématiques.",
-        "explanationWrong": "On commence par projeter une intention, puis on fabrique, on prend du recul, on ajuste.",
+        "explanationRight": "Exact ! Projeter une première intention.",
+        "explanationWrong": "On commence par projeter, puis fabriquer, recul, ajuster.",
         "testTip": "Projection d'abord."
       },
       {
@@ -458,175 +624,99 @@ const STEPS_DATA = [
         "prompt": "La phase de recul consiste à...",
         "options": [
           "Exposer l'œuvre finie",
-          "Faire une pause pour observer et analyser ce qui se fait",
+          "Observer et analyser ce qui se fait",
           "Choisir les matériaux"
         ],
         "answer": 1,
         "hint": "Recul = distance.",
-        "explanationRight": "Exact ! Observer, analyser, puis décider d'ajuster ou de continuer.",
-        "explanationWrong": "Le recul est un temps d'observation et d'analyse au cœur de la création, pas l'exposition finale.",
+        "explanationRight": "Exact ! Observer, analyser, puis ajuster ou continuer.",
+        "explanationWrong": "Le recul est un temps d'observation au cœur de la création.",
         "testTip": "Recul = observer/analyser."
       },
       {
-        "type": "duel",
-        "natureId": "ap_cycles",
-        "word": "verbalisation",
-        "sentenceA": "En maternelle, les enfants décrivent collectivement : « j'ai appuyé fort », « ça coule ».",
-        "sentenceB": "Au cycle 2, l'élève décrit sa production, explique ses choix et ses intentions à la classe.",
-        "prompt": "Selon la progression du cours, dans quelle phrase la verbalisation a-t-elle une place CENTRALE ?",
-        "options": [
-          "Phrase A",
-          "Phrase B"
+        "type": "clickword",
+        "natureId": "ap_demarche",
+        "prompt": "Clique sur ce qui relève de la PROJECTION :",
+        "tokens": [
+          "Croquis schématique de l'idée",
+          "Exposition de l'œuvre",
+          "Pause d'observation"
         ],
-        "answer": 1,
-        "hint": "Cherche le cycle où parler devient un axe central.",
-        "explanationRight": "Exact ! Au cycle 2, premiers choix intentionnels et place centrale donnée à la verbalisation.",
-        "explanationWrong": "En C1 on met des mots simples, mais c'est au C2 que la verbalisation devient centrale.",
-        "testTip": "C2 = verbalisation centrale."
-      },
-      {
-        "type": "qcm",
-        "natureId": "ap_cycles",
-        "prompt": "Au cycle 1, l'entrée dans la pratique se fait par...",
-        "options": [
-          "La maîtrise technique",
-          "L'exploration sensible et l'expression personnelle",
-          "La copie exacte d'un modèle parfait"
-        ],
-        "answer": 1,
-        "hint": "Maternelle : explorer d'abord.",
-        "explanationRight": "Exact ! Sans recherche de maîtrise technique : trace, matière, geste, supports variés.",
-        "explanationWrong": "En C1, ni maîtrise technique ni copie d'un modèle : exploration sensible et expression personnelle.",
-        "testTip": "C1 = exploration sensible."
+        "correctIndex": 0,
+        "hint": "Avant la matière.",
+        "explanationRight": "Bien vu ! Le croquis schématique projette l'intention.",
+        "explanationWrong": "Exposer = restitution, pause = recul. Le croquis = projection.",
+        "testTip": "Croquis = projection."
       },
       {
         "type": "qcm",
         "natureId": "ap_demarche",
-        "prompt": "Dans la logique de projet du cours, après la création vient...",
+        "prompt": "Dans la logique de projet, après la création vient...",
         "options": [
           "La projection",
           "L'ajustement",
           "Le choix du thème"
         ],
         "answer": 1,
-        "hint": "Projection → Création → ... → Restitution",
+        "hint": "Projection → Création → ...",
         "explanationRight": "Exact ! Projection → Création → Ajustement(s) → Restitution.",
-        "explanationWrong": "L'ordre du cours : Projection, Création, Ajustement(s), Restitution.",
-        "testTip": "Ajuster avant de restituer."
+        "explanationWrong": "L'ordre du cours : projection, création, ajustement, restitution.",
+        "testTip": "Après création : ajustement."
+      },
+      {
+        "type": "duel",
+        "natureId": "ap_demarche",
+        "word": "ajustement",
+        "sentenceA": "Le carton se déchire : l'élève recommence tout à zéro, à l'identique.",
+        "sentenceB": "Le carton se déchire : l'élève en fait une ouverture de lumière dans sa forêt.",
+        "prompt": "Dans quelle phrase l'erreur devient-elle une ressource ?",
+        "options": [
+          "Phrase A",
+          "Phrase B"
+        ],
+        "answer": 1,
+        "hint": "L'inattendu guide la suite.",
+        "explanationRight": "Exact ! L'erreur est intégrée : c'est la phase évolutive, l'ajustement.",
+        "explanationWrong": "Recommencer à l'identique ignore l'inattendu au lieu de s'en servir.",
+        "testTip": "Erreur = ressource."
+      },
+      {
+        "type": "axes",
+        "natureId": "ap_demarche",
+        "sentence": "Dessiner l'idée ; présenter l'œuvre avec sa légende",
+        "prompt": "Place chaque moment :",
+        "axes": [
+          {
+            "label": "Dessiner l'idée",
+            "options": [
+              "Projection",
+              "Restitution"
+            ],
+            "answer": 0
+          },
+          {
+            "label": "Présenter l'œuvre",
+            "options": [
+              "Projection",
+              "Restitution"
+            ],
+            "answer": 1
+          }
+        ],
+        "hint": "Début contre fin.",
+        "explanationRight": "Parfait ! Projection au départ, restitution à la fin.",
+        "explanationWrong": "Dessiner l'idée = projection ; présenter = restitution.",
+        "testTip": "Projection / restitution."
       },
       {
         "type": "ardoise",
         "natureId": "ap_demarche",
-        "title": "Ardoise — Démarche et cycles",
-        "prompt": "Écris de mémoire les 4 phases de la démarche réflexive, les 3 axes de transmission et la progression C1/C2/C3 en une phrase chacun.",
+        "title": "Ardoise — Démarche",
+        "prompt": "Écris de mémoire les 4 phases réflexives, puis la logique de projet en 4 mots.",
         "checklist": [
-          "Projection → fabrication → recul → phase évolutive ; logique de projet : projection → création → ajustement(s) → restitution",
-          "Faire, parler, ouvrir",
-          "C1 exploration sensible ; C2 choix intentionnels + verbalisation ; C3 approfondissement + rencontre avec les œuvres"
-        ],
-        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
-      }
-    ]
-  },
-  {
-    "id": 3,
-    "title": "Carnet de croquis : observer, explorer",
-    "subtitle": "Delacroix, Laura Soto, imagination contre observation",
-    "cards": [
-      {
-        "type": "memo",
-        "tag": "Mémo — Étape 3",
-        "title": "Le carnet, entre forêt et classe",
-        "body": "• OBSERVER ET DESSINER : dessin d'observation, éducation du regard et de la main, allers-retours constants entre paysage et page ; formes ouvertes, lignes discontinues et hachurées, trait qui cherche ; nuances de gris. Référence : Delacroix, carnet de voyage en Afrique du Nord (1832).\n• DESSIN D'IMAGINATION : sans modèle direct, forêt idéalisée, formes fermées et nettes, lignes continues, couleurs.\n• EXPLORER ET EXPÉRIMENTER : matières prélevées (colle, agrafe, scotch), couleurs (complexité chromatique de la forêt, nuances de verts et de marrons), formes (pleines/évidées, empreintes positives/négatives). Référence : Laura Soto, Carnet de matières.",
-        "tip": "Le carnet n'est pas un cahier de beaux dessins : c'est un lieu de recherche et d'essais."
-      },
-      {
-        "type": "qcm",
-        "natureId": "ap_carnet",
-        "prompt": "Le dessin d'observation se caractérise par...",
-        "options": [
-          "Des formes fermées et des lignes nettes",
-          "Des allers-retours entre le paysage et la page, un trait qui cherche",
-          "Une forêt idéalisée sans modèle"
-        ],
-        "answer": 1,
-        "hint": "Observer, c'est regarder sans cesse.",
-        "explanationRight": "Exact ! Formes ouvertes, lignes discontinues, marge d'erreur assumée.",
-        "explanationWrong": "Formes fermées/nettes et forêt idéalisée relèvent du dessin d'imagination.",
-        "testTip": "Observation = allers-retours."
-      },
-      {
-        "type": "qcm",
-        "natureId": "ap_carnet",
-        "prompt": "Laura Soto est citée dans le cours pour...",
-        "image": "laura-soto.jpg",
-        "imageAlt": "Carnet de matières de Laura Soto",
-        "options": [
-          "Spiral Jetty",
-          "Son Carnet de matières",
-          "La chasse de nuit"
-        ],
-        "answer": 1,
-        "hint": "Explorer les matières...",
-        "explanationRight": "Exact ! Son Carnet de matières illustre l'exploration des matières, couleurs et formes dans le carnet.",
-        "explanationWrong": "Spiral Jetty est de Smithson, La chasse de nuit d'Uccello. Laura Soto = Carnet de matières.",
-        "testTip": "Soto = matières."
-      },
-      {
-        "type": "clickword",
-        "natureId": "ap_carnet",
-        "prompt": "Clique sur le procédé d'exploration des matières dans le carnet :",
-        "tokens": [
-          "Empreinte d'éléments prélevés",
-          "Perspective atmosphérique",
-          "Clair-obscur",
-          "Sfumato"
-        ],
-        "correctIndex": 0,
-        "hint": "Matières de la forêt intégrées à la page.",
-        "explanationRight": "Bien vu ! Empreintes, collages, éléments prélevés collés/agrafés/scothés : explorer la matière.",
-        "explanationWrong": "Perspective, clair-obscur et sfumato relèvent du vocabulaire pictural, pas de l'exploration matérielle du carnet.",
-        "testTip": "Empreinte = matière."
-      },
-      {
-        "type": "qcm",
-        "natureId": "ap_carnet",
-        "prompt": "Delacroix est la référence du cours pour...",
-        "options": [
-          "Le Land Art",
-          "Le carnet de voyage et le dessin d'observation",
-          "La sculpture en carton"
-        ],
-        "answer": 1,
-        "hint": "1832, Afrique du Nord...",
-        "explanationRight": "Exact ! Son carnet de voyage de 1832 illustre observer et dessiner.",
-        "explanationWrong": "Le Land Art renvoie à Smithson/Goldsworthy, le carton à Eva Jospin.",
-        "testTip": "Delacroix = carnet d'observation."
-      },
-      {
-        "type": "qcm",
-        "natureId": "ap_carnet",
-        "prompt": "Nuances de verts et de marrons, superpositions, mélanges : quelle notion est travaillée ?",
-        "options": [
-          "La couleur",
-          "Le support",
-          "Le temps"
-        ],
-        "answer": 0,
-        "hint": "Nuances de verts et de marrons...",
-        "explanationRight": "Exact ! Superpositions et mélanges de nuances : la couleur.",
-        "explanationWrong": "La complexité chromatique relève de la couleur.",
-        "testTip": "Chromatique = couleur."
-      },
-      {
-        "type": "ardoise",
-        "natureId": "ap_carnet",
-        "title": "Ardoise — Imagination contre observation",
-        "prompt": "Écris en deux colonnes les différences entre dessin d'imagination et dessin d'observation (modèle, formes, lignes, couleurs).",
-        "checklist": [
-          "Imagination : sans modèle, forêt idéalisée, formes fermées, lignes nettes, coloré",
-          "Observation : allers-retours, formes ouvertes, lignes discontinues, nuances de gris",
-          "Références : Delacroix (observer), Laura Soto (explorer les matières)"
+          "Projection, fabrication, recul, phase évolutive",
+          "Projection → Création → Ajustement(s) → Restitution",
+          "Erreur et inattendu : des ressources"
         ],
         "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
       }
@@ -634,55 +724,322 @@ const STEPS_DATA = [
   },
   {
     "id": 4,
-    "title": "Sortir du carnet : Land Art, volume, légende",
-    "subtitle": "Smithson, Goldsworthy, Eva Jospin, Uccello",
+    "title": "Les arts plastiques à l'école",
+    "subtitle": "Faire, parler, ouvrir, du cycle 1 au cycle 3",
     "cards": [
       {
         "type": "memo",
         "tag": "Mémo — Étape 4",
-        "title": "Dessiner avec la matière, passer au volume, légender",
-        "body": "• SORTIR DU CARNET : dessiner avec la matière, procédés tournés vers la nature, questionner son intention.\n• LAND ART : œuvres in situ, matériaux naturels, souvent éphémères. Robert Smithson, Spiral Jetty, 1970 (Utah) ; Andy Goldsworthy, Feuilles de platane bordant les racines d'un platane, 2013 (Hampshire).\n• DU DESSIN AU VOLUME : du bi-dimensionnel au tri-dimensionnel, matérialité des matériaux, parole laissée à l'erreur et à l'inattendu.\n• LÉGENDE : artiste, titre en italique, date, critères techniques (médium, support, technique), dimensions (H x L x P), lieu de conservation. Eva Jospin, La Forêt, 2012, carton et bois, 250 x 360 cm, Musée de la chasse et de la nature, Paris. Paolo Uccello, La chasse de nuit, vers 1470, tempera sur bois, 65 x 165 cm, Ashmolean Museum, Oxford.",
-        "tip": "Le cartel est l'objet matériel ; la légende est le texte rédigé selon les règles."
+        "title": "Trois axes, trois cycles",
+        "body": "Trois axes : FAIRE (produire), PARLER (verbaliser), OUVRIR (découvrir œuvres et lieux).\nC1 : exploration sensible, sans maîtrise technique.\nC2 : premiers choix intentionnels, verbalisation centrale.\nC3 : approfondissement, rencontre avec les œuvres.",
+        "tip": "La verbalisation devient centrale au cycle 2."
+      },
+      {
+        "type": "qcm",
+        "natureId": "ap_cycles",
+        "prompt": "Au cycle 1, l'entrée dans la pratique se fait par...",
+        "options": [
+          "La maîtrise technique",
+          "L'exploration sensible",
+          "La copie d'un modèle parfait"
+        ],
+        "answer": 1,
+        "hint": "Maternelle : sentir d'abord.",
+        "explanationRight": "Exact ! Exploration sensible et expression personnelle.",
+        "explanationWrong": "C1 : pas de maîtrise technique recherchée, on explore.",
+        "testTip": "C1 = exploration sensible."
+      },
+      {
+        "type": "qcm",
+        "natureId": "ap_cycles",
+        "prompt": "La verbalisation devient centrale au...",
+        "options": [
+          "Cycle 1",
+          "Cycle 2",
+          "Cycle 3"
+        ],
+        "answer": 1,
+        "hint": "Premiers choix intentionnels.",
+        "explanationRight": "Exact ! Au C2, choix intentionnels et verbalisation centrale.",
+        "explanationWrong": "C1 explore, C2 verbalise au centre, C3 approfondit.",
+        "testTip": "C2 = verbalisation centrale."
+      },
+      {
+        "type": "duel",
+        "natureId": "ap_cycles",
+        "word": "verbalisation",
+        "sentenceA": "En maternelle, les enfants disent : « j'ai appuyé fort », « ça coule ».",
+        "sentenceB": "Au cycle 2, l'élève explique ses choix et ses intentions à la classe.",
+        "prompt": "Dans quelle phrase la verbalisation a-t-elle une place CENTRALE ?",
+        "options": [
+          "Phrase A",
+          "Phrase B"
+        ],
+        "answer": 1,
+        "hint": "Cherche le cycle 2.",
+        "explanationRight": "Exact ! Au cycle 2, la verbalisation est centrale.",
+        "explanationWrong": "En C1 on met des mots simples ; la place centrale, c'est le C2.",
+        "testTip": "C2 = verbalisation centrale."
+      },
+      {
+        "type": "clickword",
+        "natureId": "ap_cycles",
+        "prompt": "Clique sur l'axe qui consiste à découvrir des œuvres et des lieux :",
+        "tokens": [
+          "Faire",
+          "Parler",
+          "Ouvrir"
+        ],
+        "correctIndex": 2,
+        "hint": "Faire, parler, ...",
+        "explanationRight": "Bien vu ! Ouvrir : découvrir œuvres et lieux.",
+        "explanationWrong": "Faire = produire, parler = verbaliser, ouvrir = découvrir.",
+        "testTip": "Ouvrir = découvrir."
+      },
+      {
+        "type": "axes",
+        "natureId": "ap_cycles",
+        "sentence": "Peindre avec les mains sans consigne de résultat ; projet long justifié devant des œuvres",
+        "prompt": "Place chaque situation :",
+        "axes": [
+          {
+            "label": "Peindre avec les mains",
+            "options": [
+              "Cycle 1",
+              "Cycle 3"
+            ],
+            "answer": 0
+          },
+          {
+            "label": "Projet long justifié",
+            "options": [
+              "Cycle 1",
+              "Cycle 3"
+            ],
+            "answer": 1
+          }
+        ],
+        "hint": "Explorer contre approfondir.",
+        "explanationRight": "Parfait ! Exploration sensible en C1, approfondissement en C3.",
+        "explanationWrong": "Mains et matière sans résultat visé = C1 ; projet justifié = C3.",
+        "testTip": "C1 explore, C3 approfondit."
+      },
+      {
+        "type": "qcm",
+        "natureId": "ap_cycles",
+        "prompt": "Au cycle 3, on articule surtout...",
+        "options": [
+          "Trace et geste seulement",
+          "Pratique, réflexion et rencontre avec les œuvres",
+          "Copie exacte de modèles"
+        ],
+        "answer": 1,
+        "hint": "Approfondissement.",
+        "explanationRight": "Exact ! Pratique, verbalisation et rencontre avec les œuvres.",
+        "explanationWrong": "Le C3 approfondit et rencontre les œuvres, il ne copie pas.",
+        "testTip": "C3 = approfondir + œuvres."
+      },
+      {
+        "type": "ardoise",
+        "natureId": "ap_cycles",
+        "title": "Ardoise — Cycles",
+        "prompt": "Écris de mémoire les trois axes et le mot-clé de chaque cycle.",
+        "checklist": [
+          "Faire, parler, ouvrir",
+          "C1 : exploration sensible",
+          "C2 : choix intentionnels, verbalisation centrale",
+          "C3 : approfondissement, rencontre avec les œuvres"
+        ],
+        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Le carnet de croquis",
+    "subtitle": "Observer, dessiner, explorer, expérimenter",
+    "cards": [
+      {
+        "type": "memo",
+        "tag": "Mémo — Étape 5",
+        "title": "Le carnet, lieu de recherche",
+        "body": "• Observer et dessiner : allers-retours entre le paysage et la page. Delacroix, carnet de voyage en Afrique du Nord, 1832.\n• Explorer et expérimenter : matières, couleurs, procédés. Laura Soto, Carnet de matières.\n• Imagination ≠ observation : souvenirs et formes fermées contre d'après nature et marge d'erreur.",
+        "tip": "Le carnet garde les essais, pas seulement les réussites."
+      },
+      {
+        "type": "qcm",
+        "natureId": "ap_carnet",
+        "prompt": "Le dessin d'observation se caractérise par...",
+        "options": [
+          "Des formes fermées, de mémoire",
+          "Des allers-retours entre paysage et page",
+          "Un modèle copié au tableau"
+        ],
+        "answer": 1,
+        "hint": "Regarder, dessiner, regarder...",
+        "explanationRight": "Exact ! Allers-retours constants entre le paysage et la page.",
+        "explanationWrong": "De mémoire et formes fermées, c'est l'imagination.",
+        "testTip": "Observation = allers-retours."
+      },
+      {
+        "type": "qcm",
+        "natureId": "ap_carnet",
+        "prompt": "Laura Soto est citée pour...",
+        "options": [
+          "Son Carnet de matières",
+          "Ses portraits du Fayoum",
+          "Son opéra"
+        ],
+        "answer": 0,
+        "hint": "Explorer les matières.",
+        "explanationRight": "Exact ! Le Carnet de matières, exploration des matières.",
+        "explanationWrong": "Laura Soto : Carnet de matières, dans le carnet de croquis.",
+        "testTip": "Laura Soto = matières.",
+        "image": "laura-soto.jpg",
+        "imageAlt": "Carnet de matières de Laura Soto"
+      },
+      {
+        "type": "clickword",
+        "natureId": "ap_carnet",
+        "prompt": "Clique sur le procédé d'exploration des matières :",
+        "tokens": [
+          "Frottage d'une écorce",
+          "Copie d'un modèle",
+          "Récitation d'une liste"
+        ],
+        "correctIndex": 0,
+        "hint": "Matière contre modèle.",
+        "explanationRight": "Bien vu ! Frottage, empreinte, collage : on explore la matière.",
+        "explanationWrong": "Copier et réciter n'explorent pas la matière.",
+        "testTip": "Frottage = explorer."
+      },
+      {
+        "type": "qcm",
+        "natureId": "ap_carnet",
+        "prompt": "Delacroix est la référence pour...",
+        "options": [
+          "Le carnet de voyage, 1832",
+          "Le Land Art, 1970",
+          "La sérigraphie"
+        ],
+        "answer": 0,
+        "hint": "Afrique du Nord.",
+        "explanationRight": "Exact ! Carnet de voyage en Afrique du Nord, 1832.",
+        "explanationWrong": "Delacroix : carnet de voyage, dessin d'observation.",
+        "testTip": "Delacroix = carnet 1832."
+      },
+      {
+        "type": "duel",
+        "natureId": "ap_carnet",
+        "word": "observation",
+        "sentenceA": "Des sapins bien rangés, coiffés, dessinés de mémoire.",
+        "sentenceB": "Des lignes discontinues, des nuances de gris, pieds dans la rosée.",
+        "prompt": "Dans quelle phrase s'agit-il d'un dessin d'OBSERVATION ?",
+        "options": [
+          "Phrase A",
+          "Phrase B"
+        ],
+        "answer": 1,
+        "hint": "D'après nature.",
+        "explanationRight": "Exact ! D'après nature, marge d'erreur, nuances observées.",
+        "explanationWrong": "Sapins de mémoire, formes fermées : c'est l'imagination.",
+        "testTip": "Observation = d'après nature."
+      },
+      {
+        "type": "qcm",
+        "natureId": "ap_carnet",
+        "prompt": "Nuances de verts et de marrons, mélanges : quelle notion ?",
+        "options": [
+          "La couleur",
+          "Le corps",
+          "Le temps"
+        ],
+        "answer": 0,
+        "hint": "Gamme chromatique.",
+        "explanationRight": "Exact ! Nuances et dégradés relèvent de la couleur.",
+        "explanationWrong": "Verts et marrons en nuances : c'est la couleur.",
+        "testTip": "Nuances = couleur."
+      },
+      {
+        "type": "ardoise",
+        "natureId": "ap_carnet",
+        "title": "Ardoise — Carnet",
+        "prompt": "Écris de mémoire les deux usages du carnet et un exemple de chacun.",
+        "checklist": [
+          "Observer et dessiner : Delacroix, 1832",
+          "Explorer et expérimenter : Laura Soto, Carnet de matières",
+          "Imagination ≠ observation"
+        ],
+        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Sortir du carnet : Land Art et légende",
+    "subtitle": "In situ, volume, et légender une œuvre",
+    "cards": [
+      {
+        "type": "memo",
+        "tag": "Mémo — Étape 6",
+        "title": "Dessiner avec la matière",
+        "body": "• Land Art : pratique in situ, matériaux naturels, paysage comme support, souvent éphémère. Smithson, Spiral Jetty, 1970. Goldsworthy, feuilles de platane, 2013.\n• Du dessin au volume : passer du bi-dimensionnel au tri-dimensionnel.\n• Légende : artiste, titre en italique, date, critères techniques, dimensions, lieu de conservation, ville.",
+        "tip": "In situ : produit dans le lieu, avec ses matériaux."
       },
       {
         "type": "qcm",
         "natureId": "ap_landart",
         "prompt": "La définition du Land Art à retenir est...",
         "options": [
-          "Peindre des paysages en atelier",
-          "Créer in situ avec les matériaux de la nature, œuvre souvent éphémère",
-          "Sculpter uniquement la pierre"
+          "De l'art exposé dans un musée",
+          "Une pratique in situ, avec des matériaux naturels",
+          "De la peinture de paysage en atelier"
         ],
         "answer": 1,
-        "hint": "In situ, matériaux naturels...",
-        "explanationRight": "Exact ! Le paysage est le support, les matériaux viennent du lieu.",
-        "explanationWrong": "Le Land Art se fait dans le lieu même, avec ses matériaux.",
+        "hint": "Dans le lieu.",
+        "explanationRight": "Exact ! In situ, matériaux naturels, paysage comme support.",
+        "explanationWrong": "Le Land Art se produit dans le lieu, pas en atelier ni au musée.",
         "testTip": "Land Art = in situ."
       },
       {
         "type": "qcm",
         "natureId": "ap_landart",
         "prompt": "Spiral Jetty (1970) est une œuvre de...",
-        "image": "smithson.jpg",
-        "imageAlt": "Spiral Jetty de Robert Smithson",
         "options": [
           "Andy Goldsworthy",
           "Robert Smithson",
           "Eva Jospin"
         ],
         "answer": 1,
-        "hint": "Spirale monumentale dans un lac de l'Utah.",
+        "hint": "Spirale dans un lac.",
         "explanationRight": "Exact ! Robert Smithson, Spiral Jetty, 1970.",
-        "explanationWrong": "Goldsworthy = feuilles de platane (2013) ; Eva Jospin = La Forêt en carton (2012).",
-        "testTip": "Smithson = Spiral Jetty."
+        "explanationWrong": "Goldsworthy : feuilles de platane, 2013. Smithson : Spiral Jetty.",
+        "testTip": "Smithson = Spiral Jetty.",
+        "image": "smithson.jpg",
+        "imageAlt": "Spiral Jetty de Robert Smithson"
+      },
+      {
+        "type": "qcm",
+        "natureId": "ap_landart",
+        "prompt": "Goldsworthy, en 2013, borde les racines d'un platane avec...",
+        "options": [
+          "Des feuilles de platane",
+          "Du carton découpé",
+          "De la tempera"
+        ],
+        "answer": 0,
+        "hint": "Matériaux du lieu.",
+        "explanationRight": "Exact ! Des feuilles de platane, œuvre éphémère.",
+        "explanationWrong": "Carton = Eva Jospin, tempera = Uccello. Goldsworthy : feuilles.",
+        "testTip": "Goldsworthy = feuilles.",
+        "image": "goldsworthy.jpg",
+        "imageAlt": "Feuilles de platane d'Andy Goldsworthy"
       },
       {
         "type": "axes",
         "natureId": "ap_legende",
-        "sentence": "Eva Jospin, La Forêt, 2012, carton et bois, 250 x 360 cm, Musée de la chasse et de la nature, Paris",
+        "sentence": "Eva Jospin, La Forêt, 2012, carton et bois, 250 x 360 cm, Paris",
         "prompt": "Analyse cette légende :",
-        "image": "eva-jospin.jpg",
-        "imageAlt": "La Forêt d'Eva Jospin",
         "axes": [
           {
             "label": "« Carton et bois » indique...",
@@ -701,52 +1058,54 @@ const STEPS_DATA = [
             "answer": 1
           }
         ],
-        "hint": "Matériaux d'un côté, mesures de l'autre.",
-        "explanationRight": "Parfait ! Critères techniques (matériaux) puis dimensions, dans l'ordre de la légende.",
-        "explanationWrong": "Carton et bois = critères techniques ; 250 x 360 cm = dimensions.",
-        "testTip": "Technique puis dimensions."
+        "hint": "Matériaux contre mesures.",
+        "explanationRight": "Parfait ! Critères techniques puis dimensions.",
+        "explanationWrong": "Carton et bois = technique ; 250 x 360 cm = dimensions.",
+        "testTip": "Technique puis dimensions.",
+        "image": "eva-jospin.jpg",
+        "imageAlt": "La Forêt d'Eva Jospin"
       },
       {
         "type": "qcm",
         "natureId": "ap_legende",
         "prompt": "Dans une légende, le titre de l'œuvre doit être...",
         "options": [
-          "En gras",
-          "En italique, avec une majuscule initiale",
+          "En majuscules",
+          "En italique",
           "Entre guillemets"
         ],
         "answer": 1,
-        "hint": "Règle typographique du cours.",
-        "explanationRight": "Exact ! Titre en italique, majuscule au début ; sans titre, on écrit « Sans titre ».",
-        "explanationWrong": "La règle : italique et majuscule initiale.",
+        "hint": "Convention d'écriture.",
+        "explanationRight": "Exact ! Le titre s'écrit en italique.",
+        "explanationWrong": "Titre en italique, après le nom de l'artiste.",
         "testTip": "Titre = italique."
       },
       {
         "type": "qcm",
         "natureId": "ap_legende",
         "prompt": "La chasse de nuit de Paolo Uccello est réalisée...",
-        "image": "uccello.jpg",
-        "imageAlt": "La chasse de nuit de Paolo Uccello",
         "options": [
-          "En carton et bois, en 2012",
           "En tempera sur bois, vers 1470",
-          "En feuilles de platane, en 2013"
+          "En carton et bois, 2012",
+          "En sérigraphie, 1967"
         ],
-        "answer": 1,
-        "hint": "Renaissance, Ashmolean Museum.",
-        "explanationRight": "Exact ! Vers 1470, tempera sur bois, 65 x 165 cm, Oxford.",
-        "explanationWrong": "Carton/bois 2012 = Eva Jospin ; feuilles 2013 = Goldsworthy.",
-        "testTip": "Uccello = tempera, vers 1470."
+        "answer": 0,
+        "hint": "Forêt de nuit ancienne.",
+        "explanationRight": "Exact ! Tempera sur bois, vers 1470, 65 x 165 cm, Oxford.",
+        "explanationWrong": "Carton 2012 = Eva Jospin. Uccello : tempera sur bois, vers 1470.",
+        "testTip": "Uccello = tempera sur bois.",
+        "image": "uccello.jpg",
+        "imageAlt": "La chasse de nuit de Paolo Uccello"
       },
       {
         "type": "ardoise",
         "natureId": "ap_legende",
-        "title": "Ardoise — Légendes et Land Art",
-        "prompt": "Écris de mémoire l'ordre d'une légende d'œuvre, puis la légende complète de La Forêt d'Eva Jospin et la définition du Land Art avec un exemple.",
+        "title": "Ardoise — Légende et Land Art",
+        "prompt": "Écris de mémoire l'ordre d'une légende, puis la définition du Land Art en une phrase.",
         "checklist": [
-          "Artiste, titre italique, date, critères techniques, dimensions, lieu",
-          "Eva Jospin, La Forêt, 2012, carton et bois, 250 x 360 cm, Musée de la chasse et de la nature, Paris",
-          "Land Art : in situ, matériaux naturels, éphémère ; Smithson, Spiral Jetty, 1970"
+          "Artiste, titre en italique, date, critères techniques, dimensions, lieu, ville",
+          "Land Art : in situ, matériaux naturels, souvent éphémère",
+          "Smithson 1970, Goldsworthy 2013"
         ],
         "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
       }
@@ -1491,52 +1850,185 @@ const PHRASES_PITFALLS_MEMO = [
 const PHRASES_STEPS_DATA = [
   {
     "id": 1,
-    "title": "Périodes et domaines : les repères",
-    "subtitle": "6 domaines, 5 périodes, diversité de l'histoire des arts",
+    "title": "Les 6 domaines",
+    "subtitle": "L'histoire des arts à l'école depuis 2008",
     "cards": [
       {
         "type": "memo",
         "tag": "Mémo — Étape 1",
-        "title": "Depuis 2008 à l'école : 6 domaines, 5 périodes",
-        "body": "• 6 DOMAINES : arts de l'espace (architecture, jardins), du langage (littérature, poésie), du quotidien (objets d'art, mobilier, bijoux), du son (musique), du spectacle vivant (théâtre, danse, cirque), du visuel (arts plastiques, cinéma, photographie, numérique).\n• 5 PÉRIODES : préhistoire et Antiquité gallo-romaine ; Moyen Âge (476-1492) ; Temps modernes (1492-1789) ; XIXe siècle ; XXe et XXIe siècles.\n• DIVERSITÉ : techniques, domaines, esthétiques, cultures, géographies, périodes, contextes. Exemples du cours : grotte Chauvet (36 000 ans BP), Ebih-Il (vers 2400-2250 av. J.-C.), Monet, MUCEM de Ricciotti (2013), Pina Bausch (1975).\n• La liste d'œuvres de 2008 donne des repères, elle n'est pas exhaustive.",
-        "tip": "Objectif du cours : repères culturels, lexique spécifique, méthodologie de lecture des œuvres, fréquentation des œuvres."
+        "title": "Pas que de la peinture",
+        "body": "Depuis 2008, 6 domaines : arts de l'espace, du langage, du quotidien, du son, du spectacle vivant, du visuel.\nLa liste d'œuvres organise 6 domaines x 5 périodes, sans être exhaustive.",
+        "tip": "Architecture, littérature, musique, danse, cinéma : tout compte."
       },
       {
         "type": "qcm",
         "natureId": "hida_domaines",
-        "prompt": "Combien de domaines organise l'histoire des arts à l'école depuis 2008 ?",
+        "prompt": "Combien de domaines depuis 2008 ?",
         "options": [
+          "4",
           "5",
-          "6",
-          "9"
+          "6"
+        ],
+        "answer": 2,
+        "hint": "Espace, langage, quotidien...",
+        "explanationRight": "Exact ! 6 domaines.",
+        "explanationWrong": "6 domaines, 5 périodes : ne confonds pas les deux nombres.",
+        "testTip": "6 domaines."
+      },
+      {
+        "type": "qcm",
+        "natureId": "hida_domaines",
+        "prompt": "Le MUCEM de Ricciotti (2013) relève des arts...",
+        "options": [
+          "De l'espace",
+          "Du son",
+          "Du langage"
+        ],
+        "answer": 0,
+        "hint": "Architecture.",
+        "explanationRight": "Exact ! Architecture : arts de l'espace.",
+        "explanationWrong": "Un bâtiment relève des arts de l'espace.",
+        "testTip": "MUCEM = espace."
+      },
+      {
+        "type": "clickword",
+        "natureId": "hida_domaines",
+        "prompt": "Clique sur le domaine du spectacle vivant :",
+        "tokens": [
+          "Théâtre et danse",
+          "Mobilier et bijoux",
+          "Roman et poésie"
+        ],
+        "correctIndex": 0,
+        "hint": "Scène vivante.",
+        "explanationRight": "Bien vu ! Théâtre, danse, cirque : spectacle vivant.",
+        "explanationWrong": "Mobilier = quotidien, roman = langage.",
+        "testTip": "Spectacle vivant = scène."
+      },
+      {
+        "type": "axes",
+        "natureId": "hida_domaines",
+        "sentence": "Un roman ; une photographie",
+        "prompt": "Place chaque œuvre dans son domaine :",
+        "axes": [
+          {
+            "label": "Un roman",
+            "options": [
+              "Arts du langage",
+              "Arts du visuel"
+            ],
+            "answer": 0
+          },
+          {
+            "label": "Une photographie",
+            "options": [
+              "Arts du langage",
+              "Arts du visuel"
+            ],
+            "answer": 1
+          }
+        ],
+        "hint": "Texte contre image.",
+        "explanationRight": "Parfait ! Roman = langage, photographie = visuel.",
+        "explanationWrong": "Le roman relève du langage, la photo du visuel.",
+        "testTip": "Langage / visuel."
+      },
+      {
+        "type": "qcm",
+        "natureId": "hida_domaines",
+        "prompt": "Mobilier, bijoux, objets d'art : ce sont les arts...",
+        "options": [
+          "Du quotidien",
+          "Du son",
+          "De l'espace"
+        ],
+        "answer": 0,
+        "hint": "Objets de tous les jours.",
+        "explanationRight": "Exact ! Arts du quotidien.",
+        "explanationWrong": "Objets, mobilier, bijoux : arts du quotidien.",
+        "testTip": "Quotidien = objets."
+      },
+      {
+        "type": "duel",
+        "natureId": "hida_domaines",
+        "word": "domaine",
+        "sentenceA": "On n'étudie que des peintures célèbres en histoire des arts.",
+        "sentenceB": "On croise architecture, musique, danse et cinéma sur la frise.",
+        "prompt": "Dans quelle phrase l'histoire des arts est-elle bien comprise ?",
+        "options": [
+          "Phrase A",
+          "Phrase B"
         ],
         "answer": 1,
-        "hint": "Espace, langage, quotidien, son, spectacle, visuel...",
-        "explanationRight": "Exact ! 6 domaines, et 5 périodes.",
-        "explanationWrong": "6 domaines, 5 périodes : ne les inverse pas.",
-        "testTip": "6 domaines, 5 périodes."
+        "hint": "Diversité des domaines.",
+        "explanationRight": "Exact ! 6 domaines, pas seulement la peinture.",
+        "explanationWrong": "Réduire à la peinture oublie 5 domaines.",
+        "testTip": "6 domaines croisés."
+      },
+      {
+        "type": "ardoise",
+        "natureId": "hida_domaines",
+        "title": "Ardoise — 6 domaines",
+        "prompt": "Écris de mémoire les 6 domaines, avec un exemple pour deux d'entre eux.",
+        "checklist": [
+          "Espace, langage, quotidien, son, spectacle vivant, visuel",
+          "Espace : MUCEM, 2013",
+          "Spectacle vivant : Pina Bausch, 1975"
+        ],
+        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Les 5 périodes",
+    "subtitle": "Les grands repères chronologiques",
+    "cards": [
+      {
+        "type": "memo",
+        "tag": "Mémo — Étape 2",
+        "title": "5 périodes",
+        "body": "Préhistoire et Antiquité gallo-romaine ; Moyen Âge (476-1492) ; Temps modernes (1492-1789) ; XIXe siècle ; XXe et XXIe siècles.",
+        "tip": "1492 et 1789 : les deux bornes des Temps modernes."
       },
       {
         "type": "qcm",
         "natureId": "hida_periodes",
-        "prompt": "La grotte Chauvet (36 000 ans BP) relève de la période...",
-        "image": "chauvet.jpg",
-        "imageAlt": "Peintures de la grotte Chauvet",
+        "prompt": "La grotte Chauvet (36 000 ans BP) relève de...",
         "options": [
+          "La Préhistoire",
+          "Le Moyen Âge",
+          "Les Temps modernes"
+        ],
+        "answer": 0,
+        "hint": "Avant l'écriture.",
+        "explanationRight": "Exact ! Préhistoire, grotte ornée.",
+        "explanationWrong": "36 000 ans : bien avant le Moyen Âge.",
+        "testTip": "Chauvet = Préhistoire.",
+        "image": "chauvet.jpg",
+        "imageAlt": "Peintures de la grotte Chauvet"
+      },
+      {
+        "type": "qcm",
+        "natureId": "hida_periodes",
+        "prompt": "Vézelay, basilique romane (1120-1140), relève du...",
+        "options": [
+          "XIXe siècle",
           "Moyen Âge",
-          "Préhistoire",
-          "Temps modernes"
+          "XXe siècle"
         ],
         "answer": 1,
-        "hint": "Avant l'écriture.",
-        "explanationRight": "Exact ! Préhistoire, paléolithique supérieur, comme Lascaux et Altamira.",
-        "explanationWrong": "Chauvet est préhistorique, bien avant le Moyen Âge.",
-        "testTip": "Chauvet = préhistoire."
+        "hint": "Art roman.",
+        "explanationRight": "Exact ! Moyen Âge, art roman.",
+        "explanationWrong": "1120-1140 : Moyen Âge roman.",
+        "testTip": "Vézelay = Moyen Âge.",
+        "image": "vezelay.jpg",
+        "imageAlt": "Basilique de Vézelay"
       },
       {
         "type": "axes",
         "natureId": "hida_periodes",
-        "sentence": "Monet, La gare Saint-Lazare, 1877 ; Vézelay, basilique romane, 1120-1140",
+        "sentence": "Monet, La gare Saint-Lazare, 1877 ; La Joconde, 1503-1506",
         "prompt": "Place chaque œuvre dans sa période :",
         "axes": [
           {
@@ -1548,170 +2040,75 @@ const PHRASES_STEPS_DATA = [
             "answer": 0
           },
           {
-            "label": "Vézelay, 1120-1140",
+            "label": "La Joconde, 1503-1506",
             "options": [
-              "Moyen Âge",
-              "Préhistoire"
+              "XIXe siècle",
+              "Temps modernes"
             ],
-            "answer": 0
+            "answer": 1
           }
         ],
-        "hint": "1877 et 1120 : deux siècles très différents.",
-        "explanationRight": "Parfait ! Monet au XIXe, l'art roman de Vézelay au Moyen Âge.",
-        "explanationWrong": "1877 = XIXe ; 1120-1140 = Moyen Âge roman.",
+        "hint": "1877 contre 1503.",
+        "explanationRight": "Parfait ! Monet au XIXe, Vinci aux Temps modernes.",
+        "explanationWrong": "1877 = XIXe ; 1503 = Temps modernes.",
         "testTip": "Dates = périodes."
       },
       {
         "type": "qcm",
-        "natureId": "hida_domaines",
-        "prompt": "Le MUCEM de Rudi Ricciotti (2013) relève des arts...",
+        "natureId": "hida_periodes",
+        "prompt": "Les Temps modernes vont de...",
         "options": [
-          "Du son",
-          "De l'espace",
-          "Du langage"
+          "476 à 1492",
+          "1492 à 1789",
+          "1789 à 1900"
         ],
         "answer": 1,
-        "hint": "C'est un bâtiment.",
-        "explanationRight": "Exact ! Architecture = arts de l'espace.",
-        "explanationWrong": "Architecture et jardins = arts de l'espace.",
-        "testTip": "Architecture = espace."
+        "hint": "Découvertes aux Lumières.",
+        "explanationRight": "Exact ! 1492-1789.",
+        "explanationWrong": "476-1492 = Moyen Âge. Temps modernes : 1492-1789.",
+        "testTip": "1492-1789."
       },
       {
         "type": "clickword",
-        "natureId": "hida_domaines",
-        "prompt": "Clique sur le domaine du spectacle vivant :",
+        "natureId": "hida_periodes",
+        "prompt": "Clique sur l'œuvre de l'Antiquité :",
         "tokens": [
-          "Architecture",
-          "Danse",
-          "Mobilier",
-          "Poésie"
+          "Portraits du Fayoum",
+          "La Gerbe de Matisse",
+          "Marilyn de Warhol"
         ],
-        "correctIndex": 1,
-        "hint": "Théâtre, danse, cirque...",
-        "explanationRight": "Bien vu ! Danse, théâtre, cirque = spectacle vivant (Pina Bausch).",
-        "explanationWrong": "Architecture = espace, mobilier = quotidien, poésie = langage.",
-        "testTip": "Danse = spectacle vivant."
+        "correctIndex": 0,
+        "hint": "Égypte romaine.",
+        "explanationRight": "Bien vu ! Fayoum, Ier-IIIe siècle, encaustique.",
+        "explanationWrong": "Matisse et Warhol sont au XXe siècle.",
+        "testTip": "Fayoum = Antiquité.",
+        "image": "fayoum.jpg",
+        "imageAlt": "Portrait du Fayoum"
+      },
+      {
+        "type": "qcm",
+        "natureId": "hida_oeuvres",
+        "prompt": "Les portraits du Fayoum sont peints...",
+        "options": [
+          "À l'encaustique, échelle 1",
+          "En sérigraphie",
+          "En papiers découpés"
+        ],
+        "answer": 0,
+        "hint": "Cire pigmentée.",
+        "explanationRight": "Exact ! Encaustique, à échelle 1.",
+        "explanationWrong": "Sérigraphie = Warhol, papiers découpés = Matisse.",
+        "testTip": "Fayoum = encaustique."
       },
       {
         "type": "ardoise",
         "natureId": "hida_periodes",
-        "title": "Ardoise — Domaines et périodes",
-        "prompt": "Écris de mémoire les 6 domaines et les 5 périodes, avec un exemple d'œuvre du cours par période.",
+        "title": "Ardoise — 5 périodes",
+        "prompt": "Écris de mémoire les 5 périodes dans l'ordre, avec leurs bornes quand tu les connais.",
         "checklist": [
-          "Espace, langage, quotidien, son, spectacle vivant, visuel",
-          "Préhistoire-Antiquité, Moyen Âge, Temps modernes, XIXe, XXe-XXIe",
-          "Chauvet ; Vézelay ; La Joconde ; Monet ; Pollock"
-        ],
-        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
-      }
-    ]
-  },
-  {
-    "id": 2,
-    "title": "Courants et contexte : Renaissance au romantisme",
-    "subtitle": "Humanisme, classicisme, baroque, romantisme, impressionnisme",
-    "cards": [
-      {
-        "type": "memo",
-        "tag": "Mémo — Étape 2",
-        "title": "Des courants à replacer dans leur contexte",
-        "body": "• RENAISSANCE : humanisme, perspective géométrique et atmosphérique, sfumato, portrait et paysage, genres picturaux. Vinci, La Joconde, 1503-1506. Hiérarchie des genres (Académie, 1667) : peinture d'histoire > portrait > scène de genre > paysage > nature morte.\n• MANIÉRISME (dès 1520, figures allongées, El Greco), BAROQUE (exubérance), CLASSICISME (Italie fin XVIe, Carrache ; France sous Louis XIV ; ordre, raison, perfection ; Poussin, Le Brun, Racine, Molière), ROCOCO puis NÉO-CLASSICISME (retour à l'Antiquité, épure).\n• XIXe : romantisme (Géricault, Delacroix, Friedrich ; sublime, allégorie), réalisme, naturalisme, impressionnisme (Monet), post-impressionnisme, symbolisme.",
-        "tip": "Baudelaire : le romantisme est « dans la manière de sentir », intimité, spiritualité, couleur, aspiration vers l'infini."
-      },
-      {
-        "type": "qcm",
-        "natureId": "hida_courants",
-        "prompt": "Le classicisme français s'épanouit sous le règne de...",
-        "options": [
-          "Louis XIV",
-          "Napoléon",
-          "Charles X"
-        ],
-        "answer": 0,
-        "hint": "Poussin, Racine, Molière...",
-        "explanationRight": "Exact ! Ordre, raison et quête de perfection sous Louis XIV.",
-        "explanationWrong": "Le classicisme français est associé à Louis XIV.",
-        "testTip": "Louis XIV = classicisme."
-      },
-      {
-        "type": "qcm",
-        "natureId": "hida_courants",
-        "prompt": "Le sfumato est une technique associée à...",
-        "image": "joconde.jpg",
-        "imageAlt": "La Joconde de Léonard de Vinci",
-        "options": [
-          "Pollock",
-          "Léonard de Vinci",
-          "Monet"
-        ],
-        "answer": 1,
-        "hint": "La Joconde, contours fondus.",
-        "explanationRight": "Exact ! Sfumato, perspective, humanisme : la Renaissance de Vinci.",
-        "explanationWrong": "Le sfumato est renaissant, chez Vinci.",
-        "testTip": "Sfumato = Vinci."
-      },
-      {
-        "type": "duel",
-        "natureId": "hida_courants",
-        "word": "ordre",
-        "sentenceA": "Composition équilibrée, dessin juste, sujets moraux : Poussin, Les Bergers d'Arcadie.",
-        "sentenceB": "Formes exubérantes qui s'écartent de la rigueur de la Renaissance.",
-        "prompt": "Dans quelle phrase reconnaît-on le CLASSICISME ?",
-        "image": "poussin.jpg",
-        "imageAlt": "Les Bergers d'Arcadie de Poussin",
-        "options": [
-          "Phrase A",
-          "Phrase B"
-        ],
-        "answer": 0,
-        "hint": "Ordre, raison, perfection...",
-        "explanationRight": "Exact ! Poussin incarne le classicisme : formes parfaites, composition équilibrée.",
-        "explanationWrong": "L'exubérance décrit le baroque, contemporain et opposé en esprit.",
-        "testTip": "Classicisme = ordre."
-      },
-      {
-        "type": "qcm",
-        "natureId": "hida_courants",
-        "prompt": "La Liberté guidant le peuple de Delacroix (1830) est une...",
-        "image": "delacroix-liberte.jpg",
-        "imageAlt": "La Liberté guidant le peuple de Delacroix",
-        "options": [
-          "Nature morte",
-          "Allégorie",
-          "Scène de genre"
-        ],
-        "answer": 1,
-        "hint": "Personnification d'une idée abstraite.",
-        "explanationRight": "Exact ! La Liberté personnifiée, attributs symboliques : allégorie, au cœur du romantisme.",
-        "explanationWrong": "C'est une allégorie romantique, liée aux Trois Glorieuses.",
-        "testTip": "Liberté = allégorie."
-      },
-      {
-        "type": "qcm",
-        "natureId": "hida_courants",
-        "prompt": "Dans le cours, Le Radeau de la Méduse (1818-1819) de Géricault est présenté comme une œuvre pionnière du...",
-        "image": "radeau-meduse.jpg",
-        "imageAlt": "Le Radeau de la Méduse de Géricault",
-        "options": [
-          "Classicisme",
-          "Romantisme",
-          "Impressionnisme"
-        ],
-        "answer": 1,
-        "hint": "Début XIXe, drame et sentiment.",
-        "explanationRight": "Exact ! Pionnière du romantisme français.",
-        "explanationWrong": "Géricault ouvre la voie au romantisme.",
-        "testTip": "Géricault = romantisme."
-      },
-      {
-        "type": "ardoise",
-        "natureId": "hida_courants",
-        "title": "Ardoise — Courants",
-        "prompt": "Écris la frise des courants du cours dans l'ordre, avec un artiste ou une œuvre pour chacun.",
-        "checklist": [
-          "Renaissance (Vinci), maniérisme (El Greco), baroque, classicisme (Poussin), rococo, néo-classicisme",
-          "Romantisme (Delacroix), réalisme, impressionnisme (Monet), symbolisme",
-          "Mots-clés : humanisme, ordre/raison, sublime/allégorie, touche"
+          "Préhistoire et Antiquité gallo-romaine",
+          "Moyen Âge 476-1492, Temps modernes 1492-1789",
+          "XIXe siècle, XXe et XXIe siècles"
         ],
         "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
       }
@@ -1719,124 +2116,134 @@ const PHRASES_STEPS_DATA = [
   },
   {
     "id": 3,
-    "title": "Œuvres et artistes du cours",
-    "subtitle": "De Chauvet à Pollock, en passant par Matisse et Warhol",
+    "title": "Renaissance et classicisme",
+    "subtitle": "Humanisme, perspective, ordre et raison",
     "cards": [
       {
         "type": "memo",
         "tag": "Mémo — Étape 3",
-        "title": "Les œuvres vues dans les deux cours",
-        "body": "• PRÉHISTOIRE-ANTIQUITÉ : Chauvet (36 000 BP), Lascaux scène du puits (22 000 BP), Altamira, Cosquer ; portraits du Fayoum (Ier-IIIe s., encaustique, échelle 1) ; Ebih-Il (Louvre).\n• MOYEN ÂGE : Vézelay, art roman (1120-1140).\n• TEMPS MODERNES : Vinci, La Joconde (1503-1506) ; Poussin, Les Bergers d'Arcadie (1637-1638).\n• XIXe : Friedrich, Voyageur contemplant une mer de nuages (1817-1818) ; Géricault, Radeau de la Méduse (1818-1819) ; Delacroix, Liberté (1830) ; Monet, Nymphéas (1917), Gare Saint-Lazare (1877).\n• XXe-XXIe : Matisse, La Gerbe et L'Escargot (1953, papiers découpés) ; Pollock, Peinture (1948, dripping) ; Warhol, Marilyn (1967, sérigraphie) ; Cattelan, Félix (2001) ; Cahun, autoportrait (1927) ; Probst, Exposure (2018) ; Bausch, Sacre du printemps (1975).",
-        "tip": "Pour chaque œuvre : période, domaine, un terme de lexique, un élément de contexte."
+        "title": "Des Temps modernes",
+        "body": "Renaissance : humanisme, perspective, sfumato. La Joconde, 1503-1506.\nClassicisme : ordre, raison, perfection, sous Louis XIV. Poussin, Les Bergers d'Arcadie, 1637-1638.\nHiérarchie des genres (1667) : histoire > portrait > scène de genre > paysage > nature morte.",
+        "tip": "Classicisme : ordre et raison, contre l'exubérance baroque."
       },
       {
         "type": "qcm",
-        "natureId": "hida_oeuvres",
-        "prompt": "La Gerbe et L'Escargot (1953) sont des œuvres de...",
-        "image": "matisse.jpg",
-        "imageAlt": "La Gerbe de Matisse, papiers découpés",
+        "natureId": "hida_courants",
+        "prompt": "Le sfumato est associé à...",
         "options": [
-          "Monet",
-          "Matisse",
-          "Pollock"
+          "Léonard de Vinci",
+          "Claude Monet",
+          "Andy Warhol"
         ],
-        "answer": 1,
-        "hint": "Papiers découpés, fin de vie.",
-        "explanationRight": "Exact ! Henri Matisse (1869-1954), papiers découpés de 1953.",
-        "explanationWrong": "Matisse, pas Monet ni Pollock.",
-        "testTip": "Matisse 1953."
+        "answer": 0,
+        "hint": "Contours fondus.",
+        "explanationRight": "Exact ! Le sfumato de Vinci, dans La Joconde.",
+        "explanationWrong": "Monet : touche impressionniste. Warhol : sérigraphie.",
+        "testTip": "Sfumato = Vinci.",
+        "image": "joconde.jpg",
+        "imageAlt": "La Joconde de Léonard de Vinci"
       },
       {
         "type": "qcm",
-        "natureId": "hida_oeuvres",
-        "prompt": "Le dripping et le all-over caractérisent...",
-        "image": "pollock.jpg",
-        "imageAlt": "Peinture de Jackson Pollock en dripping",
+        "natureId": "hida_courants",
+        "prompt": "Le classicisme français s'épanouit sous...",
         "options": [
-          "Poussin",
-          "Jackson Pollock",
-          "Vézelay"
+          "Louis XIV",
+          "Napoléon",
+          "La Ve République"
         ],
-        "answer": 1,
-        "hint": "Peinture gestuelle, 1948.",
-        "explanationRight": "Exact ! Expressionnisme abstrait, gestuelle, processus.",
-        "explanationWrong": "Pollock = dripping, all-over.",
-        "testTip": "Pollock = dripping."
+        "answer": 0,
+        "hint": "Grand siècle.",
+        "explanationRight": "Exact ! Sous Louis XIV, ordre, raison, perfection.",
+        "explanationWrong": "Le classicisme français est celui du règne de Louis XIV.",
+        "testTip": "Classicisme = Louis XIV."
+      },
+      {
+        "type": "duel",
+        "natureId": "hida_courants",
+        "word": "classicisme",
+        "sentenceA": "Composition ordonnée, raison, perfection des formes chez Poussin.",
+        "sentenceB": "Exubérance, mouvement et profusion décorative.",
+        "prompt": "Dans quelle phrase reconnaît-on le CLASSICISME ?",
+        "options": [
+          "Phrase A",
+          "Phrase B"
+        ],
+        "answer": 0,
+        "hint": "Ordre contre exubérance.",
+        "explanationRight": "Exact ! Ordre, raison, perfection : classicisme.",
+        "explanationWrong": "L'exubérance relève du baroque, pas du classicisme.",
+        "testTip": "Classicisme = ordre.",
+        "image": "poussin.jpg",
+        "imageAlt": "Les Bergers d'Arcadie de Poussin"
+      },
+      {
+        "type": "qcm",
+        "natureId": "hida_vocabulaire",
+        "prompt": "La perspective géométrique sert à...",
+        "options": [
+          "Créer la profondeur sur une surface plane",
+          "Découper du papier coloré",
+          "Projeter de la peinture au sol"
+        ],
+        "answer": 0,
+        "hint": "Ligne d'horizon, point de vue.",
+        "explanationRight": "Exact ! Représenter la profondeur sur le plan.",
+        "explanationWrong": "Papiers découpés = Matisse, projection au sol = Pollock.",
+        "testTip": "Perspective = profondeur."
       },
       {
         "type": "axes",
-        "natureId": "hida_oeuvres",
-        "sentence": "Warhol, Marilyn, 1967 ; Vinci, La Joconde, 1503-1506",
-        "prompt": "Analyse les deux œuvres :",
-        "image": "warhol.jpg",
-        "imageAlt": "Marilyn de Warhol en sérigraphie",
+        "natureId": "hida_courants",
+        "sentence": "La Joconde, 1503-1506 ; Les Bergers d'Arcadie, 1637-1638",
+        "prompt": "Associe chaque œuvre à son courant :",
         "axes": [
           {
-            "label": "Marilyn, 1967 : technique",
+            "label": "La Joconde",
             "options": [
-              "Sérigraphie",
-              "Encaustique"
+              "Renaissance",
+              "Classicisme"
             ],
             "answer": 0
           },
           {
-            "label": "La Joconde : période",
+            "label": "Les Bergers d'Arcadie",
             "options": [
-              "Temps modernes (Renaissance)",
-              "XIXe siècle"
+              "Renaissance",
+              "Classicisme"
             ],
-            "answer": 0
+            "answer": 1
           }
         ],
-        "hint": "Pop art d'un côté, Renaissance de l'autre.",
-        "explanationRight": "Parfait ! Sérigraphie pop chez Warhol, Renaissance chez Vinci.",
-        "explanationWrong": "Marilyn = sérigraphie ; Joconde = Renaissance, Temps modernes.",
-        "testTip": "Warhol/Vinci."
+        "hint": "XVIe contre XVIIe.",
+        "explanationRight": "Parfait ! Vinci Renaissance, Poussin classicisme.",
+        "explanationWrong": "1503 = Renaissance ; 1637 = classicisme.",
+        "testTip": "Vinci / Poussin."
       },
       {
         "type": "qcm",
         "natureId": "hida_oeuvres",
-        "prompt": "Les portraits du Fayoum sont peints...",
-        "image": "fayoum.jpg",
-        "imageAlt": "Portrait du Fayoum",
+        "prompt": "Dans la hiérarchie des genres (1667), le genre le plus noble est...",
         "options": [
-          "En huile sur toile monumentale",
-          "À l'encaustique, grandeur nature",
-          "En sérigraphie"
+          "La nature morte",
+          "La peinture d'histoire",
+          "Le paysage"
         ],
         "answer": 1,
-        "hint": "Égypte romaine, Ier-IIIe siècle.",
-        "explanationRight": "Exact ! Encaustique sur lin ou bois, visage à l'échelle 1, accompagnant les momies.",
-        "explanationWrong": "Encaustique, échelle 1.",
-        "testTip": "Fayoum = encaustique."
-      },
-      {
-        "type": "clickword",
-        "natureId": "hida_oeuvres",
-        "prompt": "Clique sur l'œuvre du Moyen Âge :",
-        "image": "vezelay.jpg",
-        "imageAlt": "Tympan de la basilique de Vézelay",
-        "tokens": [
-          "La Joconde",
-          "Tympan de Vézelay",
-          "La gare Saint-Lazare",
-          "Marilyn"
-        ],
-        "correctIndex": 1,
-        "hint": "Art roman, 1120-1140.",
-        "explanationRight": "Bien vu ! Vézelay, art roman médiéval.",
-        "explanationWrong": "Joconde = Renaissance, Saint-Lazare = XIXe, Marilyn = XXe.",
-        "testTip": "Vézelay = Moyen Âge."
+        "hint": "Le plus haut placé.",
+        "explanationRight": "Exact ! Histoire > portrait > scène de genre > paysage > nature morte.",
+        "explanationWrong": "La nature morte est en bas de la hiérarchie de 1667.",
+        "testTip": "Histoire en tête."
       },
       {
         "type": "ardoise",
-        "natureId": "hida_oeuvres",
-        "title": "Ardoise — Frise des œuvres",
-        "prompt": "Écris une frise avec une œuvre du cours par période, artiste et date.",
+        "natureId": "hida_courants",
+        "title": "Ardoise — Renaissance, classicisme",
+        "prompt": "Écris de mémoire deux mots-clés de la Renaissance et deux du classicisme, avec une œuvre chacun.",
         "checklist": [
-          "Chauvet 36 000 BP ; Vézelay 1120-1140 ; Joconde 1503-1506",
-          "Delacroix 1830 ou Monet 1877 ; Matisse 1953 ou Pollock 1948",
-          "Un terme de lexique par œuvre"
+          "Renaissance : humanisme, perspective, sfumato, La Joconde",
+          "Classicisme : ordre, raison, Louis XIV, Poussin",
+          "Hiérarchie des genres : 1667"
         ],
         "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
       }
@@ -1844,54 +2251,317 @@ const PHRASES_STEPS_DATA = [
   },
   {
     "id": 4,
-    "title": "Vocabulaire et rencontre avec les œuvres",
-    "subtitle": "Décrire, référencer, informer, interpréter, juger",
+    "title": "Le XIXe siècle",
+    "subtitle": "Romantisme, allégorie, impressionnisme",
     "cards": [
       {
         "type": "memo",
         "tag": "Mémo — Étape 4",
-        "title": "Lire une œuvre en 5 temps",
-        "body": "• 3 PILIERS : fréquentation des œuvres et des artistes, pratique artistique, acquisition de connaissances.\n• ESTHÉTIQUE : du grec aisthètikos, percevoir par les sens ; étude de la sensibilité artistique et du beau. Sensible = émotion et raison.\n• LECTURE D'ŒUVRE : 1. DÉCRIRE ce que je perçois (formel : médias, supports, techniques, composition, plans, échelle, format, matière, texture, lumière, couleurs ; iconographique : éléments reconnus et qualifiés) ; 2. RÉFÉRENCES (ce que cela évoque) ; 3. INFORMATIONS (artiste, date, titre, biographie, contexte social, culturel, géographique, historique, politique) ; 4. INTERPRÉTER (déductif, argumenté, imaginaire, jamais d'emblée) ; 5. JUGER (avis critique, jugement de goût).\n• Vocabulaire : perspective, sfumato, allégorie, sublime, touche picturale, composition pyramidale, abstraction, dripping, all-over, performance.",
-        "tip": "Décrire comme à quelqu'un qui ne peut pas voir l'œuvre : chaque phrase la fait naître par les mots."
+        "title": "Sentiment et lumière",
+        "body": "Romantisme : sentiment, sublime, opposition au classicisme. Géricault, Le Radeau de la Méduse, 1818-1819. Delacroix, La Liberté guidant le peuple, 1830.\nImpressionnisme : touche picturale, lumière. Monet, La gare Saint-Lazare, 1877.",
+        "tip": "Allégorie : personnifier une idée abstraite."
       },
       {
         "type": "qcm",
-        "natureId": "hida_rencontre",
-        "prompt": "La première étape de la lecture d'œuvre est...",
+        "natureId": "hida_courants",
+        "prompt": "La Liberté guidant le peuple (1830) est une...",
         "options": [
-          "Interpréter",
-          "Décrire ce que je perçois",
-          "Donner son avis"
+          "Allégorie",
+          "Nature morte",
+          "Sérigraphie"
+        ],
+        "answer": 0,
+        "hint": "Idée personnifiée.",
+        "explanationRight": "Exact ! La Liberté personnifiée, avec ses attributs symboliques.",
+        "explanationWrong": "Ni nature morte ni sérigraphie : c'est une allégorie romantique.",
+        "testTip": "Liberté = allégorie.",
+        "image": "delacroix-liberte.jpg",
+        "imageAlt": "La Liberté guidant le peuple de Delacroix"
+      },
+      {
+        "type": "qcm",
+        "natureId": "hida_courants",
+        "prompt": "Le Radeau de la Méduse (1818-1819) est présenté dans le cours comme pionnier du...",
+        "options": [
+          "Classicisme",
+          "Romantisme",
+          "Pop art"
         ],
         "answer": 1,
-        "hint": "Étape première et fondamentale.",
-        "explanationRight": "Exact ! Description factuelle, formelle et iconographique, avant tout le reste.",
-        "explanationWrong": "On décrit d'abord ; interprétation et jugement viennent ensuite.",
-        "testTip": "Décrire d'abord."
+        "hint": "Géricault, sentiment.",
+        "explanationRight": "Exact ! Pionnier du romantisme selon le cours.",
+        "explanationWrong": "1818, sentiment et drame : romantisme, pas classicisme.",
+        "testTip": "Radeau = romantisme.",
+        "image": "radeau-meduse.jpg",
+        "imageAlt": "Le Radeau de la Méduse de Géricault"
       },
       {
         "type": "qcm",
         "natureId": "hida_vocabulaire",
         "prompt": "L'allégorie est...",
         "options": [
-          "Une technique de peinture",
-          "La personnification d'une idée abstraite avec des attributs symboliques",
-          "Un genre de paysage"
+          "La personnification d'une idée abstraite",
+          "Une technique de gravure",
+          "Un format de tableau"
+        ],
+        "answer": 0,
+        "hint": "Attributs symboliques.",
+        "explanationRight": "Exact ! Une idée abstraite personnifiée, comme la Liberté.",
+        "explanationWrong": "L'allégorie personnifie une idée, ce n'est pas une technique.",
+        "testTip": "Allégorie = idée personnifiée."
+      },
+      {
+        "type": "clickword",
+        "natureId": "hida_oeuvres",
+        "prompt": "Clique sur l'œuvre impressionniste :",
+        "tokens": [
+          "La gare Saint-Lazare, Monet",
+          "La Joconde, Vinci",
+          "Marilyn, Warhol"
+        ],
+        "correctIndex": 0,
+        "hint": "Touche et lumière, 1877.",
+        "explanationRight": "Bien vu ! Monet, 1877, touche impressionniste.",
+        "explanationWrong": "Vinci = Renaissance, Warhol = pop art.",
+        "testTip": "Monet = impressionnisme.",
+        "image": "monet-gare.jpg",
+        "imageAlt": "La gare Saint-Lazare de Monet"
+      },
+      {
+        "type": "duel",
+        "natureId": "hida_courants",
+        "word": "romantisme",
+        "sentenceA": "Ordre, raison et perfection sous Louis XIV.",
+        "sentenceB": "Sentiment, sublime et drame chez Géricault et Delacroix.",
+        "prompt": "Dans quelle phrase reconnaît-on le ROMANTISME ?",
+        "options": [
+          "Phrase A",
+          "Phrase B"
         ],
         "answer": 1,
-        "hint": "La Liberté de Delacroix...",
-        "explanationRight": "Exact ! Une idée représentée en image, personnage ou être vivant aux attributs symboliques.",
-        "explanationWrong": "Allégorie = idée abstraite personnifiée.",
-        "testTip": "Allégorie = personnification."
+        "hint": "Contre le classicisme.",
+        "explanationRight": "Exact ! Sentiment et sublime : romantisme.",
+        "explanationWrong": "Ordre et raison sous Louis XIV : c'est le classicisme.",
+        "testTip": "Romantisme = sentiment."
+      },
+      {
+        "type": "qcm",
+        "natureId": "hida_oeuvres",
+        "prompt": "Friedrich est associé dans le cours au...",
+        "options": [
+          "Sublime romantique",
+          "Dripping",
+          "Sfumato"
+        ],
+        "answer": 0,
+        "hint": "Paysage et sentiment.",
+        "explanationRight": "Exact ! Le sublime, au cœur du romantisme.",
+        "explanationWrong": "Dripping = Pollock, sfumato = Vinci.",
+        "testTip": "Friedrich = sublime.",
+        "image": "friedrich.jpg",
+        "imageAlt": "Paysage de Friedrich"
+      },
+      {
+        "type": "ardoise",
+        "natureId": "hida_courants",
+        "title": "Ardoise — XIXe siècle",
+        "prompt": "Écris de mémoire trois artistes du XIXe vus en cours et le mot-clé de chacun.",
+        "checklist": [
+          "Géricault : Radeau, romantisme",
+          "Delacroix : Liberté, allégorie",
+          "Monet : gare Saint-Lazare, touche impressionniste"
+        ],
+        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Le XXe siècle",
+    "subtitle": "Abstraction, dripping, pop art, photographie",
+    "cards": [
+      {
+        "type": "memo",
+        "tag": "Mémo — Étape 5",
+        "title": "Geste, processus, image",
+        "body": "Matisse, La Gerbe et L'Escargot, 1953 : papiers découpés.\nPollock : dripping, all-over, gestuelle, processus.\nWarhol, Marilyn, 1967 : sérigraphie, pop art.\nPhotographie : Cahun, Probst, Ruff.",
+        "tip": "Abstrait : non figuratif, sans représentation reconnaissable."
+      },
+      {
+        "type": "qcm",
+        "natureId": "hida_oeuvres",
+        "prompt": "La Gerbe et L'Escargot (1953) sont de...",
+        "options": [
+          "Matisse",
+          "Monet",
+          "Poussin"
+        ],
+        "answer": 0,
+        "hint": "Papiers découpés.",
+        "explanationRight": "Exact ! Matisse, papiers découpés, 1953.",
+        "explanationWrong": "Monet et Poussin sont bien avant 1953.",
+        "testTip": "Matisse = papiers découpés.",
+        "image": "matisse.jpg",
+        "imageAlt": "La Gerbe de Matisse"
+      },
+      {
+        "type": "qcm",
+        "natureId": "hida_oeuvres",
+        "prompt": "Le dripping et le all-over caractérisent...",
+        "options": [
+          "Pollock",
+          "Vinci",
+          "Delacroix"
+        ],
+        "answer": 0,
+        "hint": "Peinture projetée au sol.",
+        "explanationRight": "Exact ! Pollock, expressionnisme abstrait.",
+        "explanationWrong": "Vinci : sfumato. Delacroix : romantisme.",
+        "testTip": "Pollock = dripping.",
+        "image": "pollock.jpg",
+        "imageAlt": "Peinture de Pollock"
+      },
+      {
+        "type": "axes",
+        "natureId": "hida_oeuvres",
+        "sentence": "Warhol, Marilyn, 1967 ; Matisse, La Gerbe, 1953",
+        "prompt": "Associe chaque œuvre à sa technique :",
+        "axes": [
+          {
+            "label": "Marilyn, 1967",
+            "options": [
+              "Sérigraphie",
+              "Papiers découpés"
+            ],
+            "answer": 0
+          },
+          {
+            "label": "La Gerbe, 1953",
+            "options": [
+              "Sérigraphie",
+              "Papiers découpés"
+            ],
+            "answer": 1
+          }
+        ],
+        "hint": "Pop art contre découpage.",
+        "explanationRight": "Parfait ! Sérigraphie chez Warhol, papiers découpés chez Matisse.",
+        "explanationWrong": "Marilyn = sérigraphie ; La Gerbe = papiers découpés.",
+        "testTip": "Warhol / Matisse.",
+        "image": "warhol.jpg",
+        "imageAlt": "Marilyn de Warhol"
+      },
+      {
+        "type": "qcm",
+        "natureId": "hida_vocabulaire",
+        "prompt": "Une œuvre abstraite est...",
+        "options": [
+          "Non figurative",
+          "Peinte à l'encaustique",
+          "Toujours en noir et blanc"
+        ],
+        "answer": 0,
+        "hint": "Sans figure reconnaissable.",
+        "explanationRight": "Exact ! Abstrait : non figuratif.",
+        "explanationWrong": "L'encaustique est une technique antique, sans lien avec l'abstraction.",
+        "testTip": "Abstrait = non figuratif."
+      },
+      {
+        "type": "clickword",
+        "natureId": "hida_oeuvres",
+        "prompt": "Clique sur l'artiste photographe du cours :",
+        "tokens": [
+          "Barbara Probst",
+          "Claude Monet",
+          "Nicolas Poussin"
+        ],
+        "correctIndex": 0,
+        "hint": "Exposure, 2018.",
+        "explanationRight": "Bien vu ! Probst, photographie contemporaine.",
+        "explanationWrong": "Monet et Poussin sont peintres, bien avant la photographie du cours.",
+        "testTip": "Probst = photographie."
+      },
+      {
+        "type": "duel",
+        "natureId": "hida_vocabulaire",
+        "word": "abstraction",
+        "sentenceA": "Un paysage reconnaissable, avec horizon et arbres.",
+        "sentenceB": "Des coulures de peinture sur toute la toile, sans figure.",
+        "prompt": "Dans quelle phrase l'œuvre est-elle ABSTRAITE ?",
+        "options": [
+          "Phrase A",
+          "Phrase B"
+        ],
+        "answer": 1,
+        "hint": "Non figuratif.",
+        "explanationRight": "Exact ! Coulures sans figure : abstraction, all-over.",
+        "explanationWrong": "Un paysage reconnaissable est figuratif.",
+        "testTip": "Abstrait = sans figure."
+      },
+      {
+        "type": "ardoise",
+        "natureId": "hida_oeuvres",
+        "title": "Ardoise — XXe siècle",
+        "prompt": "Écris de mémoire trois artistes du XXe et leur technique ou mot-clé.",
+        "checklist": [
+          "Matisse : papiers découpés, 1953",
+          "Pollock : dripping, all-over",
+          "Warhol : sérigraphie, Marilyn, 1967"
+        ],
+        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Rencontrer et lire une œuvre",
+    "subtitle": "Décrire, référencer, s'informer, interpréter, juger",
+    "cards": [
+      {
+        "type": "memo",
+        "tag": "Mémo — Étape 6",
+        "title": "La lecture en 5 temps",
+        "body": "3 piliers : fréquentation des œuvres, pratique artistique, acquisition de connaissances.\nLecture : décrire (formel et iconographique), référencer, s'informer, interpréter, juger.\nEsthétique : du grec aisthètikos, percevoir par les sens.",
+        "tip": "L'interprétation vient après la description, jamais d'emblée."
+      },
+      {
+        "type": "qcm",
+        "natureId": "hida_rencontre",
+        "prompt": "La première étape de la lecture d'œuvre est...",
+        "options": [
+          "Juger",
+          "Décrire",
+          "Interpréter"
+        ],
+        "answer": 1,
+        "hint": "D'abord regarder.",
+        "explanationRight": "Exact ! Décrire, du général au particulier.",
+        "explanationWrong": "Interpréter et juger viennent après la description.",
+        "testTip": "Décrire d'abord."
+      },
+      {
+        "type": "qcm",
+        "natureId": "hida_rencontre",
+        "prompt": "Les 3 piliers sont...",
+        "options": [
+          "Fréquentation, pratique, connaissances",
+          "Copie, récitation, examen",
+          "Visite, achat, exposition"
+        ],
+        "answer": 0,
+        "hint": "Rencontrer, faire, savoir.",
+        "explanationRight": "Exact ! Fréquentation des œuvres, pratique, connaissances.",
+        "explanationWrong": "Les piliers : fréquenter, pratiquer, acquérir des connaissances.",
+        "testTip": "3 piliers."
       },
       {
         "type": "axes",
         "natureId": "hida_rencontre",
-        "sentence": "Barbara Probst, Exposure, 2018, photographie ; Thomas Ruff, portrait, 1990, 210 x 165 cm",
-        "prompt": "Analyse la démarche de lecture :",
+        "sentence": "Nommer le format et l'échelle ; nommer les personnages reconnus",
+        "prompt": "Classe chaque description :",
         "axes": [
           {
-            "label": "Nommer média, format, échelle relève de la description...",
+            "label": "Format et échelle",
             "options": [
               "Formelle",
               "Iconographique"
@@ -1899,7 +2569,7 @@ const PHRASES_STEPS_DATA = [
             "answer": 0
           },
           {
-            "label": "Nommer les personnes et lieux reconnus relève de la description...",
+            "label": "Personnages reconnus",
             "options": [
               "Formelle",
               "Iconographique"
@@ -1907,50 +2577,67 @@ const PHRASES_STEPS_DATA = [
             "answer": 1
           }
         ],
-        "hint": "Formes et techniques contre éléments reconnus.",
-        "explanationRight": "Parfait ! Formel = médias/techniques/composition ; iconographique = éléments identifiés.",
-        "explanationWrong": "Ne confonds pas formel et iconographique, ils se complètent.",
+        "hint": "Formes contre éléments identifiés.",
+        "explanationRight": "Parfait ! Formel = médias, format, échelle ; iconographique = éléments reconnus.",
+        "explanationWrong": "Ne confonds pas formel et iconographique.",
         "testTip": "Formel / iconographique."
       },
       {
         "type": "qcm",
-        "natureId": "hida_rencontre",
-        "prompt": "Les 3 piliers de l'enseignement de l'histoire des arts sont...",
+        "natureId": "hida_vocabulaire",
+        "prompt": "« Esthétique » vient d'un mot grec qui signifie...",
         "options": [
-          "Décrire, interpréter, juger",
-          "Fréquentation des œuvres, pratique artistique, acquisition de connaissances",
-          "Espace, son, visuel"
+          "Percevoir par les sens",
+          "Dessiner en perspective",
+          "Exposer au musée"
+        ],
+        "answer": 0,
+        "hint": "Aisthètikos.",
+        "explanationRight": "Exact ! Percevoir par les sens, étude du beau.",
+        "explanationWrong": "Esthétique : perception par les sens.",
+        "testTip": "Esthétique = percevoir."
+      },
+      {
+        "type": "duel",
+        "natureId": "hida_rencontre",
+        "word": "interprétation",
+        "sentenceA": "« J'aime, c'est beau », dit d'emblée sans regarder.",
+        "sentenceB": "Après description et informations, l'élève propose une lecture argumentée.",
+        "prompt": "Dans quelle phrase l'interprétation est-elle bien menée ?",
+        "options": [
+          "Phrase A",
+          "Phrase B"
         ],
         "answer": 1,
-        "hint": "Piliers du cours.",
-        "explanationRight": "Exact ! Fréquenter, pratiquer, acquérir des connaissances.",
-        "explanationWrong": "Décrire/interpréter/juger sont des temps de lecture, pas les 3 piliers.",
-        "testTip": "3 piliers."
+        "hint": "Déductive et argumentée.",
+        "explanationRight": "Exact ! L'interprétation découle de la description et des informations.",
+        "explanationWrong": "Un avis d'emblée n'est pas une interprétation argumentée.",
+        "testTip": "Interpréter après décrire."
       },
       {
         "type": "qcm",
         "natureId": "hida_rencontre",
-        "prompt": "L'interprétation d'une œuvre doit...",
+        "prompt": "Le jugement, dernier temps, est...",
         "options": [
-          "Arriver d'emblée",
-          "Découler de la description, des références et des informations",
-          "Être purement objective"
+          "Un avis critique argumenté",
+          "La première impression",
+          "Le titre de l'œuvre"
         ],
-        "answer": 1,
-        "hint": "Déductive et argumentée.",
-        "explanationRight": "Exact ! Elle est déductive, argumentée, même si subjective, et laisse place à l'imaginaire.",
-        "explanationWrong": "Jamais d'emblée : elle découle des étapes précédentes.",
-        "testTip": "Interpréter après décrire."
+        "answer": 0,
+        "hint": "Émotion et raison.",
+        "explanationRight": "Exact ! Un avis critique, après tout le parcours de lecture.",
+        "explanationWrong": "Le jugement conclut, il ne commence pas la lecture.",
+        "testTip": "Juger en dernier."
       },
       {
         "type": "ardoise",
         "natureId": "hida_rencontre",
         "title": "Ardoise — Lecture d'œuvre",
-        "prompt": "Écris de mémoire les 5 temps de la lecture d'œuvre et les 3 piliers, avec deux mots de vocabulaire par temps.",
+        "prompt": "Écris de mémoire les 5 temps de la lecture d'œuvre et les 3 piliers.",
         "checklist": [
-          "Décrire, références, informations, interpréter, juger",
+          "Décrire, référencer, s'informer, interpréter, juger",
           "Fréquentation, pratique, connaissances",
-          "Formel/iconographique ; contexte ; allégorie, sublime, touche"
+          "Esthétique : percevoir par les sens"
         ],
         "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
       }
@@ -2738,29 +3425,29 @@ const MUSIQUE_PITFALLS_MEMO = [
 const MUSIQUE_STEPS_DATA = [
   {
     "id": 1,
-    "title": "Les 5 définitions",
-    "subtitle": "Thème, timbre, intervalle, tessiture, opéra",
+    "title": "Thème et timbre",
+    "subtitle": "Deux définitions à connaître par cœur",
     "cards": [
       {
         "type": "memo",
         "tag": "Mémo — Étape 1",
-        "title": "Définitions exactes du cours",
-        "body": "• THÈME : la mélodie que l'on entend le plus, comme un refrain dans une chanson mais joué par un ou plusieurs instruments.\n• TIMBRE : ce qui caractérise le son d'un instrument ou d'une voix (doux, rauque, brillant…).\n• INTERVALLE : écart entre deux notes. Exemple : la quinte diminuée dissonante (la et mi bémol superposés) du violon de la mort dans Danse Macabre.\n• TESSITURE : étendue des notes qu'une voix peut chanter (soprano, ténor, baryton…).\n• OPÉRA : œuvre chantée et mise en scène, avec livret, airs et duos. La Flûte Enchantée est un singspiel, opéra populaire allemand alternant chant et parlé.",
-        "tip": "Ces 5 définitions sont explicitement demandées à l'évaluation : apprends-les mot pour mot."
+        "title": "Thème, timbre",
+        "body": "• THÈME : la mélodie que l'on entend le plus, comme un refrain joué par un ou plusieurs instruments.\n• TIMBRE : ce qui caractérise le son d'un instrument ou d'une voix (doux, rauque, brillant).",
+        "tip": "Thème = mélodie principale. Timbre = couleur du son."
       },
       {
         "type": "qcm",
         "natureId": "mu_definitions",
         "prompt": "Le thème, en musique, c'est...",
         "options": [
+          "La mélodie que l'on entend le plus",
           "L'écart entre deux notes",
-          "La mélodie que l'on entend le plus, comme un refrain instrumental",
-          "La couleur du son"
+          "L'étendue d'une voix"
         ],
-        "answer": 1,
-        "hint": "Refrain joué par les instruments.",
-        "explanationRight": "Exact ! Thème des squelettes, thème de la valse des fantômes.",
-        "explanationWrong": "Écart = intervalle ; couleur = timbre ; mélodie principale = thème.",
+        "answer": 0,
+        "hint": "Comme un refrain.",
+        "explanationRight": "Exact ! La mélodie principale, qui revient.",
+        "explanationWrong": "Écart = intervalle, étendue = tessiture. Thème = mélodie principale.",
         "testTip": "Thème = mélodie principale."
       },
       {
@@ -2768,43 +3455,130 @@ const MUSIQUE_STEPS_DATA = [
         "natureId": "mu_definitions",
         "prompt": "Le timbre, c'est...",
         "options": [
-          "L'étendue d'une voix",
+          "La vitesse du morceau",
           "Ce qui caractérise le son d'un instrument ou d'une voix",
-          "Le texte d'un opéra"
+          "Le titre de l'œuvre"
         ],
         "answer": 1,
-        "hint": "Doux, rauque, brillant...",
-        "explanationRight": "Exact ! C'est pour cela qu'on reconnaît un violon d'une flûte.",
-        "explanationWrong": "Étendue = tessiture ; texte = livret ; caractériser le son = timbre.",
+        "hint": "Doux, rauque, brillant.",
+        "explanationRight": "Exact ! La couleur caractéristique du son.",
+        "explanationWrong": "Le timbre caractérise le son, ce n'est ni la vitesse ni le titre.",
         "testTip": "Timbre = couleur du son."
+      },
+      {
+        "type": "clickword",
+        "natureId": "mu_definitions",
+        "prompt": "Clique sur un mot qui décrit un TIMBRE :",
+        "tokens": [
+          "Brillant",
+          "Rapide",
+          "Long"
+        ],
+        "correctIndex": 0,
+        "hint": "Couleur du son.",
+        "explanationRight": "Bien vu ! Brillant, doux, rauque : des timbres.",
+        "explanationWrong": "Rapide = tempo, long = durée. Brillant = timbre.",
+        "testTip": "Brillant = timbre."
       },
       {
         "type": "axes",
         "natureId": "mu_definitions",
-        "sentence": "Le violon solo entre sur la et mi bémol superposés, puis le thème des squelettes revient aux bois.",
+        "sentence": "Le thème des squelettes revient aux bois ; le violon a un son rauque",
         "prompt": "Analyse :",
         "axes": [
           {
-            "label": "La et mi bémol superposés forment...",
+            "label": "La mélodie qui revient est...",
             "options": [
-              "Un intervalle dissonant",
+              "Un thème",
               "Un timbre"
             ],
             "answer": 0
           },
           {
-            "label": "La mélodie des squelettes qui revient est...",
+            "label": "« Rauque » décrit...",
             "options": [
               "Un thème",
-              "Une tessiture"
+              "Un timbre"
             ],
-            "answer": 0
+            "answer": 1
           }
         ],
-        "hint": "Écart de notes contre mélodie principale.",
-        "explanationRight": "Parfait ! Quinte diminuée = intervalle dissonant ; mélodie récurrente = thème.",
-        "explanationWrong": "Intervalle = écart ; thème = mélodie principale.",
-        "testTip": "Intervalle / thème."
+        "hint": "Mélodie contre couleur.",
+        "explanationRight": "Parfait ! Thème pour la mélodie, timbre pour la couleur.",
+        "explanationWrong": "Mélodie récurrente = thème ; rauque = timbre.",
+        "testTip": "Thème / timbre."
+      },
+      {
+        "type": "duel",
+        "natureId": "mu_definitions",
+        "word": "timbre",
+        "sentenceA": "On reconnaît la trompette à la couleur de son son, même sans la voir.",
+        "sentenceB": "La mélodie des squelettes revient plusieurs fois dans le morceau.",
+        "prompt": "Dans quelle phrase parle-t-on du TIMBRE ?",
+        "options": [
+          "Phrase A",
+          "Phrase B"
+        ],
+        "answer": 0,
+        "hint": "Reconnaître un son.",
+        "explanationRight": "Exact ! La couleur qui permet de reconnaître l'instrument.",
+        "explanationWrong": "La mélodie qui revient, c'est le thème.",
+        "testTip": "Timbre = reconnaître."
+      },
+      {
+        "type": "qcm",
+        "natureId": "mu_oeuvres",
+        "prompt": "Dans Danse Macabre, les deux thèmes opposés sont...",
+        "options": [
+          "Squelettes et valse des fantômes",
+          "Air et duo",
+          "Grave et aigu"
+        ],
+        "answer": 0,
+        "hint": "Deux mélodies rivales.",
+        "explanationRight": "Exact ! Thème des squelettes contre valse des fantômes.",
+        "explanationWrong": "Air et duo relèvent de l'opéra. Ici : squelettes et fantômes.",
+        "testTip": "Squelettes / fantômes."
+      },
+      {
+        "type": "ardoise",
+        "natureId": "mu_definitions",
+        "title": "Ardoise — Thème, timbre",
+        "prompt": "Écris de mémoire les définitions du thème et du timbre.",
+        "checklist": [
+          "Thème : mélodie que l'on entend le plus, comme un refrain",
+          "Timbre : ce qui caractérise le son d'un instrument ou d'une voix"
+        ],
+        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Intervalle, tessiture, opéra",
+    "subtitle": "Les trois autres définitions",
+    "cards": [
+      {
+        "type": "memo",
+        "tag": "Mémo — Étape 2",
+        "title": "Intervalle, tessiture, opéra",
+        "body": "• INTERVALLE : écart entre deux notes. Quinte diminuée dissonante : la et mi bémol.\n• TESSITURE : étendue des notes qu'une voix peut chanter.\n• OPÉRA : œuvre chantée mise en scène, avec livret, airs et duos.",
+        "tip": "Tessiture = étendue. Timbre = couleur. Ne confonds pas."
+      },
+      {
+        "type": "qcm",
+        "natureId": "mu_definitions",
+        "prompt": "L'intervalle, c'est...",
+        "options": [
+          "L'écart entre deux notes",
+          "La couleur du son",
+          "La mélodie principale"
+        ],
+        "answer": 0,
+        "hint": "Distance entre notes.",
+        "explanationRight": "Exact ! L'écart entre deux notes.",
+        "explanationWrong": "Couleur = timbre, mélodie = thème. Intervalle = écart.",
+        "testTip": "Intervalle = écart."
       },
       {
         "type": "qcm",
@@ -2813,55 +3587,245 @@ const MUSIQUE_STEPS_DATA = [
         "options": [
           "Sa couleur",
           "L'étendue des notes qu'elle peut chanter",
-          "Son texte"
+          "Son volume"
         ],
         "answer": 1,
-        "hint": "Soprano, ténor, baryton...",
-        "explanationRight": "Exact ! Chaque voix a son étendue utilisable.",
-        "explanationWrong": "Couleur = timbre ; étendue = tessiture.",
+        "hint": "Grave, médium, aigu.",
+        "explanationRight": "Exact ! L'étendue utilisable de la voix.",
+        "explanationWrong": "La couleur, c'est le timbre. La tessiture, c'est l'étendue.",
         "testTip": "Tessiture = étendue."
+      },
+      {
+        "type": "axes",
+        "natureId": "mu_voix",
+        "sentence": "La Reine de la nuit chante aigu et brillant ; Papageno chante en tessiture moyenne",
+        "prompt": "Analyse :",
+        "axes": [
+          {
+            "label": "« Brillant » décrit...",
+            "options": [
+              "Le timbre",
+              "L'intervalle"
+            ],
+            "answer": 0
+          },
+          {
+            "label": "La tessiture, c'est...",
+            "options": [
+              "L'étendue de la voix",
+              "La couleur du son"
+            ],
+            "answer": 0
+          }
+        ],
+        "hint": "Couleur contre étendue.",
+        "explanationRight": "Parfait ! Brillant = timbre, tessiture = étendue.",
+        "explanationWrong": "Brillant parle de couleur (timbre), tessiture d'étendue.",
+        "testTip": "Timbre ≠ tessiture."
       },
       {
         "type": "clickword",
         "natureId": "mu_definitions",
-        "prompt": "Clique sur la définition de l'opéra :",
+        "prompt": "Clique sur la définition de l'OPÉRA :",
         "tokens": [
+          "Œuvre chantée mise en scène",
           "Mélodie principale",
-          "Œuvre chantée et mise en scène, avec livret",
-          "Écart entre deux notes",
-          "Couleur du son"
+          "Écart entre deux notes"
         ],
-        "correctIndex": 1,
-        "hint": "Airs, duos, personnages, scène.",
-        "explanationRight": "Bien vu ! Livret, airs, duos, mise en scène : l'opéra.",
-        "explanationWrong": "Les autres sont thème, intervalle et timbre.",
-        "testTip": "Opéra = chanté et mis en scène."
+        "correctIndex": 0,
+        "hint": "Livret, airs, duos.",
+        "explanationRight": "Bien vu ! Œuvre chantée et mise en scène.",
+        "explanationWrong": "Mélodie = thème, écart = intervalle. Opéra = chanté et mis en scène.",
+        "testTip": "Opéra = chanté, mis en scène."
+      },
+      {
+        "type": "qcm",
+        "natureId": "mu_voix",
+        "prompt": "Une voix féminine aiguë est une voix de...",
+        "options": [
+          "Soprano",
+          "Ténor",
+          "Baryton"
+        ],
+        "answer": 0,
+        "hint": "Reine de la nuit.",
+        "explanationRight": "Exact ! Soprano : voix féminine aiguë.",
+        "explanationWrong": "Ténor et baryton sont des voix masculines.",
+        "testTip": "Soprano = aigu féminin."
+      },
+      {
+        "type": "qcm",
+        "natureId": "mu_voix",
+        "prompt": "Papageno, voix masculine moyenne, est un...",
+        "options": [
+          "Ténor",
+          "Baryton",
+          "Soprano"
+        ],
+        "answer": 1,
+        "hint": "Entre ténor et basse.",
+        "explanationRight": "Exact ! Baryton : voix masculine moyenne.",
+        "explanationWrong": "Soprano est féminin, ténor masculin aigu. Papageno : baryton.",
+        "testTip": "Papageno = baryton."
       },
       {
         "type": "ardoise",
         "natureId": "mu_definitions",
         "title": "Ardoise — 5 définitions",
-        "prompt": "Écris de mémoire les définitions de thème, timbre, intervalle, tessiture et opéra, avec un exemple du cours pour chacune.",
+        "prompt": "Écris de mémoire les 5 définitions : thème, timbre, intervalle, tessiture, opéra.",
         "checklist": [
-          "Thème : mélodie principale (squelettes) ; Timbre : couleur du son (violon de la mort)",
-          "Intervalle : écart entre deux notes (quinte diminuée) ; Tessiture : étendue d'une voix",
-          "Opéra : œuvre chantée mise en scène (La Flûte Enchantée, singspiel)"
+          "Thème : mélodie principale",
+          "Timbre : couleur du son",
+          "Intervalle : écart entre deux notes",
+          "Tessiture : étendue de la voix",
+          "Opéra : œuvre chantée mise en scène"
         ],
         "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
       }
     ]
   },
   {
-    "id": 2,
-    "title": "Les 7 époques de la musique",
-    "subtitle": "La frise du cours, dans l'ordre, avec les dates repères",
+    "id": 3,
+    "title": "Les 7 époques, première moitié",
+    "subtitle": "Moyen Âge, Renaissance, Baroque",
     "cards": [
       {
         "type": "memo",
-        "tag": "Mémo — Étape 2",
-        "title": "Sept époques, de la plus ancienne à la plus récente",
-        "body": "D'après la frise du cours (dates repères 476, 1453, 1600, 1750, 1800, 1900, 2000) :\n1. MOYEN ÂGE\n2. RENAISSANCE\n3. BAROQUE (1600-1750)\n4. CLASSIQUE (1750-1800) : Mozart, La Flûte Enchantée, 1791.\n5. ROMANTIQUE (1800-1900) : Saint-Saëns, Danse Macabre, 1874 ; Carnaval des animaux, 1886.\n6. XXe SIÈCLE (1900-2000) : Danny Elfman, Bienvenue à Halloween, 1994.\n7. XXIe SIÈCLE (depuis 2000).",
-        "tip": "Astuce : Mozart 1791 = classique (avant 1800) ; Saint-Saëns 1874/1886 = romantique (XIXe)."
+        "tag": "Mémo — Étape 3",
+        "title": "La frise commence",
+        "body": "7 époques dans l'ordre. Repères de la frise : 476, 1453, 1600, 1750, 1800, 1900, 2000.\nMoyen Âge : 476-1453. Renaissance : 1453-1600. Baroque : 1600-1750.",
+        "tip": "476, 1453, 1600, 1750 : les quatre premiers repères."
+      },
+      {
+        "type": "qcm",
+        "natureId": "mu_epoques",
+        "prompt": "La première des 7 époques est...",
+        "options": [
+          "Le Moyen Âge",
+          "Le Baroque",
+          "Le Romantique"
+        ],
+        "answer": 0,
+        "hint": "À partir de 476.",
+        "explanationRight": "Exact ! Le Moyen Âge ouvre la frise.",
+        "explanationWrong": "La frise commence au Moyen Âge, en 476.",
+        "testTip": "Moyen Âge d'abord."
+      },
+      {
+        "type": "qcm",
+        "natureId": "mu_epoques",
+        "prompt": "Combien d'époques à connaître ?",
+        "options": [
+          "5",
+          "6",
+          "7"
+        ],
+        "answer": 2,
+        "hint": "La frise complète.",
+        "explanationRight": "Exact ! 7 époques, dans l'ordre.",
+        "explanationWrong": "7 époques : c'est le nombre demandé à l'évaluation.",
+        "testTip": "7 époques."
+      },
+      {
+        "type": "clickword",
+        "natureId": "mu_epoques",
+        "prompt": "Clique sur l'époque qui suit le Moyen Âge :",
+        "tokens": [
+          "Renaissance",
+          "Classique",
+          "XXe siècle"
+        ],
+        "correctIndex": 0,
+        "hint": "Après 1453.",
+        "explanationRight": "Bien vu ! Moyen Âge, puis Renaissance.",
+        "explanationWrong": "Après le Moyen Âge vient la Renaissance, en 1453.",
+        "testTip": "Après Moyen Âge : Renaissance."
+      },
+      {
+        "type": "axes",
+        "natureId": "mu_epoques",
+        "sentence": "Une œuvre de 1200 ; une œuvre de 1550",
+        "prompt": "Place chaque date :",
+        "axes": [
+          {
+            "label": "1200",
+            "options": [
+              "Moyen Âge",
+              "Baroque"
+            ],
+            "answer": 0
+          },
+          {
+            "label": "1550",
+            "options": [
+              "Renaissance",
+              "XXe siècle"
+            ],
+            "answer": 0
+          }
+        ],
+        "hint": "476-1453, puis 1453-1600.",
+        "explanationRight": "Parfait ! 1200 au Moyen Âge, 1550 à la Renaissance.",
+        "explanationWrong": "1200 est avant 1453, 1550 entre 1453 et 1600.",
+        "testTip": "Dates = époques."
+      },
+      {
+        "type": "qcm",
+        "natureId": "mu_epoques",
+        "prompt": "Le Baroque, selon la frise, va de...",
+        "options": [
+          "1453 à 1600",
+          "1600 à 1750",
+          "1750 à 1800"
+        ],
+        "answer": 1,
+        "hint": "Après la Renaissance.",
+        "explanationRight": "Exact ! Baroque : 1600-1750.",
+        "explanationWrong": "1453-1600 = Renaissance, 1750-1800 = Classique.",
+        "testTip": "Baroque 1600-1750."
+      },
+      {
+        "type": "duel",
+        "natureId": "mu_epoques",
+        "word": "époque",
+        "sentenceA": "Une œuvre de 1700 appartient au Baroque.",
+        "sentenceB": "Une œuvre de 1700 appartient au Moyen Âge.",
+        "prompt": "Dans quelle phrase l'époque est-elle juste ?",
+        "options": [
+          "Phrase A",
+          "Phrase B"
+        ],
+        "answer": 0,
+        "hint": "1600-1750.",
+        "explanationRight": "Exact ! 1700 est dans le Baroque.",
+        "explanationWrong": "Le Moyen Âge se termine en 1453 selon la frise.",
+        "testTip": "1700 = Baroque."
+      },
+      {
+        "type": "ardoise",
+        "natureId": "mu_epoques",
+        "title": "Ardoise — Frise, début",
+        "prompt": "Écris de mémoire les trois premières époques avec leurs dates.",
+        "checklist": [
+          "Moyen Âge 476-1453",
+          "Renaissance 1453-1600",
+          "Baroque 1600-1750"
+        ],
+        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Les 7 époques, deuxième moitié",
+    "subtitle": "Classique, Romantique, XXe, XXIe",
+    "cards": [
+      {
+        "type": "memo",
+        "tag": "Mémo — Étape 4",
+        "title": "La frise se termine",
+        "body": "Classique : 1750-1800. Mozart, La Flûte Enchantée, 1791.\nRomantique : 1800-1900. Saint-Saëns, 1874 et 1886.\nXXe siècle : 1900-2000. Danny Elfman, 1994. XXIe : depuis 2000.",
+        "tip": "1791 classique, 1874 romantique, 1994 XXe."
       },
       {
         "type": "qcm",
@@ -2873,10 +3837,10 @@ const MUSIQUE_STEPS_DATA = [
           "Le Romantique"
         ],
         "answer": 1,
-        "hint": "1600-1750, puis...",
-        "explanationRight": "Exact ! Baroque, puis Classique, puis Romantique.",
-        "explanationWrong": "Ordre : Moyen Âge, Renaissance, Baroque, Classique, Romantique, XXe, XXIe.",
-        "testTip": "Baroque → Classique."
+        "hint": "Après 1750.",
+        "explanationRight": "Exact ! Baroque, puis Classique.",
+        "explanationWrong": "Ordre : Renaissance, Baroque, Classique, Romantique.",
+        "testTip": "Après Baroque : Classique."
       },
       {
         "type": "qcm",
@@ -2888,9 +3852,9 @@ const MUSIQUE_STEPS_DATA = [
           "Romantique"
         ],
         "answer": 1,
-        "hint": "1791, avant 1800.",
-        "explanationRight": "Exact ! Mozart est un compositeur classique.",
-        "explanationWrong": "1791 est dans la période classique (1750-1800).",
+        "hint": "1750-1800.",
+        "explanationRight": "Exact ! 1791 : époque classique.",
+        "explanationWrong": "1791 est entre 1750 et 1800 : classique.",
         "testTip": "1791 = classique."
       },
       {
@@ -2917,65 +3881,80 @@ const MUSIQUE_STEPS_DATA = [
           }
         ],
         "hint": "XIXe contre fin XXe.",
-        "explanationRight": "Parfait ! Saint-Saëns romantique, Elfman au XXe siècle.",
-        "explanationWrong": "1874 = romantique ; 1994 = XXe.",
+        "explanationRight": "Parfait ! Saint-Saëns romantique, Elfman au XXe.",
+        "explanationWrong": "1874 = romantique, 1994 = XXe siècle.",
         "testTip": "Dates = époques."
       },
       {
         "type": "qcm",
         "natureId": "mu_epoques",
-        "prompt": "La première des 7 époques est...",
+        "prompt": "Saint-Saëns (1874, 1886) est un compositeur...",
         "options": [
-          "La Renaissance",
-          "Le Moyen Âge",
-          "Le Baroque"
+          "Classique",
+          "Romantique",
+          "Baroque"
         ],
         "answer": 1,
-        "hint": "La plus ancienne de la frise.",
-        "explanationRight": "Exact ! Moyen Âge, puis Renaissance.",
-        "explanationWrong": "La frise commence au Moyen Âge.",
-        "testTip": "Moyen Âge d'abord."
+        "hint": "1800-1900.",
+        "explanationRight": "Exact ! Époque romantique.",
+        "explanationWrong": "1874 et 1886 sont au XIXe : romantique.",
+        "testTip": "Saint-Saëns = romantique."
+      },
+      {
+        "type": "clickword",
+        "natureId": "mu_epoques",
+        "prompt": "Clique sur la dernière des 7 époques :",
+        "tokens": [
+          "XXIe siècle",
+          "Romantique",
+          "Renaissance"
+        ],
+        "correctIndex": 0,
+        "hint": "Depuis 2000.",
+        "explanationRight": "Bien vu ! Le XXIe siècle ferme la frise.",
+        "explanationWrong": "La frise se termine au XXIe siècle, depuis 2000.",
+        "testTip": "Dernière : XXIe."
       },
       {
         "type": "qcm",
         "natureId": "mu_epoques",
-        "prompt": "Combien d'époques l'évaluation demande-t-elle de connaître ?",
+        "prompt": "Le Romantique, selon la frise, va de...",
         "options": [
-          "5",
-          "6",
-          "7"
+          "1750 à 1800",
+          "1800 à 1900",
+          "1900 à 2000"
         ],
-        "answer": 2,
-        "hint": "De la plus ancienne à la plus récente.",
-        "explanationRight": "Exact ! Sept époques, dans l'ordre.",
-        "explanationWrong": "Sept : Moyen Âge à XXIe siècle.",
-        "testTip": "7 époques."
+        "answer": 1,
+        "hint": "Tout le XIXe.",
+        "explanationRight": "Exact ! Romantique : 1800-1900.",
+        "explanationWrong": "1750-1800 = Classique, 1900-2000 = XXe.",
+        "testTip": "Romantique 1800-1900."
       },
       {
         "type": "ardoise",
         "natureId": "mu_epoques",
-        "title": "Ardoise — Frise des époques",
-        "prompt": "Écris de mémoire les 7 époques dans l'ordre, avec les dates repères et une œuvre du cours pour Classique, Romantique et XXe.",
+        "title": "Ardoise — Frise complète",
+        "prompt": "Écris de mémoire les 7 époques dans l'ordre, avec les dates repères.",
         "checklist": [
-          "Moyen Âge, Renaissance, Baroque, Classique, Romantique, XXe, XXIe",
-          "476, 1453, 1600, 1750, 1800, 1900, 2000",
-          "Mozart 1791 ; Saint-Saëns 1874/1886 ; Elfman 1994"
+          "Moyen Âge, Renaissance, Baroque, Classique",
+          "Romantique, XXe siècle, XXIe siècle",
+          "476, 1453, 1600, 1750, 1800, 1900, 2000"
         ],
         "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
       }
     ]
   },
   {
-    "id": 3,
-    "title": "Œuvres et compositeurs écoutés",
-    "subtitle": "Danse Macabre, Carnaval des animaux, Flûte Enchantée",
+    "id": 5,
+    "title": "Saint-Saëns : Danse Macabre et Carnaval",
+    "subtitle": "Thèmes, timbres et familles d'instruments",
     "cards": [
       {
         "type": "memo",
-        "tag": "Mémo — Étape 3",
-        "title": "Trois œuvres, deux compositeurs, deux époques",
-        "body": "• CAMILLE SAINT-SAËNS (romantique) : Danse Macabre, voix et piano en 1872, grand orchestre en 1874. Le violon solo représente la mort (quinte diminuée dissonante) ; thème A des squelettes repris par bois, cordes frottées, percussions ; thème B, valse des fantômes aux cordes frottées.\n• SAINT-SAËNS : Le Carnaval des animaux, 1886, orchestre et piano. Écoutes : Volières (quel instrument joue l'oiseau, quelle famille ?) et Fossiles (thème et couplets, familles entendues).\n• WOLFGANG AMADEUS MOZART (classique) : La Flûte Enchantée, singspiel en deux actes créé à Vienne le 30 septembre 1791. Tamino, Pamina, Papageno l'oiseleur, Reine de la nuit, Sarastro ; air de la Reine de la nuit et duo Papageno-Papagena à l'acte II.",
-        "tip": "Questions certaines : compositeurs, époques, genre de La Flûte Enchantée."
+        "tag": "Mémo — Étape 5",
+        "title": "Deux œuvres romantiques",
+        "body": "Danse Macabre : voix et piano en 1872, grand orchestre en 1874. Violon solo = la mort, quinte diminuée la-mi bémol. Thèmes des squelettes et de la valse des fantômes.\nLe Carnaval des animaux, 1886 : Volières, Fossiles, familles d'instruments.",
+        "tip": "1872 puis 1874 pour Danse Macabre : le piège de date."
       },
       {
         "type": "qcm",
@@ -2983,46 +3962,14 @@ const MUSIQUE_STEPS_DATA = [
         "prompt": "Danse Macabre et Le Carnaval des animaux sont de...",
         "options": [
           "Mozart",
-          "Camille Saint-Saëns",
+          "Saint-Saëns",
           "Danny Elfman"
         ],
         "answer": 1,
-        "hint": "1874 et 1886.",
-        "explanationRight": "Exact ! Saint-Saëns, compositeur romantique.",
-        "explanationWrong": "Mozart = Flûte Enchantée ; Elfman = Halloween.",
-        "testTip": "Saint-Saëns x2."
-      },
-      {
-        "type": "qcm",
-        "natureId": "mu_opera",
-        "prompt": "Le genre de La Flûte Enchantée est...",
-        "options": [
-          "Un ballet",
-          "Un singspiel, opéra populaire allemand chanté et parlé",
-          "Une symphonie"
-        ],
-        "answer": 1,
-        "hint": "Scènes chantées et parlées.",
-        "explanationRight": "Exact ! Singspiel en deux actes, créé à Vienne en 1791.",
-        "explanationWrong": "C'est la réponse attendue : singspiel.",
-        "testTip": "Flûte = singspiel."
-      },
-      {
-        "type": "duel",
-        "natureId": "mu_oeuvres",
-        "word": "violon",
-        "sentenceA": "Dans Danse Macabre, le violon solo représente la mort, avec une quinte diminuée dissonante.",
-        "sentenceB": "Dans Volières du Carnaval des animaux, un instrument aigu joue le thème de l'oiseau.",
-        "prompt": "Dans quelle phrase le violon représente-t-il la mort ?",
-        "options": [
-          "Phrase A",
-          "Phrase B"
-        ],
-        "answer": 0,
-        "hint": "Intervalle dissonant, la et mi bémol.",
-        "explanationRight": "Exact ! Entrée du violon solo sur la quinte diminuée : la mort.",
-        "explanationWrong": "Volières concerne l'oiseau du Carnaval, pas la mort.",
-        "testTip": "Violon = mort."
+        "hint": "Romantique français.",
+        "explanationRight": "Exact ! Saint-Saëns, époque romantique.",
+        "explanationWrong": "Mozart : Flûte Enchantée. Elfman : Halloween. Ici Saint-Saëns.",
+        "testTip": "Saint-Saëns."
       },
       {
         "type": "qcm",
@@ -3034,149 +3981,224 @@ const MUSIQUE_STEPS_DATA = [
           "1886"
         ],
         "answer": 1,
-        "hint": "1872 était voix et piano.",
-        "explanationRight": "Exact ! 1872 voix et piano, 1874 grand orchestre, 1886 Carnaval.",
-        "explanationWrong": "Ne confonds pas les trois dates de Saint-Saëns.",
+        "hint": "Après voix et piano.",
+        "explanationRight": "Exact ! 1872 voix et piano, 1874 grand orchestre.",
+        "explanationWrong": "1872 est la première version, 1886 le Carnaval.",
         "testTip": "1874 = orchestre."
+      },
+      {
+        "type": "duel",
+        "natureId": "mu_oeuvres",
+        "word": "mort",
+        "sentenceA": "Le violon solo entre sur la quinte diminuée la-mi bémol, dissonante.",
+        "sentenceB": "Les bois reprennent joyeusement le thème des squelettes.",
+        "prompt": "Dans quelle phrase le violon représente-t-il la mort ?",
+        "options": [
+          "Phrase A",
+          "Phrase B"
+        ],
+        "answer": 0,
+        "hint": "Intervalle dissonant.",
+        "explanationRight": "Exact ! Violon solo et quinte diminuée : la mort.",
+        "explanationWrong": "La reprise aux bois est le thème des squelettes, pas la mort.",
+        "testTip": "Violon solo = mort."
       },
       {
         "type": "qcm",
         "natureId": "mu_oeuvres",
         "prompt": "Dans Danse Macabre, le thème des squelettes est repris par...",
         "options": [
-          "Uniquement le piano",
-          "Différentes familles de l'orchestre : bois, cordes frottées, percussions",
-          "Uniquement des voix"
+          "Bois, cordes frottées, percussions",
+          "Une voix seule",
+          "Le piano seul"
         ],
-        "answer": 1,
-        "hint": "Timbres différents, même thème.",
-        "explanationRight": "Exact ! Le même thème change de timbre selon les familles.",
-        "explanationWrong": "C'est le principe de l'écoute : reconnaître thème et timbres.",
-        "testTip": "Thème + timbres."
+        "answer": 0,
+        "hint": "Familles d'instruments.",
+        "explanationRight": "Exact ! Le thème passe d'une famille à l'autre.",
+        "explanationWrong": "Le thème circule entre bois, cordes frottées et percussions.",
+        "testTip": "Thème qui circule."
+      },
+      {
+        "type": "axes",
+        "natureId": "mu_ecoute",
+        "sentence": "Volières et Fossiles, dans Le Carnaval des animaux, 1886",
+        "prompt": "Analyse :",
+        "axes": [
+          {
+            "label": "Le Carnaval des animaux date de...",
+            "options": [
+              "1886",
+              "1791"
+            ],
+            "answer": 0
+          },
+          {
+            "label": "Son compositeur est...",
+            "options": [
+              "Saint-Saëns",
+              "Mozart"
+            ],
+            "answer": 0
+          }
+        ],
+        "hint": "Romantique, pas classique.",
+        "explanationRight": "Parfait ! Saint-Saëns, 1886, romantique.",
+        "explanationWrong": "1791 et Mozart, c'est La Flûte Enchantée.",
+        "testTip": "Carnaval = Saint-Saëns 1886."
+      },
+      {
+        "type": "qcm",
+        "natureId": "mu_ecoute",
+        "prompt": "La quinte diminuée la-mi bémol crée...",
+        "options": [
+          "Une tension dissonante",
+          "Un thème joyeux",
+          "Une tessiture aiguë"
+        ],
+        "answer": 0,
+        "hint": "Étrangeté, mort.",
+        "explanationRight": "Exact ! Intervalle dissonant, tension et étrangeté.",
+        "explanationWrong": "La quinte diminuée crée la tension de l'entrée de la mort.",
+        "testTip": "Dissonance = tension."
       },
       {
         "type": "ardoise",
         "natureId": "mu_oeuvres",
-        "title": "Ardoise — Œuvres et compositeurs",
-        "prompt": "Écris pour chaque œuvre : titre, compositeur, date, époque, et un élément musical précis.",
+        "title": "Ardoise — Saint-Saëns",
+        "prompt": "Écris de mémoire les deux œuvres, leurs dates et un élément de chacune.",
         "checklist": [
-          "Danse Macabre, Saint-Saëns, 1874, romantique, violon de la mort, quinte diminuée",
-          "Carnaval des animaux, Saint-Saëns, 1886, romantique, Volières et Fossiles",
-          "Flûte Enchantée, Mozart, 1791, classique, singspiel"
+          "Danse Macabre : 1872 voix et piano, 1874 orchestre",
+          "Violon solo = mort, quinte diminuée",
+          "Carnaval des animaux : 1886, Volières, Fossiles"
         ],
         "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
       }
     ]
   },
   {
-    "id": 4,
-    "title": "Voix, opéra et musique qui raconte",
-    "subtitle": "Tessitures, timbres de voix, problématique de la séance 1",
+    "id": 6,
+    "title": "Mozart, opéra et musique qui raconte",
+    "subtitle": "Singspiel, personnages, problématique",
     "cards": [
       {
         "type": "memo",
-        "tag": "Mémo — Étape 4",
-        "title": "Comment la musique peut-elle raconter une histoire ?",
-        "body": "• MUSIQUE À TEXTE : le chant et les paroles font comprendre l'histoire ; les timbres de voix des personnages renforcent le texte (Bienvenue à Halloween, Danny Elfman, 1994).\n• MUSIQUE INSTRUMENTALE : le compositeur crée des thèmes qui représentent les personnages ; caractère des mélodies répétées et timbres provoquent émotions et imaginaire (Danse Macabre : mort au violon, squelettes contre valse des fantômes).\n• VOIX : tessiture = étendue (soprano aiguë, ténor, baryton) ; timbre = couleur. Air de la Reine de la nuit : colère et vengeance, elle ordonne à Pamina de tuer Sarastro. Duo Papageno-Papagena : musique espiègle, bégaiement de joie.\n• Pratiquer : techniques vocales, tenir sa partie en collectif, situations vocales diversifiées.",
-        "tip": "Savoir répondre à la problématique en 6 à 10 lignes avec les œuvres de la séance : c'est l'exercice du cours."
-      },
-      {
-        "type": "qcm",
-        "natureId": "mu_ecoute",
-        "prompt": "Dans la musique instrumentale, sans paroles, l'histoire est racontée par...",
-        "options": [
-          "Les paroles",
-          "Les thèmes associés aux personnages et les timbres",
-          "Le livret"
-        ],
-        "answer": 1,
-        "hint": "Pas de texte : thèmes et timbres.",
-        "explanationRight": "Exact ! Thèmes répétés, timbres et émotions font naître l'imaginaire.",
-        "explanationWrong": "Sans paroles, ce sont thèmes et timbres qui racontent.",
-        "testTip": "Thèmes + timbres."
-      },
-      {
-        "type": "axes",
-        "natureId": "mu_voix",
-        "sentence": "La Reine de la nuit chante un air aigu et brillant ; Papageno chante dans une tessiture moyenne.",
-        "prompt": "Analyse :",
-        "axes": [
-          {
-            "label": "« Brillant » décrit la couleur du son, c'est-à-dire...",
-            "options": [
-              "Le timbre",
-              "L'intervalle"
-            ],
-            "answer": 0
-          },
-          {
-            "label": "La tessiture, c'est...",
-            "options": [
-              "L'étendue de la voix",
-              "La couleur du son"
-            ],
-            "answer": 0
-          }
-        ],
-        "hint": "Étendue contre couleur.",
-        "explanationRight": "Parfait ! Tessiture = étendue, timbre = couleur caractéristique.",
-        "explanationWrong": "Ne confonds pas tessiture et timbre.",
-        "testTip": "Tessiture ≠ timbre."
+        "tag": "Mémo — Étape 6",
+        "title": "Comment la musique raconte ?",
+        "body": "La Flûte Enchantée, Mozart, Vienne, 30 septembre 1791 : singspiel, opéra populaire allemand alternant chanté et parlé. Tamino, Pamina, Papageno, Reine de la nuit, Sarastro.\nMusique à texte : les paroles racontent (Elfman, 1994). Musique instrumentale : les thèmes représentent les personnages.",
+        "tip": "Singspiel : le genre demandé à l'évaluation."
       },
       {
         "type": "qcm",
         "natureId": "mu_opera",
-        "prompt": "Dans l'air de la Reine de la nuit (acte II), elle...",
+        "prompt": "Le genre de La Flûte Enchantée est...",
         "options": [
-          "Berce Pamina",
-          "Exprime sa vengeance et ordonne à Pamina de tuer Sarastro",
-          "Danse avec Papageno"
+          "Le singspiel",
+          "La symphonie",
+          "Le lied seul"
         ],
-        "answer": 1,
-        "hint": "Colère terrible, couteau donné à Pamina.",
-        "explanationRight": "Exact ! Elle menace même de renier sa fille si elle n'obéit pas.",
-        "explanationWrong": "C'est un air de colère et de vengeance.",
+        "answer": 0,
+        "hint": "Chanté et parlé.",
+        "explanationRight": "Exact ! Singspiel, opéra populaire allemand.",
+        "explanationWrong": "Chanté et parlé, en allemand : c'est un singspiel.",
+        "testTip": "Flûte = singspiel."
+      },
+      {
+        "type": "qcm",
+        "natureId": "mu_opera",
+        "prompt": "La Flûte Enchantée a été créée...",
+        "options": [
+          "À Vienne, en 1791",
+          "À Paris, en 1874",
+          "À Londres, en 1886"
+        ],
+        "answer": 0,
+        "hint": "30 septembre 1791.",
+        "explanationRight": "Exact ! Vienne, 30 septembre 1791, époque classique.",
+        "explanationWrong": "1874 et 1886 sont les dates de Saint-Saëns.",
+        "testTip": "Vienne 1791."
+      },
+      {
+        "type": "qcm",
+        "natureId": "mu_opera",
+        "prompt": "Dans l'air de la Reine de la nuit (acte II), elle exprime...",
+        "options": [
+          "La colère et la vengeance",
+          "La joie de Papageno",
+          "Le sommeil"
+        ],
+        "answer": 0,
+        "hint": "Air aigu et brillant.",
+        "explanationRight": "Exact ! Colère et vengeance, air célèbre.",
+        "explanationWrong": "La joie bégayante, c'est le duo Papageno-Papagena.",
         "testTip": "Reine de la nuit = vengeance."
       },
       {
         "type": "qcm",
-        "natureId": "mu_ecoute",
-        "prompt": "Bienvenue à Halloween (Danny Elfman) raconte par...",
+        "natureId": "mu_opera",
+        "prompt": "Papageno est...",
         "options": [
-          "Un thème instrumental seul",
-          "Le texte chanté et les timbres de voix des personnages",
-          "Un livret d'opéra"
+          "Un oiseleur, compagnon de Tamino",
+          "Le roi de la nuit",
+          "Un compositeur"
         ],
-        "answer": 1,
-        "hint": "Musique à texte, film de 1994.",
-        "explanationRight": "Exact ! Paroles et timbres de voix renforcent la compréhension.",
-        "explanationWrong": "C'est l'exemple de musique à texte de la séance.",
-        "testTip": "Texte + timbres de voix."
+        "answer": 0,
+        "hint": "Papagei = perroquet.",
+        "explanationRight": "Exact ! Oiseleur, il attrape les oiseaux pour la Reine.",
+        "explanationWrong": "Papageno accompagne Tamino, ce n'est ni roi ni compositeur.",
+        "testTip": "Papageno = oiseleur."
+      },
+      {
+        "type": "axes",
+        "natureId": "mu_ecoute",
+        "sentence": "Bienvenue à Halloween, Elfman, 1994 ; Danse Macabre, sans paroles",
+        "prompt": "Comment chaque musique raconte-t-elle ?",
+        "axes": [
+          {
+            "label": "Bienvenue à Halloween",
+            "options": [
+              "Par le texte chanté",
+              "Par les thèmes instrumentaux"
+            ],
+            "answer": 0
+          },
+          {
+            "label": "Danse Macabre",
+            "options": [
+              "Par le texte chanté",
+              "Par les thèmes instrumentaux"
+            ],
+            "answer": 1
+          }
+        ],
+        "hint": "Paroles contre thèmes.",
+        "explanationRight": "Parfait ! Texte chanté chez Elfman, thèmes chez Saint-Saëns.",
+        "explanationWrong": "Halloween raconte par les paroles, Danse Macabre par les thèmes.",
+        "testTip": "Texte / thèmes."
       },
       {
         "type": "qcm",
-        "natureId": "mu_opera",
-        "prompt": "Le duo Papageno-Papagena se caractérise par...",
+        "natureId": "mu_ecoute",
+        "prompt": "Dans la musique instrumentale, l'histoire est racontée par...",
         "options": [
-          "Une musique espiègle, les oiseleurs bégaient de joie",
-          "Un intervalle dissonant de mort",
-          "Un chœur de squelettes"
+          "Les thèmes associés aux personnages",
+          "Les paroles du livret",
+          "Le titre seulement"
         ],
         "answer": 0,
-        "hint": "Acte II, joie des oiseleurs.",
-        "explanationRight": "Exact ! Mozart fait bégayer de joie les deux oiseleurs.",
-        "explanationWrong": "Squelettes et mort relèvent de Danse Macabre.",
-        "testTip": "Duo = joie espiègle."
+        "hint": "Squelettes, fantômes...",
+        "explanationRight": "Exact ! Thèmes répétés et transformés, timbres des familles.",
+        "explanationWrong": "Sans paroles, ce sont les thèmes qui représentent les personnages.",
+        "testTip": "Thèmes = personnages."
       },
       {
         "type": "ardoise",
         "natureId": "mu_ecoute",
         "title": "Ardoise — Problématique",
-        "prompt": "Écris en 6 à 10 lignes, de mémoire : comment la musique peut-elle raconter une histoire ? Justifie avec Danse Macabre et Bienvenue à Halloween.",
+        "prompt": "Écris de mémoire comment la musique raconte, avec les deux exemples du cours.",
         "checklist": [
-          "Texte chanté : paroles et timbres de voix (Elfman)",
-          "Instrumental : thèmes-personnages, timbres, émotions (Saint-Saëns)",
-          "Violon de la mort, quinte diminuée, squelettes contre valse des fantômes"
+          "À texte : paroles et timbres de voix, Elfman 1994",
+          "Instrumentale : thèmes de personnages, Saint-Saëns",
+          "Flûte Enchantée : singspiel, Vienne, 1791"
         ],
         "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
       }
