@@ -58,6 +58,11 @@ import {
 // essentiels pour l'évaluation du 15 décembre 2026 (Hida /10, AP /15, Musique /15).
 // Contenu fidèle aux cours ISFEC Bretagne et aux Digipads d'arts plastiques.
 // ============================================================================
+// ArtiMaître — Données arts (arts plastiques, histoire des arts, musique)
+// Mêmes schémas que GrammaMaître/LexiMaître. Parcours courts (~20 min),
+// essentiels pour l'évaluation du 15 décembre 2026 (Hida /10, AP /15, Musique /15).
+// Contenu fidèle aux cours ISFEC Bretagne et aux Digipads d'arts plastiques.
+// ============================================================================
 
 const NATURES_SHEETS = [
   {
@@ -372,6 +377,8 @@ const STEPS_DATA = [
         "type": "qcm",
         "natureId": "ap_notions",
         "prompt": "Dans La Forêt d'Eva Jospin, « carton et bois » désigne les matériaux utilisés : de quelle notion relève ce choix ?",
+        "image": "eva-jospin.jpg",
+        "imageAlt": "La Forêt d'Eva Jospin, carton et bois",
         "options": [
           "La matière",
           "Le corps",
@@ -547,6 +554,8 @@ const STEPS_DATA = [
         "type": "qcm",
         "natureId": "ap_carnet",
         "prompt": "Laura Soto est citée dans le cours pour...",
+        "image": "laura-soto.jpg",
+        "imageAlt": "Carnet de matières de Laura Soto",
         "options": [
           "Spiral Jetty",
           "Son Carnet de matières",
@@ -649,6 +658,8 @@ const STEPS_DATA = [
         "type": "qcm",
         "natureId": "ap_landart",
         "prompt": "Spiral Jetty (1970) est une œuvre de...",
+        "image": "smithson.jpg",
+        "imageAlt": "Spiral Jetty de Robert Smithson",
         "options": [
           "Andy Goldsworthy",
           "Robert Smithson",
@@ -665,6 +676,8 @@ const STEPS_DATA = [
         "natureId": "ap_legende",
         "sentence": "Eva Jospin, La Forêt, 2012, carton et bois, 250 x 360 cm, Musée de la chasse et de la nature, Paris",
         "prompt": "Analyse cette légende :",
+        "image": "eva-jospin.jpg",
+        "imageAlt": "La Forêt d'Eva Jospin",
         "axes": [
           {
             "label": "« Carton et bois » indique...",
@@ -707,6 +720,8 @@ const STEPS_DATA = [
         "type": "qcm",
         "natureId": "ap_legende",
         "prompt": "La chasse de nuit de Paolo Uccello est réalisée...",
+        "image": "uccello.jpg",
+        "imageAlt": "La chasse de nuit de Paolo Uccello",
         "options": [
           "En carton et bois, en 2012",
           "En tempera sur bois, vers 1470",
@@ -859,6 +874,8 @@ const EXAM_BANK_L2 = [
     "sentence": "Dans le module « Explorer et expérimenter », le Carnet de matières est l'œuvre de...",
     "target": "matières",
     "prompt": "Qui est l'artiste du Carnet de matières ?",
+    "image": "laura-soto.jpg",
+    "imageAlt": "Carnet de matières de Laura Soto",
     "options": [
       "Smithson",
       "Laura Soto",
@@ -876,6 +893,8 @@ const EXAM_BANK_L2 = [
     "sentence": "Feuilles de platane disposées autour des racines, œuvre éphémère.",
     "target": "éphémère",
     "prompt": "Des feuilles disposées autour de racines, œuvre éphémère : de quelle pratique s'agit-il ?",
+    "image": "goldsworthy.jpg",
+    "imageAlt": "Feuilles de platane d'Andy Goldsworthy autour de racines",
     "options": [
       "Peinture de paysage",
       "Land Art",
@@ -893,6 +912,8 @@ const EXAM_BANK_L2 = [
     "sentence": "Spiral Jetty, 1970, Utah.",
     "target": "Spiral Jetty",
     "prompt": "Qui est l'artiste de Spiral Jetty ?",
+    "image": "smithson.jpg",
+    "imageAlt": "Spiral Jetty",
     "options": [
       "Goldsworthy",
       "Smithson",
@@ -910,6 +931,8 @@ const EXAM_BANK_L2 = [
     "sentence": "Paolo Uccello, La chasse de nuit, vers 1470, tempera sur bois, 65 x 165 cm, Oxford.",
     "target": "tempera sur bois",
     "prompt": "Dans cette légende, « tempera sur bois » correspond à quelle rubrique ?",
+    "image": "uccello.jpg",
+    "imageAlt": "La chasse de nuit de Paolo Uccello",
     "options": [
       "Dimensions",
       "Critères techniques",
@@ -1083,6 +1106,8 @@ const EXAM_BANK_L2_S2 = [
     "sentence": "Andy Goldsworthy, feuilles de platane, 2013, Hampshire.",
     "target": "feuilles de platane",
     "prompt": "Les feuilles de platane de Goldsworthy relèvent de quelle pratique ?",
+    "image": "goldsworthy.jpg",
+    "imageAlt": "Feuilles de platane d'Andy Goldsworthy",
     "options": [
       "Spiral Jetty",
       "Land Art",
@@ -1117,6 +1142,8 @@ const EXAM_BANK_L2_S2 = [
     "sentence": "Eva Jospin, La Forêt, 2012. Le lieu de conservation est...",
     "target": "La Forêt",
     "prompt": "Où La Forêt d'Eva Jospin est-elle conservée ?",
+    "image": "eva-jospin.jpg",
+    "imageAlt": "La Forêt d'Eva Jospin",
     "options": [
       "Ashmolean Museum, Oxford",
       "Musée de la chasse et de la nature, Paris",
@@ -1488,6 +1515,8 @@ const PHRASES_STEPS_DATA = [
         "type": "qcm",
         "natureId": "hida_periodes",
         "prompt": "La grotte Chauvet (36 000 ans BP) relève de la période...",
+        "image": "chauvet.jpg",
+        "imageAlt": "Peintures de la grotte Chauvet",
         "options": [
           "Moyen Âge",
           "Préhistoire",
@@ -1603,6 +1632,8 @@ const PHRASES_STEPS_DATA = [
         "type": "qcm",
         "natureId": "hida_courants",
         "prompt": "Le sfumato est une technique associée à...",
+        "image": "joconde.jpg",
+        "imageAlt": "La Joconde de Léonard de Vinci",
         "options": [
           "Pollock",
           "Léonard de Vinci",
@@ -1621,6 +1652,8 @@ const PHRASES_STEPS_DATA = [
         "sentenceA": "Composition équilibrée, dessin juste, sujets moraux : Poussin, Les Bergers d'Arcadie.",
         "sentenceB": "Formes exubérantes qui s'écartent de la rigueur de la Renaissance.",
         "prompt": "Dans quelle phrase reconnaît-on le CLASSICISME ?",
+        "image": "poussin.jpg",
+        "imageAlt": "Les Bergers d'Arcadie de Poussin",
         "options": [
           "Phrase A",
           "Phrase B"
@@ -1635,6 +1668,8 @@ const PHRASES_STEPS_DATA = [
         "type": "qcm",
         "natureId": "hida_courants",
         "prompt": "La Liberté guidant le peuple de Delacroix (1830) est une...",
+        "image": "delacroix-liberte.jpg",
+        "imageAlt": "La Liberté guidant le peuple de Delacroix",
         "options": [
           "Nature morte",
           "Allégorie",
@@ -1650,6 +1685,8 @@ const PHRASES_STEPS_DATA = [
         "type": "qcm",
         "natureId": "hida_courants",
         "prompt": "Dans le cours, Le Radeau de la Méduse (1818-1819) de Géricault est présenté comme une œuvre pionnière du...",
+        "image": "radeau-meduse.jpg",
+        "imageAlt": "Le Radeau de la Méduse de Géricault",
         "options": [
           "Classicisme",
           "Romantisme",
@@ -1691,6 +1728,8 @@ const PHRASES_STEPS_DATA = [
         "type": "qcm",
         "natureId": "hida_oeuvres",
         "prompt": "La Gerbe et L'Escargot (1953) sont des œuvres de...",
+        "image": "matisse.jpg",
+        "imageAlt": "La Gerbe de Matisse, papiers découpés",
         "options": [
           "Monet",
           "Matisse",
@@ -1706,6 +1745,8 @@ const PHRASES_STEPS_DATA = [
         "type": "qcm",
         "natureId": "hida_oeuvres",
         "prompt": "Le dripping et le all-over caractérisent...",
+        "image": "pollock.jpg",
+        "imageAlt": "Peinture de Jackson Pollock en dripping",
         "options": [
           "Poussin",
           "Jackson Pollock",
@@ -1722,6 +1763,8 @@ const PHRASES_STEPS_DATA = [
         "natureId": "hida_oeuvres",
         "sentence": "Warhol, Marilyn, 1967 ; Vinci, La Joconde, 1503-1506",
         "prompt": "Analyse les deux œuvres :",
+        "image": "warhol.jpg",
+        "imageAlt": "Marilyn de Warhol en sérigraphie",
         "axes": [
           {
             "label": "Marilyn, 1967 : technique",
@@ -1749,6 +1792,8 @@ const PHRASES_STEPS_DATA = [
         "type": "qcm",
         "natureId": "hida_oeuvres",
         "prompt": "Les portraits du Fayoum sont peints...",
+        "image": "fayoum.jpg",
+        "imageAlt": "Portrait du Fayoum",
         "options": [
           "En huile sur toile monumentale",
           "À l'encaustique, grandeur nature",
@@ -1764,6 +1809,8 @@ const PHRASES_STEPS_DATA = [
         "type": "clickword",
         "natureId": "hida_oeuvres",
         "prompt": "Clique sur l'œuvre du Moyen Âge :",
+        "image": "vezelay.jpg",
+        "imageAlt": "Tympan de la basilique de Vézelay",
         "tokens": [
           "La Joconde",
           "Tympan de Vézelay",
@@ -1946,6 +1993,8 @@ const PHRASES_EXAM_BANK_L2 = [
     "sentence": "Ordre, raison, quête de perfection, Louis XIV : c'est...",
     "target": "Louis XIV",
     "prompt": "Ordre, raison, perfection sous Louis XIV : quel courant ?",
+    "image": "poussin.jpg",
+    "imageAlt": "Les Bergers d'Arcadie de Poussin",
     "options": [
       "Le baroque",
       "Le classicisme",
@@ -1980,6 +2029,8 @@ const PHRASES_EXAM_BANK_L2 = [
     "sentence": "La Joconde, 1503-1506, est l'œuvre de...",
     "target": "La Joconde",
     "prompt": "Qui a peint La Joconde ?",
+    "image": "joconde.jpg",
+    "imageAlt": "La Joconde",
     "options": [
       "Poussin",
       "Léonard de Vinci",
@@ -1997,6 +2048,8 @@ const PHRASES_EXAM_BANK_L2 = [
     "sentence": "Les Bergers d'Arcadie, 1637-1638, sont de...",
     "target": "Bergers d'Arcadie",
     "prompt": "Qui a peint Les Bergers d'Arcadie ?",
+    "image": "poussin.jpg",
+    "imageAlt": "Les Bergers d'Arcadie",
     "options": [
       "Nicolas Poussin",
       "Monet",
@@ -2014,6 +2067,8 @@ const PHRASES_EXAM_BANK_L2 = [
     "sentence": "Le sfumato relève du vocabulaire de...",
     "target": "sfumato",
     "prompt": "Le sfumato relève du vocabulaire de quelle période ?",
+    "image": "joconde.jpg",
+    "imageAlt": "La Joconde, exemple de sfumato",
     "options": [
       "La Renaissance",
       "Le Land Art",
@@ -2082,6 +2137,8 @@ const PHRASES_EXAM_BANK_L2 = [
     "sentence": "Marilyn, 1967, sérigraphie, est une œuvre de...",
     "target": "Marilyn",
     "prompt": "Qui est l'artiste de Marilyn en sérigraphie ?",
+    "image": "warhol.jpg",
+    "imageAlt": "Marilyn en sérigraphie",
     "options": [
       "Matisse",
       "Andy Warhol",
@@ -2116,6 +2173,8 @@ const PHRASES_EXAM_BANK_L2 = [
     "sentence": "Dripping et all-over relèvent du vocabulaire du...",
     "target": "Dripping",
     "prompt": "Dripping et all-over relèvent du vocabulaire de quel siècle ?",
+    "image": "pollock.jpg",
+    "imageAlt": "Peinture en dripping de Pollock",
     "options": [
       "XIXe siècle",
       "XXe siècle",
@@ -2150,6 +2209,8 @@ const PHRASES_EXAM_BANK_L2 = [
     "sentence": "Lascaux, scène du puits, 22 000 BP, relève de...",
     "target": "Lascaux",
     "prompt": "Lascaux relève de quelle période ?",
+    "image": "lascaux.jpg",
+    "imageAlt": "Peinture de la grotte de Lascaux",
     "options": [
       "L'Antiquité gallo-romaine",
       "La Préhistoire",
@@ -2238,6 +2299,8 @@ const PHRASES_EXAM_BANK_L2_S2 = [
     "sentence": "La gare Saint-Lazare, 1877, est une œuvre de...",
     "target": "gare Saint-Lazare",
     "prompt": "Qui a peint La gare Saint-Lazare ?",
+    "image": "monet-gare.jpg",
+    "imageAlt": "La gare Saint-Lazare de Monet",
     "options": [
       "Delacroix",
       "Claude Monet",
@@ -2385,8 +2448,47 @@ const PHRASES_EXAM_BANK_L2_S2 = [
     "expRight": "Non exhaustive : liberté de choix.",
     "expWrong": "Non exhaustive.",
     "testTip": "Repères."
+  },
+  {
+    "natureId": "hida_oeuvres",
+    "sentence": "Voyageur contemplant une mer de nuages, 1817-1818.",
+    "target": "Voyageur",
+    "prompt": "Qui a peint ce Voyageur contemplant une mer de nuages ?",
+    "image": "friedrich.jpg",
+    "imageAlt": "Voyageur contemplant une mer de nuages de Friedrich",
+    "options": [
+      "Delacroix",
+      "Friedrich",
+      "Géricault",
+      "Monet"
+    ],
+    "answer": 1,
+    "hint": "Romantisme allemand, sublime.",
+    "expRight": "Caspar David Friedrich, 1817-1818.",
+    "expWrong": "Friedrich.",
+    "testTip": "Friedrich = mer de nuages."
+  },
+  {
+    "natureId": "hida_oeuvres",
+    "sentence": "Les Nymphéas, 1917.",
+    "target": "Nymphéas",
+    "prompt": "Qui a peint Les Nymphéas ?",
+    "image": "monet-nympheas.jpg",
+    "imageAlt": "Les Nymphéas de Monet",
+    "options": [
+      "Matisse",
+      "Pollock",
+      "Monet",
+      "Warhol"
+    ],
+    "answer": 2,
+    "hint": "Impressionnisme, lumière sur l'eau.",
+    "expRight": "Claude Monet, Les Nymphéas, 1917.",
+    "expWrong": "Monet.",
+    "testTip": "Nymphéas = Monet."
   }
 ];
+
 
 const MUSIQUE_SHEETS = [
   {
@@ -3619,6 +3721,20 @@ function shuffleCard(card) {
     return { ...card, options: order.map((i) => card.options[i]), correctIndex: order.indexOf(card.correctIndex) };
   }
   return card;
+}
+
+function QuestionImage({ image, imageAlt }) {
+  if (!image) return null;
+  return (
+    <div className="flex justify-center">
+      <img
+        src={`${import.meta.env.BASE_URL}images/${image}`}
+        alt={imageAlt || ''}
+        loading="lazy"
+        className="max-w-full max-h-72 sm:max-h-80 w-auto rounded-2xl border border-[#E7E5E0] object-contain"
+      />
+    </div>
+  );
 }
 
 function renderHighlighted(sentence, target) {
@@ -5668,6 +5784,7 @@ function StepPlayer({ step, totalSteps, onClose, onComplete, onRecordResult, onC
               )}
 
               <div className="bg-white rounded-3xl border border-[#E7E5E0] p-5 sm:p-8 space-y-5 shadow-xs">
+                <QuestionImage image={card.image} imageAlt={card.imageAlt} />
                 <div className="text-xl sm:text-2xl font-medium text-[#1C1917] text-center py-2 leading-relaxed">
                   {card.sentence}
                 </div>
@@ -5775,6 +5892,7 @@ function StepPlayer({ step, totalSteps, onClose, onComplete, onRecordResult, onC
               )}
 
               <div className="bg-white rounded-3xl border border-[#E7E5E0] p-5 sm:p-8 space-y-5 sm:space-y-6 shadow-xs">
+                <QuestionImage image={card.image} imageAlt={card.imageAlt} />
                 {card.type === 'duel' && (
                   <div className="space-y-3">
                     <div className="text-xs font-semibold uppercase tracking-wider text-indigo-600 text-center">
@@ -6521,6 +6639,7 @@ function ExamPlayer({
                   </span>
                 </div>
               )}
+              <QuestionImage image={q.image} imageAlt={q.imageAlt} />
               <div className="text-xl sm:text-2xl font-medium text-[#1C1917] text-center py-3 leading-relaxed">
                 {renderHighlighted(q.sentence, q.target)}
               </div>
