@@ -53,6 +53,11 @@ import {
 // essentiels pour l'évaluation du 15 décembre 2026 (Hida /10, AP /15, Musique /15).
 // Contenu fidèle aux cours ISFEC Bretagne et aux Digipads d'arts plastiques.
 // ============================================================================
+// ArtiMaître — Données arts (arts plastiques, histoire des arts, musique)
+// Mêmes schémas que GrammaMaître/LexiMaître. Parcours courts (~20 min),
+// essentiels pour l'évaluation du 15 décembre 2026 (Hida /10, AP /15, Musique /15).
+// Contenu fidèle aux cours ISFEC Bretagne et aux Digipads d'arts plastiques.
+// ============================================================================
 
 const NATURES_SHEETS = [
   {
@@ -734,6 +739,7 @@ const EXAM_BANK_L2 = [
     "natureId": "ap_notions",
     "sentence": "Une forêt en carton découpé et assemblé, 250 x 360 cm.",
     "target": "carton découpé",
+    "prompt": "Le carton découpé et assemblé relève de quelle notion fondamentale ?",
     "options": [
       "Notion de couleur",
       "Notion de matière",
@@ -750,6 +756,7 @@ const EXAM_BANK_L2 = [
     "natureId": "ap_notions",
     "sentence": "Nuances de verts et de marrons qui se superposent.",
     "target": "Nuances",
+    "prompt": "Ces nuances de verts et de marrons relèvent de quelle notion ?",
     "options": [
       "Forme",
       "Couleur",
@@ -766,6 +773,7 @@ const EXAM_BANK_L2 = [
     "natureId": "ap_demarche",
     "sentence": "Elle dessine d'abord des croquis schématiques de son intention.",
     "target": "croquis schématiques",
+    "prompt": "Dessiner des croquis schématiques de son intention correspond à quelle phase de la démarche ?",
     "options": [
       "Fabrication",
       "Projection",
@@ -782,6 +790,7 @@ const EXAM_BANK_L2 = [
     "natureId": "ap_demarche",
     "sentence": "Il s'éloigne, observe et analyse ce qui est en train de se faire.",
     "target": "observe et analyse",
+    "prompt": "S'éloigner pour observer et analyser son travail en cours correspond à quelle phase ?",
     "options": [
       "Projection",
       "Fabrication",
@@ -798,6 +807,7 @@ const EXAM_BANK_L2 = [
     "natureId": "ap_cycles",
     "sentence": "En maternelle, peindre avec les mains sur de grands supports, sans maîtrise technique visée.",
     "target": "maternelle",
+    "prompt": "Peindre avec les mains en maternelle, sans maîtrise technique visée, relève de quel cycle ?",
     "options": [
       "Cycle 1",
       "Cycle 2",
@@ -814,6 +824,7 @@ const EXAM_BANK_L2 = [
     "natureId": "ap_cycles",
     "sentence": "Premiers choix plastiques intentionnels, verbalisation centrale.",
     "target": "verbalisation centrale",
+    "prompt": "Premiers choix intentionnels et verbalisation centrale : de quel cycle s'agit-il ?",
     "options": [
       "Cycle 1",
       "Cycle 2",
@@ -830,6 +841,7 @@ const EXAM_BANK_L2 = [
     "natureId": "ap_carnet",
     "sentence": "Allers-retours constants entre le paysage et la page du carnet.",
     "target": "Allers-retours",
+    "prompt": "Ces allers-retours entre paysage et page relèvent de quel type de dessin ?",
     "options": [
       "Dessin d'imagination",
       "Dessin d'observation",
@@ -846,6 +858,7 @@ const EXAM_BANK_L2 = [
     "natureId": "ap_carnet",
     "sentence": "Dans le module « Explorer et expérimenter », le Carnet de matières est l'œuvre de...",
     "target": "matières",
+    "prompt": "Qui est l'artiste du Carnet de matières ?",
     "options": [
       "Smithson",
       "Laura Soto",
@@ -862,6 +875,7 @@ const EXAM_BANK_L2 = [
     "natureId": "ap_landart",
     "sentence": "Feuilles de platane disposées autour des racines, œuvre éphémère.",
     "target": "éphémère",
+    "prompt": "Des feuilles disposées autour de racines, œuvre éphémère : de quelle pratique s'agit-il ?",
     "options": [
       "Peinture de paysage",
       "Land Art",
@@ -878,6 +892,7 @@ const EXAM_BANK_L2 = [
     "natureId": "ap_landart",
     "sentence": "Spiral Jetty, 1970, Utah.",
     "target": "Spiral Jetty",
+    "prompt": "Qui est l'artiste de Spiral Jetty ?",
     "options": [
       "Goldsworthy",
       "Smithson",
@@ -894,6 +909,7 @@ const EXAM_BANK_L2 = [
     "natureId": "ap_legende",
     "sentence": "Paolo Uccello, La chasse de nuit, vers 1470, tempera sur bois, 65 x 165 cm, Oxford.",
     "target": "tempera sur bois",
+    "prompt": "Dans cette légende, « tempera sur bois » correspond à quelle rubrique ?",
     "options": [
       "Dimensions",
       "Critères techniques",
@@ -910,6 +926,7 @@ const EXAM_BANK_L2 = [
     "natureId": "ap_legende",
     "sentence": "Le cartel est...",
     "target": "cartel",
+    "prompt": "Qu'est-ce qu'un cartel ?",
     "options": [
       "Le texte de la légende",
       "L'objet matériel qui porte la légende",
@@ -926,6 +943,7 @@ const EXAM_BANK_L2 = [
     "natureId": "ap_notions",
     "sentence": "Plastikos signifie...",
     "target": "Plastikos",
+    "prompt": "Que signifie plastikos ?",
     "options": [
       "Peinture",
       "Art de modeler",
@@ -942,6 +960,7 @@ const EXAM_BANK_L2 = [
     "natureId": "ap_demarche",
     "sentence": "Faire, parler, ouvrir sont...",
     "target": "Faire, parler, ouvrir",
+    "prompt": "Faire, parler, ouvrir : que sont ces trois verbes dans le cours ?",
     "options": [
       "Les phases de création",
       "Les axes de transmission",
@@ -958,6 +977,7 @@ const EXAM_BANK_L2 = [
     "natureId": "ap_cycles",
     "sentence": "Approfondissement de la pratique et de la réflexion, rencontre avec les œuvres.",
     "target": "rencontre avec les œuvres",
+    "prompt": "Approfondissement et rencontre avec les œuvres : de quel cycle s'agit-il ?",
     "options": [
       "Cycle 1",
       "Cycle 2",
@@ -974,6 +994,7 @@ const EXAM_BANK_L2 = [
     "natureId": "ap_landart",
     "sentence": "Passer du bi-dimensionnel au tri-dimensionnel, c'est...",
     "target": "tri-dimensionnel",
+    "prompt": "Passer du bi-dimensionnel au tri-dimensionnel, c'est passer à quoi ?",
     "options": [
       "Dessiner",
       "Passer au volume",
@@ -993,6 +1014,7 @@ const EXAM_BANK_L2_S2 = [
     "natureId": "ap_notions",
     "sentence": "Ligne, aplat, contour, cadre relèvent de la notion de...",
     "target": "contour",
+    "prompt": "Ligne, aplat, contour, cadre relèvent de quelle notion ?",
     "options": [
       "Couleur",
       "Forme",
@@ -1009,6 +1031,7 @@ const EXAM_BANK_L2_S2 = [
     "natureId": "ap_demarche",
     "sentence": "Après le recul, elle change de direction et affine son travail.",
     "target": "change de direction",
+    "prompt": "Changer de direction après le recul correspond à quelle phase ?",
     "options": [
       "Projection",
       "Phase évolutive",
@@ -1025,6 +1048,7 @@ const EXAM_BANK_L2_S2 = [
     "natureId": "ap_carnet",
     "sentence": "Forêt idéalisée, arbres bien rangés, formes fermées et nettes, sans modèle.",
     "target": "sans modèle",
+    "prompt": "Une forêt idéalisée dessinée sans modèle relève de quel type de dessin ?",
     "options": [
       "Dessin d'observation",
       "Dessin d'imagination",
@@ -1041,6 +1065,7 @@ const EXAM_BANK_L2_S2 = [
     "natureId": "ap_carnet",
     "sentence": "Delacroix, carnet de voyage en Afrique du Nord, 1832.",
     "target": "carnet de voyage",
+    "prompt": "Le carnet de voyage de Delacroix illustre quelle pratique ?",
     "options": [
       "Land Art",
       "Observer et dessiner",
@@ -1057,6 +1082,7 @@ const EXAM_BANK_L2_S2 = [
     "natureId": "ap_landart",
     "sentence": "Andy Goldsworthy, feuilles de platane, 2013, Hampshire.",
     "target": "feuilles de platane",
+    "prompt": "Les feuilles de platane de Goldsworthy relèvent de quelle pratique ?",
     "options": [
       "Spiral Jetty",
       "Land Art",
@@ -1073,6 +1099,7 @@ const EXAM_BANK_L2_S2 = [
     "natureId": "ap_legende",
     "sentence": "Dans une légende, après l'artiste vient...",
     "target": "légende",
+    "prompt": "Dans une légende d'œuvre, qu'est-ce qui vient juste après le nom de l'artiste ?",
     "options": [
       "Les dimensions",
       "Le titre en italique",
@@ -1089,6 +1116,7 @@ const EXAM_BANK_L2_S2 = [
     "natureId": "ap_legende",
     "sentence": "Eva Jospin, La Forêt, 2012. Le lieu de conservation est...",
     "target": "La Forêt",
+    "prompt": "Où La Forêt d'Eva Jospin est-elle conservée ?",
     "options": [
       "Ashmolean Museum, Oxford",
       "Musée de la chasse et de la nature, Paris",
@@ -1105,6 +1133,7 @@ const EXAM_BANK_L2_S2 = [
     "natureId": "ap_notions",
     "sentence": "Le thème du semestre est...",
     "target": "thème",
+    "prompt": "Quel est le thème du semestre en arts plastiques ?",
     "options": [
       "La ville",
       "L'art et la nature : la forêt",
@@ -1121,6 +1150,7 @@ const EXAM_BANK_L2_S2 = [
     "natureId": "ap_cycles",
     "sentence": "Modeler une matière malléable sans consigne de résultat, en maternelle.",
     "target": "sans consigne de résultat",
+    "prompt": "Modeler sans consigne de résultat en maternelle relève de quel cycle ?",
     "options": [
       "Cycle 3",
       "Cycle 1",
@@ -1137,6 +1167,7 @@ const EXAM_BANK_L2_S2 = [
     "natureId": "ap_demarche",
     "sentence": "Projection → Création → Ajustement → Restitution : c'est...",
     "target": "Restitution",
+    "prompt": "Projection, création, ajustement, restitution : qu'est-ce que cette suite décrit ?",
     "options": [
       "Les 9 notions",
       "La logique de projet artistique",
@@ -1153,6 +1184,7 @@ const EXAM_BANK_L2_S2 = [
     "natureId": "ap_carnet",
     "sentence": "Empreinte négative, forme évidée, empreinte positive : on explore...",
     "target": "empreinte",
+    "prompt": "Empreintes négative et positive : qu'explore-t-on ici ?",
     "options": [
       "Les formes",
       "Les époques",
@@ -1169,6 +1201,7 @@ const EXAM_BANK_L2_S2 = [
     "natureId": "ap_notions",
     "sentence": "Installation et performance sont des pratiques qui...",
     "target": "Installation",
+    "prompt": "Installation et performance : qu'ont ces pratiques en commun ?",
     "options": [
       "Restent sur papier",
       "Occupent un espace ou se déroulent en public",
@@ -1878,6 +1911,7 @@ const PHRASES_EXAM_BANK_L2 = [
     "natureId": "hida_domaines",
     "sentence": "Architecture et jardins relèvent des arts...",
     "target": "Architecture",
+    "prompt": "Architecture et jardins relèvent de quel domaine artistique ?",
     "options": [
       "Du son",
       "De l'espace",
@@ -1894,6 +1928,7 @@ const PHRASES_EXAM_BANK_L2 = [
     "natureId": "hida_periodes",
     "sentence": "Moyen Âge : quelles dates dans le cours ?",
     "target": "Moyen Âge",
+    "prompt": "Quelles sont les dates du Moyen Âge dans le cours ?",
     "options": [
       "1492-1789",
       "476-1492",
@@ -1910,6 +1945,7 @@ const PHRASES_EXAM_BANK_L2 = [
     "natureId": "hida_courants",
     "sentence": "Ordre, raison, quête de perfection, Louis XIV : c'est...",
     "target": "Louis XIV",
+    "prompt": "Ordre, raison, perfection sous Louis XIV : quel courant ?",
     "options": [
       "Le baroque",
       "Le classicisme",
@@ -1926,6 +1962,7 @@ const PHRASES_EXAM_BANK_L2 = [
     "natureId": "hida_courants",
     "sentence": "Figures allongées, compositions désordonnées, El Greco, dès 1520 : c'est...",
     "target": "El Greco",
+    "prompt": "Figures allongées et compositions désordonnées chez El Greco : quel courant ?",
     "options": [
       "Le maniérisme",
       "Le néo-classicisme",
@@ -1942,6 +1979,7 @@ const PHRASES_EXAM_BANK_L2 = [
     "natureId": "hida_oeuvres",
     "sentence": "La Joconde, 1503-1506, est l'œuvre de...",
     "target": "La Joconde",
+    "prompt": "Qui a peint La Joconde ?",
     "options": [
       "Poussin",
       "Léonard de Vinci",
@@ -1958,6 +1996,7 @@ const PHRASES_EXAM_BANK_L2 = [
     "natureId": "hida_oeuvres",
     "sentence": "Les Bergers d'Arcadie, 1637-1638, sont de...",
     "target": "Bergers d'Arcadie",
+    "prompt": "Qui a peint Les Bergers d'Arcadie ?",
     "options": [
       "Nicolas Poussin",
       "Monet",
@@ -1974,6 +2013,7 @@ const PHRASES_EXAM_BANK_L2 = [
     "natureId": "hida_vocabulaire",
     "sentence": "Le sfumato relève du vocabulaire de...",
     "target": "sfumato",
+    "prompt": "Le sfumato relève du vocabulaire de quelle période ?",
     "options": [
       "La Renaissance",
       "Le Land Art",
@@ -1990,6 +2030,7 @@ const PHRASES_EXAM_BANK_L2 = [
     "natureId": "hida_rencontre",
     "sentence": "Décrire les médias, la composition, la matière et la lumière, c'est la description...",
     "target": "composition",
+    "prompt": "Décrire médias, composition, matière et lumière : quel type de description ?",
     "options": [
       "Iconographique",
       "Formelle",
@@ -2006,6 +2047,7 @@ const PHRASES_EXAM_BANK_L2 = [
     "natureId": "hida_periodes",
     "sentence": "La Renaissance, Louis XIV et les Lumières appartiennent aux...",
     "target": "Renaissance",
+    "prompt": "Renaissance, Louis XIV et Lumières appartiennent à quelle période ?",
     "options": [
       "Temps modernes",
       "Moyen Âge",
@@ -2022,6 +2064,7 @@ const PHRASES_EXAM_BANK_L2 = [
     "natureId": "hida_courants",
     "sentence": "Réalisme, naturalisme, impressionnisme, symbolisme sont des courants du...",
     "target": "impressionnisme",
+    "prompt": "Réalisme, impressionnisme, symbolisme sont des courants de quel siècle ?",
     "options": [
       "XVIIe siècle",
       "XIXe siècle",
@@ -2038,6 +2081,7 @@ const PHRASES_EXAM_BANK_L2 = [
     "natureId": "hida_oeuvres",
     "sentence": "Marilyn, 1967, sérigraphie, est une œuvre de...",
     "target": "Marilyn",
+    "prompt": "Qui est l'artiste de Marilyn en sérigraphie ?",
     "options": [
       "Matisse",
       "Andy Warhol",
@@ -2054,6 +2098,7 @@ const PHRASES_EXAM_BANK_L2 = [
     "natureId": "hida_domaines",
     "sentence": "Théâtre, danse et cirque relèvent des arts...",
     "target": "danse",
+    "prompt": "Théâtre, danse et cirque relèvent de quel domaine ?",
     "options": [
       "Du visuel",
       "Du spectacle vivant",
@@ -2070,6 +2115,7 @@ const PHRASES_EXAM_BANK_L2 = [
     "natureId": "hida_vocabulaire",
     "sentence": "Dripping et all-over relèvent du vocabulaire du...",
     "target": "Dripping",
+    "prompt": "Dripping et all-over relèvent du vocabulaire de quel siècle ?",
     "options": [
       "XIXe siècle",
       "XXe siècle",
@@ -2086,6 +2132,7 @@ const PHRASES_EXAM_BANK_L2 = [
     "natureId": "hida_rencontre",
     "sentence": "Fréquentation des œuvres, pratique artistique, acquisition de connaissances : ce sont...",
     "target": "Fréquentation",
+    "prompt": "Fréquentation des œuvres, pratique et connaissances : comment le cours les nomme-t-il ?",
     "options": [
       "Les 6 domaines",
       "Les 3 piliers",
@@ -2102,6 +2149,7 @@ const PHRASES_EXAM_BANK_L2 = [
     "natureId": "hida_periodes",
     "sentence": "Lascaux, scène du puits, 22 000 BP, relève de...",
     "target": "Lascaux",
+    "prompt": "Lascaux relève de quelle période ?",
     "options": [
       "L'Antiquité gallo-romaine",
       "La Préhistoire",
@@ -2118,6 +2166,7 @@ const PHRASES_EXAM_BANK_L2 = [
     "natureId": "hida_courants",
     "sentence": "Retour à la simplicité, au calme, à l'épure, références à l'Antiquité, deuxième moitié du XVIIIe : c'est...",
     "target": "épure",
+    "prompt": "Retour à la simplicité et références à l'Antiquité au XVIIIe : quel courant ?",
     "options": [
       "Le rococo",
       "Le néo-classicisme",
@@ -2137,6 +2186,7 @@ const PHRASES_EXAM_BANK_L2_S2 = [
     "natureId": "hida_domaines",
     "sentence": "Objets d'art, mobilier et bijoux relèvent des arts...",
     "target": "mobilier",
+    "prompt": "Objets d'art, mobilier et bijoux relèvent de quel domaine ?",
     "options": [
       "Du quotidien",
       "Du son",
@@ -2153,6 +2203,7 @@ const PHRASES_EXAM_BANK_L2_S2 = [
     "natureId": "hida_periodes",
     "sentence": "Croisades, rôle de l'Église, guerre de Cent Ans : quelle période ?",
     "target": "Croisades",
+    "prompt": "Croisades, Église, guerre de Cent Ans : quelle période ?",
     "options": [
       "Temps modernes",
       "Moyen Âge",
@@ -2169,6 +2220,7 @@ const PHRASES_EXAM_BANK_L2_S2 = [
     "natureId": "hida_courants",
     "sentence": "La hiérarchie des genres en peinture date de...",
     "target": "hiérarchie des genres",
+    "prompt": "De quand date la hiérarchie des genres en peinture ?",
     "options": [
       "1503",
       "1667",
@@ -2185,6 +2237,7 @@ const PHRASES_EXAM_BANK_L2_S2 = [
     "natureId": "hida_oeuvres",
     "sentence": "La gare Saint-Lazare, 1877, est une œuvre de...",
     "target": "gare Saint-Lazare",
+    "prompt": "Qui a peint La gare Saint-Lazare ?",
     "options": [
       "Delacroix",
       "Claude Monet",
@@ -2201,6 +2254,7 @@ const PHRASES_EXAM_BANK_L2_S2 = [
     "natureId": "hida_vocabulaire",
     "sentence": "Personnification d'une idée abstraite avec attributs symboliques : c'est...",
     "target": "attributs symboliques",
+    "prompt": "Personnifier une idée abstraite avec des attributs symboliques, c'est quoi ?",
     "options": [
       "Le sfumato",
       "L'allégorie",
@@ -2217,6 +2271,7 @@ const PHRASES_EXAM_BANK_L2_S2 = [
     "natureId": "hida_rencontre",
     "sentence": "Dire ce que l'œuvre m'évoque, à quoi elle me fait penser, c'est le temps des...",
     "target": "évoque",
+    "prompt": "Dire ce que l'œuvre évoque, c'est quel temps de la lecture d'œuvre ?",
     "options": [
       "Informations",
       "Références",
@@ -2233,6 +2288,7 @@ const PHRASES_EXAM_BANK_L2_S2 = [
     "natureId": "hida_periodes",
     "sentence": "Premier Empire, expansion industrielle et urbaine, installation de la démocratie et de la République : quel siècle, selon les repères du cours ?",
     "target": "expansion industrielle",
+    "prompt": "Premier Empire et expansion industrielle : quel siècle selon le cours ?",
     "options": [
       "XVIIe",
       "XIXe",
@@ -2249,6 +2305,7 @@ const PHRASES_EXAM_BANK_L2_S2 = [
     "natureId": "hida_courants",
     "sentence": "« Le romantisme est dans la manière de sentir » : cette définition est de...",
     "target": "manière de sentir",
+    "prompt": "Qui a défini le romantisme comme une manière de sentir ?",
     "options": [
       "Boileau",
       "Baudelaire",
@@ -2265,6 +2322,7 @@ const PHRASES_EXAM_BANK_L2_S2 = [
     "natureId": "hida_oeuvres",
     "sentence": "Félix, 2001, est une œuvre de...",
     "target": "Félix",
+    "prompt": "Qui est l'artiste de Félix ?",
     "options": [
       "Maurizio Cattelan",
       "Andy Warhol",
@@ -2281,6 +2339,7 @@ const PHRASES_EXAM_BANK_L2_S2 = [
     "natureId": "hida_domaines",
     "sentence": "Cinéma, photographie et arts numériques relèvent des arts...",
     "target": "photographie",
+    "prompt": "Cinéma, photographie et arts numériques relèvent de quel domaine ?",
     "options": [
       "Du visuel",
       "Du son",
@@ -2297,6 +2356,7 @@ const PHRASES_EXAM_BANK_L2_S2 = [
     "natureId": "hida_vocabulaire",
     "sentence": "Percevoir par les sens, émotion et raison : c'est le...",
     "target": "percevoir par les sens",
+    "prompt": "Percevoir par les sens, émotion et raison : de quoi parle le cours ?",
     "options": [
       "Dripping",
       "Sensible / esthétique",
@@ -2313,6 +2373,7 @@ const PHRASES_EXAM_BANK_L2_S2 = [
     "natureId": "hida_rencontre",
     "sentence": "La liste d'œuvres de 2008 est...",
     "target": "liste d'œuvres",
+    "prompt": "Quel est le statut de la liste d'œuvres de 2008 ?",
     "options": [
       "Exhaustive et obligatoire",
       "Un repère non exhaustif, on peut choisir hors liste",
@@ -3021,6 +3082,7 @@ const MUSIQUE_EXAM_BANK_L2 = [
     "natureId": "mu_definitions",
     "sentence": "La mélodie que l'on entend le plus, comme un refrain instrumental, c'est...",
     "target": "mélodie",
+    "prompt": "La mélodie principale, comme un refrain instrumental, s'appelle comment ?",
     "options": [
       "Le timbre",
       "Le thème",
@@ -3037,6 +3099,7 @@ const MUSIQUE_EXAM_BANK_L2 = [
     "natureId": "mu_definitions",
     "sentence": "Doux, rauque, brillant décrivent...",
     "target": "Doux, rauque, brillant",
+    "prompt": "Doux, rauque, brillant décrivent quelle qualité du son ?",
     "options": [
       "Une tessiture",
       "Un timbre",
@@ -3053,6 +3116,7 @@ const MUSIQUE_EXAM_BANK_L2 = [
     "natureId": "mu_definitions",
     "sentence": "L'écart entre deux notes s'appelle...",
     "target": "écart",
+    "prompt": "Comment s'appelle l'écart entre deux notes ?",
     "options": [
       "Un thème",
       "Un intervalle",
@@ -3069,6 +3133,7 @@ const MUSIQUE_EXAM_BANK_L2 = [
     "natureId": "mu_epoques",
     "sentence": "Ordre correct des époques :",
     "target": "époques",
+    "prompt": "Quel est l'ordre chronologique correct des époques musicales ?",
     "options": [
       "Renaissance, Moyen Âge, Baroque, Classique",
       "Moyen Âge, Renaissance, Baroque, Classique, Romantique, XXe, XXIe",
@@ -3085,6 +3150,7 @@ const MUSIQUE_EXAM_BANK_L2 = [
     "natureId": "mu_oeuvres",
     "sentence": "Danse Macabre (1874) est de...",
     "target": "Danse Macabre",
+    "prompt": "Qui a composé Danse Macabre ?",
     "options": [
       "Mozart",
       "Saint-Saëns",
@@ -3101,6 +3167,7 @@ const MUSIQUE_EXAM_BANK_L2 = [
     "natureId": "mu_oeuvres",
     "sentence": "Le Carnaval des animaux (1886) est de...",
     "target": "Carnaval des animaux",
+    "prompt": "Qui a composé Le Carnaval des animaux ?",
     "options": [
       "Mozart",
       "Saint-Saëns",
@@ -3117,6 +3184,7 @@ const MUSIQUE_EXAM_BANK_L2 = [
     "natureId": "mu_opera",
     "sentence": "La Flûte Enchantée est un...",
     "target": "Flûte Enchantée",
+    "prompt": "La Flûte Enchantée relève de quel genre ?",
     "options": [
       "Ballet",
       "Singspiel",
@@ -3133,6 +3201,7 @@ const MUSIQUE_EXAM_BANK_L2 = [
     "natureId": "mu_opera",
     "sentence": "La Flûte Enchantée a été créée à Vienne en...",
     "target": "Vienne",
+    "prompt": "En quelle année La Flûte Enchantée a-t-elle été créée à Vienne ?",
     "options": [
       "1674",
       "1791",
@@ -3149,6 +3218,7 @@ const MUSIQUE_EXAM_BANK_L2 = [
     "natureId": "mu_epoques",
     "sentence": "Saint-Saëns appartient à l'époque...",
     "target": "Saint-Saëns",
+    "prompt": "Saint-Saëns appartient à quelle époque musicale ?",
     "options": [
       "Classique",
       "Romantique",
@@ -3165,6 +3235,7 @@ const MUSIQUE_EXAM_BANK_L2 = [
     "natureId": "mu_epoques",
     "sentence": "Mozart appartient à l'époque...",
     "target": "Mozart",
+    "prompt": "Mozart appartient à quelle époque musicale ?",
     "options": [
       "Romantique",
       "Classique",
@@ -3181,6 +3252,7 @@ const MUSIQUE_EXAM_BANK_L2 = [
     "natureId": "mu_ecoute",
     "sentence": "Le violon solo de Danse Macabre représente...",
     "target": "violon solo",
+    "prompt": "Que représente le violon solo dans Danse Macabre ?",
     "options": [
       "Pamina",
       "La mort",
@@ -3197,6 +3269,7 @@ const MUSIQUE_EXAM_BANK_L2 = [
     "natureId": "mu_definitions",
     "sentence": "La quinte diminuée (la et mi bémol) est un intervalle...",
     "target": "quinte diminuée",
+    "prompt": "La quinte diminuée est un intervalle de quel type ?",
     "options": [
       "Consonant et doux",
       "Dissonant",
@@ -3213,6 +3286,7 @@ const MUSIQUE_EXAM_BANK_L2 = [
     "natureId": "mu_voix",
     "sentence": "La tessiture est...",
     "target": "tessiture",
+    "prompt": "Qu'est-ce que la tessiture d'une voix ?",
     "options": [
       "La couleur du son",
       "L'étendue des notes d'une voix",
@@ -3229,6 +3303,7 @@ const MUSIQUE_EXAM_BANK_L2 = [
     "natureId": "mu_opera",
     "sentence": "Tamino doit délivrer...",
     "target": "Tamino",
+    "prompt": "Qui Tamino doit-il délivrer ?",
     "options": [
       "La Reine de la nuit",
       "Pamina",
@@ -3245,6 +3320,7 @@ const MUSIQUE_EXAM_BANK_L2 = [
     "natureId": "mu_oeuvres",
     "sentence": "Volières et Fossiles sont des pièces du...",
     "target": "Volières",
+    "prompt": "Volières et Fossiles sont des pièces de quelle œuvre ?",
     "options": [
       "Carnaval des animaux",
       "Flûte Enchantée",
@@ -3261,6 +3337,7 @@ const MUSIQUE_EXAM_BANK_L2 = [
     "natureId": "mu_ecoute",
     "sentence": "Bois, cordes frottées, percussions sont des...",
     "target": "Bois, cordes frottées, percussions",
+    "prompt": "Bois, cordes frottées, percussions : que sont ces regroupements ?",
     "options": [
       "Tessitures",
       "Familles d'instruments",
@@ -3280,6 +3357,7 @@ const MUSIQUE_EXAM_BANK_L2_S2 = [
     "natureId": "mu_definitions",
     "sentence": "Un opéra est...",
     "target": "opéra",
+    "prompt": "Qu'est-ce qu'un opéra ?",
     "options": [
       "Une mélodie principale",
       "Une œuvre chantée et mise en scène",
@@ -3296,6 +3374,7 @@ const MUSIQUE_EXAM_BANK_L2_S2 = [
     "natureId": "mu_epoques",
     "sentence": "Après le Romantique vient...",
     "target": "Romantique",
+    "prompt": "Quelle époque vient après le Romantique ?",
     "options": [
       "Le Classique",
       "Le XXe siècle",
@@ -3312,6 +3391,7 @@ const MUSIQUE_EXAM_BANK_L2_S2 = [
     "natureId": "mu_oeuvres",
     "sentence": "Danse Macabre, version voix et piano, date de...",
     "target": "voix et piano",
+    "prompt": "De quand date la version voix et piano de Danse Macabre ?",
     "options": [
       "1872",
       "1874",
@@ -3328,6 +3408,7 @@ const MUSIQUE_EXAM_BANK_L2_S2 = [
     "natureId": "mu_opera",
     "sentence": "Papageno est un...",
     "target": "Papageno",
+    "prompt": "Quel est le métier de Papageno ?",
     "options": [
       "Prince",
       "Oiseleur",
@@ -3344,6 +3425,7 @@ const MUSIQUE_EXAM_BANK_L2_S2 = [
     "natureId": "mu_ecoute",
     "sentence": "Le thème des squelettes s'oppose à...",
     "target": "squelettes",
+    "prompt": "À quoi le thème des squelettes s'oppose-t-il dans Danse Macabre ?",
     "options": [
       "L'air de la Reine de la nuit",
       "La valse des fantômes",
@@ -3360,6 +3442,7 @@ const MUSIQUE_EXAM_BANK_L2_S2 = [
     "natureId": "mu_voix",
     "sentence": "Soprano désigne une voix...",
     "target": "Soprano",
+    "prompt": "Soprano désigne quel type de voix ?",
     "options": [
       "Masculine grave",
       "Féminine aiguë",
@@ -3376,6 +3459,7 @@ const MUSIQUE_EXAM_BANK_L2_S2 = [
     "natureId": "mu_epoques",
     "sentence": "Bienvenue à Halloween (1994) appartient au...",
     "target": "1994",
+    "prompt": "Bienvenue à Halloween (1994) appartient à quel siècle ?",
     "options": [
       "XIXe siècle",
       "XXe siècle",
@@ -3392,6 +3476,7 @@ const MUSIQUE_EXAM_BANK_L2_S2 = [
     "natureId": "mu_opera",
     "sentence": "Le singspiel alterne...",
     "target": "singspiel",
+    "prompt": "Qu'est-ce que le singspiel alterne ?",
     "options": [
       "Danse et mime",
       "Scènes chantées et parlées",
@@ -3408,6 +3493,7 @@ const MUSIQUE_EXAM_BANK_L2_S2 = [
     "natureId": "mu_definitions",
     "sentence": "Reconnaître un violon d'une flûte à la couleur du son, c'est reconnaître...",
     "target": "couleur du son",
+    "prompt": "Reconnaître un instrument à la couleur du son, c'est reconnaître quoi ?",
     "options": [
       "La tessiture",
       "Le timbre",
@@ -3424,6 +3510,7 @@ const MUSIQUE_EXAM_BANK_L2_S2 = [
     "natureId": "mu_oeuvres",
     "sentence": "L'air de la Reine de la nuit se situe à l'acte...",
     "target": "Reine de la nuit",
+    "prompt": "À quel acte se situe l'air de la Reine de la nuit ?",
     "options": [
       "I",
       "II",
@@ -3440,6 +3527,7 @@ const MUSIQUE_EXAM_BANK_L2_S2 = [
     "natureId": "mu_ecoute",
     "sentence": "Musique à texte : l'histoire est comprise grâce...",
     "target": "Musique à texte",
+    "prompt": "Dans une musique à texte, grâce à quoi comprend-on l'histoire ?",
     "options": [
       "Aux paroles chantées",
       "Aux seuls timbres",
@@ -3456,6 +3544,7 @@ const MUSIQUE_EXAM_BANK_L2_S2 = [
     "natureId": "mu_epoques",
     "sentence": "Le Baroque couvre, sur la frise du cours...",
     "target": "Baroque",
+    "prompt": "Quelles dates le Baroque couvre-t-il sur la frise du cours ?",
     "options": [
       "476-1453",
       "1600-1750",
@@ -4291,7 +4380,7 @@ CONTRAINTES ABSOLUES DE FIABILITÉ :
    - "natureId" : une des valeurs exactes suivantes : ${validNatureIds.join(', ')}
    - "sentence" : phrase française naturelle, inédite et sans faute
    - "target" : mot ou groupe exact présent dans sentence ou "" (pour les questions axes)
-   - "prompt" : consigne claire et courte
+   - "prompt" : consigne OBLIGATOIRE, explicite et courte, qui nomme l'élément visé et demande exactement ce que les options permettent de trancher (ex. si les options sont « pluriel fautif / pluriel correct », le prompt demande si le pluriel est correct). INTERDITS : les libellés génériques « quelle est la nature précise ou le groupe ? », « quelle est la bonne réponse ? » ou tout énoncé qui ne correspond pas aux options.
    - "options" : tableau de EXACTEMENT 4 choix distincts, sans ambiguïté grammaticale
    - "answer" : entier 0, 1, 2 ou 3
    - "hint", "expRight", "expWrong", "testTip"
@@ -4375,6 +4464,8 @@ CONTRAINTES ABSOLUES DE FIABILITÉ :
       continue;
     }
 
+    const rawPrompt = String(item.prompt || '').trim();
+    if (!rawPrompt || /nature précise|bonne réponse/i.test(rawPrompt)) continue;
     const options = Array.isArray(item.options) ? item.options.map((o) => String(o || '').trim()).filter(Boolean) : [];
     const answer = Number(item.answer);
     if (options.length !== 4 || !Number.isInteger(answer) || answer < 0 || answer > 3) continue;
@@ -6442,13 +6533,6 @@ function ExamPlayer({
               <div className="text-xl sm:text-2xl font-medium text-[#1C1917] text-center py-3 leading-relaxed">
                 {renderHighlighted(q.sentence, q.target)}
               </div>
-              {q.target && (
-                <div className="text-center -mt-3">
-                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-semibold">
-                    Élément visé : {q.target}
-                  </span>
-                </div>
-              )}
               <p className="text-sm font-semibold text-stone-500 text-center">
                 {getQuestionPrompt(q)}
               </p>
