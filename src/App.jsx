@@ -4747,6 +4747,25 @@ function SongPlayer({ onClose }) {
     box.scrollTo({ top: Math.max(0, target), behavior: 'smooth' });
   }, [activeIndex]);
 
+  useEffect(() => {
+    if (!('mediaSession' in navigator)) return;
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: 'Les neuf notions',
+      artist: 'ArtsMaître',
+      album: 'Arts plastiques'
+    });
+    navigator.mediaSession.setActionHandler('play', () => audioRef.current && audioRef.current.play());
+    navigator.mediaSession.setActionHandler('pause', () => audioRef.current && audioRef.current.pause());
+    navigator.mediaSession.setActionHandler('seekbackward', () => {
+      const a = audioRef.current;
+      if (a) a.currentTime = Math.max(0, a.currentTime - 10);
+    });
+    navigator.mediaSession.setActionHandler('seekforward', () => {
+      const a = audioRef.current;
+      if (a) a.currentTime = Math.min(a.duration || 0, a.currentTime + 10);
+    });
+  }, []);
+
   const toggle = () => {
     const audio = audioRef.current;
     if (!audio) return;
@@ -4837,6 +4856,15 @@ function SongPlayer({ onClose }) {
             >
               <Repeat className="w-5 h-5" />
             </button>
+            <a
+              href={import.meta.env.BASE_URL + 'audio/les-neuf-notions.mp3'}
+              download="les-neuf-notions.mp3"
+              className="p-2.5 rounded-full text-stone-400 hover:text-[#1C1917] transition"
+              aria-label="Télécharger la chanson en MP3"
+              title="Télécharger le MP3"
+            >
+              <Download className="w-5 h-5" />
+            </a>
             <button
               onClick={toggle}
               className="w-14 h-14 rounded-full bg-[#1C1917] text-white flex items-center justify-center shadow-md hover:scale-105 transition"
