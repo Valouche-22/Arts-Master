@@ -33,7 +33,8 @@ import {
   LayoutGrid,
   Play,
   Pause,
-  Music
+  Music,
+  Repeat
 } from 'lucide-react';
 
 // ============================================================================
@@ -4720,9 +4721,11 @@ const SONG_LYRICS = [
 function SongPlayer({ onClose }) {
   const audioRef = useRef(null);
   const lineRefs = useRef([]);
+  const lyricsBoxRef = useRef(null);
   const [playing, setPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [loop, setLoop] = useState(false);
 
   const activeIndex = useMemo(() => {
     let idx = -1;
@@ -4733,15 +4736,28 @@ function SongPlayer({ onClose }) {
   }, [currentTime]);
 
   useEffect(() => {
+    const box = lyricsBoxRef.current;
     const el = lineRefs.current[activeIndex];
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (!box) return;
+    if (activeIndex < 0 || !el) {
+      box.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    const target = el.offsetTop - box.clientHeight / 2 + el.clientHeight / 2;
+    box.scrollTo({ top: Math.max(0, target), behavior: 'smooth' });
   }, [activeIndex]);
 
   const toggle = () => {
     const audio = audioRef.current;
     if (!audio) return;
-    if (audio.paused) audio.play();
-    else audio.pause();
+    if (audio.paused) {
+      if (audio.ended || (duration && audio.currentTime >= duration - 0.5)) {
+        audio.currentTime = 0;
+        setCurrentTime(0);
+        if (lyricsBoxRef.current) lyricsBoxRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      audio.play();
+    } else audio.pause();
   };
 
   const seekTo = (t) => {
@@ -4780,7 +4796,7 @@ function SongPlayer({ onClose }) {
         </div>
 
         <div className="mt-5 flex-1 min-h-0 rounded-3xl bg-white/50 backdrop-blur-xl border border-white/70 shadow-lg shadow-stone-900/5 overflow-hidden">
-          <div className="h-full overflow-y-auto px-5 sm:px-8 py-10 space-y-4">
+          <div ref={lyricsBoxRef} className="relative h-full overflow-y-auto px-5 sm:px-8 py-10 space-y-4">
             {SONG_LYRICS.map((line, i) => (
               <button
                 key={i}
@@ -4814,6 +4830,14 @@ function SongPlayer({ onClose }) {
           <div className="flex items-center justify-between mt-2">
             <span className="text-xs text-stone-500 tabular-nums">{formatTime(currentTime)}</span>
             <button
+              onClick={() => setLoop((v) => !v)}
+              className={`p-2.5 rounded-full transition ${loop ? 'bg-indigo-100 text-indigo-700' : 'text-stone-400 hover:text-[#1C1917]'}`}
+              aria-label={loop ? 'Désactiver la lecture en boucle' : 'Activer la lecture en boucle'}
+              title="Lecture en boucle"
+            >
+              <Repeat className="w-5 h-5" />
+            </button>
+            <button
               onClick={toggle}
               className="w-14 h-14 rounded-full bg-[#1C1917] text-white flex items-center justify-center shadow-md hover:scale-105 transition"
               aria-label={playing ? 'Pause' : 'Lecture'}
@@ -4827,9 +4851,10 @@ function SongPlayer({ onClose }) {
         <audio
           ref={audioRef}
           src={import.meta.env.BASE_URL + 'audio/les-neuf-notions.mp3'}
+          loop={loop}
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
-          onEnded={() => setPlaying(false)}
+          onEnded={() => { setPlaying(false); setCurrentTime(0); if (audioRef.current) audioRef.current.currentTime = 0; if (lyricsBoxRef.current) lyricsBoxRef.current.scrollTo({ top: 0, behavior: 'smooth' }); }}
           onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
           onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
         />
