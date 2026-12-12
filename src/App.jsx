@@ -6373,7 +6373,7 @@ function ExamPlayer({
               {mode === 'general' && (
                 <div className="text-center">
                   <span className="inline-block px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-500 text-[11px] font-medium">
-                    {PHRASES_SHEET_IDS.has(q.natureId) ? 'Types & Formes' : '10 Natures'}
+                    {PHRASES_SHEET_IDS.has(q.natureId) ? 'Histoire des arts' : 'Arts plastiques'}
                   </span>
                 </div>
               )}
