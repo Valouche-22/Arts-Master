@@ -30,7 +30,10 @@ import {
   Map,
   GraduationCap,
   Trash2,
-  LayoutGrid
+  LayoutGrid,
+  Play,
+  Pause,
+  Music
 } from 'lucide-react';
 
 // ============================================================================
@@ -4667,6 +4670,175 @@ const EVAL_CATALOG = [
   }
 ];
 
+
+const SONG_LYRICS = [
+  { t: 6.0, text: 'Espace, lumière, couleur, matière,' },
+  { t: 10.6, text: 'Support, corps, temps, outil, forme !' },
+  { t: 15.5, text: 'Espace, lumière, couleur, matière,' },
+  { t: 20.1, text: 'Support, corps, temps, outil, forme !' },
+  { t: 25.1, text: 'Neuf notions pour créer,' },
+  { t: 28.3, text: 'Neuf notions à répéter !' },
+  { t: 31.5, text: 'Je projette, je fabrique,' },
+  { t: 34.8, text: 'Je prends du recul, je fais évoluer.' },
+  { t: 39.7, text: 'Projection, création,' },
+  { t: 42.5, text: 'Ajustement, restitution.' },
+  { t: 45.7, text: 'Observer, expérimenter,' },
+  { t: 48.8, text: "Laisser l'imprévu me guider." },
+  { t: 52.6, text: 'Espace, lumière, couleur, matière,' },
+  { t: 57.1, text: 'Support, corps, temps, outil, forme !' },
+  { t: 62.1, text: 'Espace, lumière, couleur, matière,' },
+  { t: 66.6, text: 'Support, corps, temps, outil, forme !' },
+  { t: 71.6, text: 'Neuf notions pour créer,' },
+  { t: 74.8, text: 'Neuf notions à répéter !' },
+  { t: 78.1, text: 'Land Art, dans la nature,' },
+  { t: 81.4, text: 'In situ, œuvre éphémère.' },
+  { t: 84.6, text: 'Prélever, déplacer, rassembler,' },
+  { t: 88.8, text: 'Que des matériaux naturels.' },
+  { t: 92.4, text: 'Goldsworthy, Smithson,' },
+  { t: 95.4, text: 'La forêt devient création.' },
+  { t: 98.8, text: 'Cycle un, explorer, ressentir,' },
+  { t: 102.9, text: 'Cycle deux, choisir, verbaliser,' },
+  { t: 107.2, text: 'Cycle trois, approfondir,' },
+  { t: 110.5, text: 'Pratique, parole, œuvres à rencontrer.' },
+  { t: 115.6, text: 'Carnet de croquis à la main,' },
+  { t: 119.4, text: 'Observer, dessiner, imaginer.' },
+  { t: 123.3, text: 'Artiste, titre, date,' },
+  { t: 126.1, text: 'Technique, dimensions,' },
+  { t: 129.0, text: 'Lieu de conservation, ville :' },
+  { t: 132.9, text: "Voilà la légende de l'œuvre !" },
+  { t: 136.8, text: 'Artiste, titre, date,' },
+  { t: 139.6, text: 'Technique, dimensions,' },
+  { t: 142.6, text: 'Lieu de conservation, ville :' },
+  { t: 146.5, text: "Voilà la légende de l'œuvre !" },
+  { t: 150.4, text: 'Espace, lumière, couleur, matière,' },
+  { t: 154.9, text: 'Support, corps, temps, outil, forme !' },
+  { t: 159.9, text: 'Espace, lumière, couleur, matière,' },
+  { t: 164.5, text: 'Support, corps, temps, outil, forme !' },
+  { t: 169.4, text: 'Neuf notions pour créer,' },
+  { t: 172.6, text: 'Je les connais par cœur !' }
+];
+
+function SongPlayer({ onClose }) {
+  const audioRef = useRef(null);
+  const lineRefs = useRef([]);
+  const [playing, setPlaying] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+
+  const activeIndex = useMemo(() => {
+    let idx = -1;
+    for (let i = 0; i < SONG_LYRICS.length; i++) {
+      if (currentTime >= SONG_LYRICS[i].t) idx = i;
+    }
+    return idx;
+  }, [currentTime]);
+
+  useEffect(() => {
+    const el = lineRefs.current[activeIndex];
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, [activeIndex]);
+
+  const toggle = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (audio.paused) audio.play();
+    else audio.pause();
+  };
+
+  const seekTo = (t) => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.currentTime = t;
+    setCurrentTime(t);
+    if (audio.paused) audio.play();
+  };
+
+  const formatTime = (s) => {
+    if (!Number.isFinite(s)) return '0:00';
+    const m = Math.floor(s / 60);
+    const sec = Math.floor(s % 60);
+    return m + ':' + String(sec).padStart(2, '0');
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 overflow-hidden bg-[#FAF9F6] text-[#1C1917]">
+      <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-indigo-300/50 blur-3xl" />
+      <div className="absolute top-1/3 -right-32 w-96 h-96 rounded-full bg-amber-200/60 blur-3xl" />
+      <div className="absolute -bottom-32 left-1/4 w-96 h-96 rounded-full bg-emerald-200/50 blur-3xl" />
+      <div className="relative h-full max-w-2xl mx-auto px-4 sm:px-5 py-5 flex flex-col">
+        <div className="flex items-center justify-between">
+          <div>
+            <div className="font-bold text-lg tracking-tight">Les neuf notions</div>
+            <div className="text-xs text-stone-500">Arts plastiques, à apprendre en chantant</div>
+          </div>
+          <button
+            onClick={onClose}
+            className="p-2 rounded-full bg-white/60 backdrop-blur-md border border-white/70 shadow-xs text-stone-500 hover:text-[#1C1917] transition"
+            aria-label="Fermer le lecteur"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        <div className="mt-5 flex-1 min-h-0 rounded-3xl bg-white/50 backdrop-blur-xl border border-white/70 shadow-lg shadow-stone-900/5 overflow-hidden">
+          <div className="h-full overflow-y-auto px-5 sm:px-8 py-10 space-y-4">
+            {SONG_LYRICS.map((line, i) => (
+              <button
+                key={i}
+                ref={(el) => { lineRefs.current[i] = el; }}
+                onClick={() => seekTo(line.t)}
+                className={`block w-full text-left text-xl sm:text-2xl font-bold leading-snug transition-all duration-500 ${
+                  i === activeIndex
+                    ? 'text-[#1C1917] scale-[1.02] origin-left'
+                    : i < activeIndex
+                    ? 'text-stone-400'
+                    : 'text-stone-300'
+                }`}
+              >
+                {line.text}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-5 rounded-3xl bg-white/60 backdrop-blur-xl border border-white/70 shadow-lg shadow-stone-900/5 px-5 py-4">
+          <input
+            type="range"
+            min="0"
+            max={duration || 0}
+            step="0.1"
+            value={currentTime}
+            onChange={(e) => seekTo(Number(e.target.value))}
+            className="w-full accent-indigo-600"
+            aria-label="Position dans la chanson"
+          />
+          <div className="flex items-center justify-between mt-2">
+            <span className="text-xs text-stone-500 tabular-nums">{formatTime(currentTime)}</span>
+            <button
+              onClick={toggle}
+              className="w-14 h-14 rounded-full bg-[#1C1917] text-white flex items-center justify-center shadow-md hover:scale-105 transition"
+              aria-label={playing ? 'Pause' : 'Lecture'}
+            >
+              {playing ? <Pause className="w-6 h-6" /> : <Play className="w-6 h-6 ml-0.5" />}
+            </button>
+            <span className="text-xs text-stone-500 tabular-nums">{formatTime(duration)}</span>
+          </div>
+        </div>
+
+        <audio
+          ref={audioRef}
+          src={import.meta.env.BASE_URL + 'audio/les-neuf-notions.mp3'}
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+          onEnded={() => setPlaying(false)}
+          onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
+          onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
+        />
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   const [topic, setTopic] = useState(loadSavedTopic); // 'natures' | 'phrases'
   const [tab, setTab] = useState('parcours'); // 'parcours' | 'fiches' | 'examen'
@@ -4677,6 +4849,7 @@ export default function App() {
   const [confirmReset, setConfirmReset] = useState(false);
   const [apiKey, setApiKey] = useState(loadApiKey);
   const [showKeyModal, setShowKeyModal] = useState(false);
+  const [showSong, setShowSong] = useState(false);
   const examAbortRef = useRef(null);
 
   const activeSteps = topic === 'natures' ? STEPS_DATA : topic === 'phrases' ? PHRASES_STEPS_DATA : MUSIQUE_STEPS_DATA;
@@ -4919,6 +5092,10 @@ export default function App() {
     return progress;
   }, [allProgress, progress, examConfig, tab]);
 
+  if (showSong) {
+    return <SongPlayer onClose={() => setShowSong(false)} />;
+  }
+
   return (
     <div className="min-h-screen bg-[#FAF9F6] text-[#1C1917] font-sans selection:bg-indigo-100 selection:text-indigo-900">
       {activeStepId !== null ? (
@@ -5082,6 +5259,17 @@ export default function App() {
                   </span>
                 </button>
               </div>
+            )}
+
+            {topic === 'natures' && tab === 'parcours' && (
+              <button
+                type="button"
+                onClick={() => setShowSong(true)}
+                className="flex items-center gap-2 text-xs font-medium text-stone-400 hover:text-[#1C1917] transition"
+              >
+                <Music className="w-3.5 h-3.5" />
+                Écouter la chanson des neuf notions
+              </button>
             )}
 
             {tab === 'parcours' && (
