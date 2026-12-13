@@ -5942,6 +5942,116 @@ function SongPlayer({ onClose }) {
   );
 }
 
+
+const FRISE_DATA = {
+  phrases: {
+    title: 'Frise — Histoire des arts',
+    periods: ['Préhistoire et Antiquité', 'Moyen Âge', 'Temps modernes', 'XIXe siècle', 'XXe siècle et aujourd’hui'],
+    items: [
+      { label: 'Grotte Chauvet', period: 0, detail: 'vers 36 000 ans avant le présent' },
+      { label: 'Grotte de Lascaux', period: 0, detail: 'art pariétal paléolithique' },
+      { label: 'Portraits du Fayoum', period: 0, detail: 'Égypte romaine, encaustique' },
+      { label: 'Basilique de Vézelay', period: 1, detail: 'art roman' },
+      { label: 'La Joconde, Léonard de Vinci', period: 2, detail: 'Renaissance, sfumato' },
+      { label: 'Poussin, classicisme', period: 2, detail: 'siècle de Louis XIV' },
+      { label: 'La Chasse de nuit, Uccello', period: 2, detail: 'vers 1470, perspective' },
+      { label: 'Le Radeau de la Méduse, Géricault', period: 3, detail: 'pionnier du romantisme' },
+      { label: 'La Liberté guidant le peuple, Delacroix', period: 3, detail: 'romantisme' },
+      { label: 'Les Nymphéas, Monet', period: 3, detail: 'impressionnisme' },
+      { label: 'La Gerbe, Matisse', period: 4, detail: '1953, papiers découpés' },
+      { label: 'Pollock, dripping', period: 4, detail: 'expressionnisme abstrait' },
+      { label: 'Marilyn, Warhol', period: 4, detail: 'pop art' },
+      { label: 'La Forêt, Eva Jospin', period: 4, detail: '2012, carton et bois' },
+    ],
+  },
+  musique: {
+    title: 'Frise — Histoire de la musique',
+    periods: ['Moyen Âge', 'Renaissance', 'Baroque', 'Classique', 'Romantique', 'Moderne', 'Contemporain'],
+    items: [
+      { label: 'Chant grégorien', period: 0, detail: 'monodie, avant 1453' },
+      { label: 'Polyphonie vocale', period: 1, detail: '1453-1600' },
+      { label: 'Naissance de l’opéra', period: 2, detail: 'vers 1600' },
+      { label: 'La Flûte enchantée, Mozart', period: 3, detail: '1791, singspiel' },
+      { label: 'Danse macabre, Saint-Saëns', period: 4, detail: '1874, romantique' },
+      { label: 'Le Carnaval des animaux, Saint-Saëns', period: 4, detail: '1886' },
+      { label: 'Musique atonale', period: 5, detail: '1900-2000, rupture tonale' },
+      { label: 'Musiques d’aujourd’hui', period: 6, detail: 'depuis 2000' },
+    ],
+  },
+};
+
+function FriseGame({ topic, onClose }) {
+  const data = FRISE_DATA[topic] || FRISE_DATA.phrases;
+  const [queue, setQueue] = useState(() => [...data.items].sort(() => Math.random() - 0.5));
+  const [placed, setPlaced] = useState([]);
+  const [feedback, setFeedback] = useState(null);
+  const [score, setScore] = useState(0);
+  const current = queue[0];
+  const choose = (period) => {
+    if (!current || feedback) return;
+    const ok = period === current.period;
+    if (ok) setScore((s) => s + 1);
+    setFeedback({ ok, item: current });
+    setPlaced((prev) => [...prev, { ...current, ok }]);
+  };
+  const next = () => { setQueue((q) => q.slice(1)); setFeedback(null); };
+  const restart = () => { setQueue([...data.items].sort(() => Math.random() - 0.5)); setPlaced([]); setFeedback(null); setScore(0); };
+  return (
+    <div className="min-h-screen bg-[#FAF9F6] text-[#1C1917] font-sans">
+      <div className="max-w-2xl mx-auto px-4 sm:px-5 py-6 space-y-5">
+        <div className="flex items-center justify-between">
+          <h1 className="text-xl sm:text-2xl font-bold">{data.title}</h1>
+          <button type="button" onClick={onClose} className="text-sm text-stone-500 hover:text-[#1C1917]">Fermer</button>
+        </div>
+        <p className="text-sm text-stone-500">Replace chaque élément dans sa période, de gauche à droite sur la frise. {placed.length} / {data.items.length} placés, score {score}.</p>
+        <div className="flex gap-1">
+          {data.periods.map((per, i) => (
+            <div key={per} className="flex-1 text-center">
+              <div className="h-2 rounded-full bg-indigo-200" style={{ opacity: 0.35 + (i / Math.max(1, data.periods.length - 1)) * 0.65 }} />
+              <div className="mt-1 text-[10px] sm:text-xs font-medium text-stone-600 leading-tight">{per}</div>
+            </div>
+          ))}
+        </div>
+        {current ? (
+          <div className="bg-white rounded-3xl border border-[#E7E5E0] p-5 space-y-4">
+            <div className="text-lg sm:text-xl font-bold text-center">{current.label}</div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {data.periods.map((per, i) => (
+                <button key={per} type="button" disabled={Boolean(feedback)} onClick={() => choose(i)}
+                  className={`px-4 py-3 rounded-2xl border text-sm font-medium transition ${feedback && i === current.period ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-[#FAF9F6] border-[#E7E5E0] hover:border-indigo-300'}`}>
+                  {per}
+                </button>
+              ))}
+            </div>
+            {feedback && (
+              <div className={`rounded-2xl px-4 py-3 text-sm ${feedback.ok ? 'bg-emerald-50 text-emerald-900' : 'bg-amber-50 text-amber-900'}`}>
+                {feedback.ok ? 'Exact. ' : `Pas tout à fait : c’est ${data.periods[current.period]}. `}
+                {current.label} : {current.detail}.
+                <button type="button" onClick={next} className="ml-3 font-bold underline">Suivant</button>
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="bg-white rounded-3xl border border-[#E7E5E0] p-5 space-y-3 text-center">
+            <div className="text-lg font-bold">Frise terminée : {score} / {data.items.length}</div>
+            <button type="button" onClick={restart} className="px-5 py-2.5 rounded-full bg-[#1C1917] text-white text-sm font-medium">Recommencer, ordre mélangé</button>
+          </div>
+        )}
+        {placed.length > 0 && (
+          <div className="space-y-1.5">
+            {[...placed].sort((a, b) => a.period - b.period).map((it, i) => (
+              <div key={i} className="flex items-center justify-between bg-white rounded-2xl border border-[#E7E5E0] px-4 py-2 text-sm">
+                <span>{it.label}</span>
+                <span className={it.ok ? 'text-emerald-700 font-medium' : 'text-amber-700 font-medium'}>{data.periods[it.period]}</span>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   const [topic, setTopic] = useState(loadSavedTopic); // 'natures' | 'phrases'
   const [tab, setTab] = useState('parcours'); // 'parcours' | 'fiches' | 'examen'
@@ -5953,6 +6063,7 @@ export default function App() {
   const [apiKey, setApiKey] = useState(loadApiKey);
   const [showKeyModal, setShowKeyModal] = useState(false);
   const [showSong, setShowSong] = useState(false);
+  const [showFrise, setShowFrise] = useState(false);
   const examAbortRef = useRef(null);
 
   const activeSteps = topic === 'natures' ? STEPS_DATA : topic === 'phrases' ? PHRASES_STEPS_DATA : MUSIQUE_STEPS_DATA;
@@ -6199,6 +6310,10 @@ export default function App() {
     return <SongPlayer onClose={() => setShowSong(false)} />;
   }
 
+  if (showFrise) {
+    return <FriseGame topic={topic} onClose={() => setShowFrise(false)} />;
+  }
+
   return (
     <div className="min-h-screen bg-[#FAF9F6] text-[#1C1917] font-sans selection:bg-indigo-100 selection:text-indigo-900">
       {activeStepId !== null ? (
@@ -6362,6 +6477,16 @@ export default function App() {
                   </span>
                 </button>
               </div>
+            )}
+
+            {(topic === 'phrases' || topic === 'musique') && tab === 'parcours' && (
+              <button
+                type="button"
+                onClick={() => setShowFrise(true)}
+                className="flex items-center gap-2 text-xs font-medium text-stone-400 hover:text-[#1C1917] transition"
+              >
+                Replacer sur la frise chronologique
+              </button>
             )}
 
             {topic === 'natures' && tab === 'parcours' && (
