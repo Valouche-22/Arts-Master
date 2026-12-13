@@ -83,6 +83,11 @@ import {
 // essentiels pour l'évaluation du 15 décembre 2026 (Hida /10, AP /15, Musique /15).
 // Contenu fidèle aux cours ISFEC Bretagne et aux Digipads d'arts plastiques.
 // ============================================================================
+// ArtiMaître — Données arts (arts plastiques, histoire des arts, musique)
+// Mêmes schémas que GrammaMaître/LexiMaître. Parcours courts (~20 min),
+// essentiels pour l'évaluation du 15 décembre 2026 (Hida /10, AP /15, Musique /15).
+// Contenu fidèle aux cours ISFEC Bretagne et aux Digipads d'arts plastiques.
+// ============================================================================
 
 const NATURES_SHEETS = [
   {
@@ -350,7 +355,7 @@ const STEPS_DATA = [
         "type": "memo",
         "tag": "Mémo — Étape 1",
         "title": "Rendre visible une intention",
-        "body": "• Arts plastiques : pratiques qui rendent visible et tactile une intention (idée, émotion, concept) par transformation.\n• Plastikos (grec) : art de modeler, donner une forme à une matière malléable.\n• Thème du semestre : « L'art et la nature : la forêt ».",
+        "body": "Les arts plastiques rendent une intention visible : on transforme une matière pour montrer une idée, une émotion ou un concept.\n\n• Intention : l'idée, l'émotion ou le concept à rendre visible et tactile.\n• Transformation : on agit sur une matière pour lui donner une forme.\n• Plastikos (grec) : l'art de modeler, donner une forme à une matière malléable.\n• Thème du semestre : « L'art et la nature : la forêt ».\n\nÀ retenir : intention + matière transformée = intention rendue visible et tactile.",
         "tip": "Une intention, une matière, une transformation."
       },
       {
@@ -463,13 +468,13 @@ const STEPS_DATA = [
         "type": "ardoise",
         "natureId": "ap_notions",
         "title": "Ardoise — Définition",
-        "prompt": "Écris de mémoire la définition des arts plastiques et le thème du semestre.",
+        "prompt": "Écris de mémoire, en 3 points : 1) la définition des arts plastiques ; 2) le sens de plastikos ; 3) le thème du semestre.",
         "checklist": [
-          "Pratiques qui rendent visible et tactile une intention par transformation",
-          "Plastikos : art de modeler",
-          "Thème : l'art et la nature, la forêt"
+          "1) Pratiques qui rendent visible et tactile une intention (idée, émotion, concept) par transformation",
+          "2) Plastikos : art de modeler, donner une forme à une matière malléable",
+          "3) Thème : « L'art et la nature : la forêt »"
         ],
-        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+        "tip": "Page blanche : écris d'abord, vérifie ensuite. Indice : une intention, une matière, une transformation."
       }
     ]
   },
@@ -482,7 +487,7 @@ const STEPS_DATA = [
         "type": "memo",
         "tag": "Mémo — Étape 2",
         "title": "9 notions à reconnaître",
-        "body": "ESPACE, LUMIÈRE, COULEUR, MATIÈRE, SUPPORT, CORPS, TEMPS, OUTIL, FORME.\nChacune a son champ lexical : forme → ligne, contour, cadre ; matière → texture, relief ; couleur → nuances, dégradé.",
+        "body": "Neuf notions forment le vocabulaire pour analyser une œuvre : chacune se reconnaît à son champ lexical.\n\n• Espace, lumière, couleur\n• Matière, support, corps\n• Temps, outil, forme\n\n• Forme → ligne, contour, cadre.\n• Matière → texture, relief. Ex. : le carton et le bois de La Forêt d'Eva Jospin.\n• Couleur → nuances, dégradé.\n\nÀ retenir : à l'évaluation, reconnais la notion grâce à ses mots, dans le document.",
         "tip": "À l'évaluation, reconnais-les dans un document."
       },
       {
@@ -597,13 +602,13 @@ const STEPS_DATA = [
         "type": "ardoise",
         "natureId": "ap_notions",
         "title": "Ardoise — Les 9 notions",
-        "prompt": "Écris de mémoire les 9 notions, puis deux mots du champ lexical de la forme et de la matière.",
+        "prompt": "Écris de mémoire, en 3 points : 1) les 9 notions ; 2) deux mots du champ lexical de la forme ; 3) deux mots du champ lexical de la matière.",
         "checklist": [
-          "ESPACE, LUMIÈRE, COULEUR, MATIÈRE, SUPPORT, CORPS, TEMPS, OUTIL, FORME",
-          "Forme : ligne, contour, aplat, cadre",
-          "Matière : texture, matérialité, relief"
+          "1) Espace, lumière, couleur, matière, support, corps, temps, outil, forme",
+          "2) Forme : deux mots parmi ligne, contour, cadre",
+          "3) Matière : texture, relief"
         ],
-        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+        "tip": "Page blanche : écris d'abord, vérifie ensuite. Indice : regroupe les 9 notions par trois."
       }
     ]
   },
@@ -616,7 +621,7 @@ const STEPS_DATA = [
         "type": "memo",
         "tag": "Mémo — Étape 3",
         "title": "Créer en réfléchissant",
-        "body": "4 phases qui peuvent se répéter :\n1. PROJECTION : première intention, croquis schématiques.\n2. FABRICATION : confrontation à la matière.\n3. RECUL : pause, observer, analyser.\n4. PHASE ÉVOLUTIVE : changer de direction, affiner.\nLogique de projet : Projection → Création → Ajustement(s) → Restitution.",
+        "body": "Créer, c'est réfléchir en faisant : la démarche avance par phases qui peuvent se répéter.\n\n• 1. Projection : première intention, croquis schématiques.\n• 2. Fabrication : confrontation à la matière.\n• 3. Recul : pause, observer, analyser.\n• 4. Phase évolutive : changer de direction, affiner.\n\nLa même démarche, dite en logique de projet :\nProjection → Création → Ajustement(s) → Restitution.\n\nÀ retenir : l'erreur et l'inattendu sont des ressources ; on ajuste, sans recommencer à zéro.",
         "tip": "L'erreur et l'inattendu sont des ressources."
       },
       {
@@ -728,13 +733,13 @@ const STEPS_DATA = [
         "type": "ardoise",
         "natureId": "ap_demarche",
         "title": "Ardoise — Démarche",
-        "prompt": "Écris de mémoire les 4 phases réflexives, puis la logique de projet en 4 mots.",
+        "prompt": "Écris de mémoire, en 3 points : 1) les 4 phases de la démarche réflexive, dans l'ordre ; 2) la logique de projet, en 4 mots ; 3) ce qu'on fait de l'erreur et de l'inattendu.",
         "checklist": [
-          "Projection, fabrication, recul, phase évolutive",
-          "Projection → Création → Ajustement(s) → Restitution",
-          "Erreur et inattendu : des ressources"
+          "1) Projection, fabrication, recul, phase évolutive",
+          "2) Projection → Création → Ajustement(s) → Restitution",
+          "3) Erreur et inattendu : des ressources, on ajuste sans recommencer à zéro"
         ],
-        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+        "tip": "Page blanche : écris d'abord, vérifie ensuite. Indice : projeter, fabriquer, reculer, ajuster."
       }
     ]
   },
@@ -747,7 +752,7 @@ const STEPS_DATA = [
         "type": "memo",
         "tag": "Mémo — Étape 4",
         "title": "Trois axes, trois cycles",
-        "body": "Trois axes : FAIRE (produire), PARLER (verbaliser), OUVRIR (découvrir œuvres et lieux).\nC1 : exploration sensible, sans maîtrise technique.\nC2 : premiers choix intentionnels, verbalisation centrale.\nC3 : approfondissement, rencontre avec les œuvres.",
+        "body": "À l'école, les arts plastiques tiennent en trois axes, qui évoluent du cycle 1 au cycle 3.\n\n• Faire : produire.\n• Parler : verbaliser.\n• Ouvrir : découvrir des œuvres et des lieux.\n\n• Cycle 1 : exploration sensible, sans maîtrise technique.\n• Cycle 2 : premiers choix intentionnels ; verbalisation centrale.\n• Cycle 3 : approfondissement, rencontre avec les œuvres.\n\nÀ retenir : C1 explorer, C2 choisir et verbaliser, C3 approfondir.",
         "tip": "La verbalisation devient centrale au cycle 2."
       },
       {
@@ -859,14 +864,14 @@ const STEPS_DATA = [
         "type": "ardoise",
         "natureId": "ap_cycles",
         "title": "Ardoise — Cycles",
-        "prompt": "Écris de mémoire les trois axes et le mot-clé de chaque cycle.",
+        "prompt": "Écris de mémoire, en 4 points : 1) les trois axes, avec leur sens en un mot ; 2) le mot-clé du cycle 1 ; 3) les mots-clés du cycle 2 ; 4) les mots-clés du cycle 3.",
         "checklist": [
-          "Faire, parler, ouvrir",
-          "C1 : exploration sensible",
-          "C2 : choix intentionnels, verbalisation centrale",
-          "C3 : approfondissement, rencontre avec les œuvres"
+          "1) Faire (produire), parler (verbaliser), ouvrir (découvrir œuvres et lieux)",
+          "2) Cycle 1 : exploration sensible, sans maîtrise technique",
+          "3) Cycle 2 : premiers choix intentionnels, verbalisation centrale",
+          "4) Cycle 3 : approfondissement, rencontre avec les œuvres"
         ],
-        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+        "tip": "Page blanche : écris d'abord, vérifie ensuite. Indice : explorer, choisir, approfondir."
       }
     ]
   },
@@ -879,7 +884,7 @@ const STEPS_DATA = [
         "type": "memo",
         "tag": "Mémo — Étape 5",
         "title": "Le carnet, lieu de recherche",
-        "body": "• Observer et dessiner : allers-retours entre le paysage et la page. Delacroix, carnet de voyage en Afrique du Nord, 1832.\n• Explorer et expérimenter : matières, couleurs, procédés. Laura Soto, Carnet de matières.\n• Imagination ≠ observation : souvenirs et formes fermées contre d'après nature et marge d'erreur.",
+        "body": "Le carnet de croquis est un lieu de recherche : on y observe, on y essaie, on garde les essais.\n\n• Observer et dessiner : allers-retours entre le paysage et la page.\n  → Delacroix, carnet de voyage en Afrique du Nord, 1832.\n• Explorer et expérimenter : matières, couleurs, procédés.\n  → Laura Soto, Carnet de matières.\n\n• Dessin d'imagination : souvenirs, formes fermées.\n• Dessin d'observation : d'après nature, avec une grande marge d'erreur.\n\nÀ retenir : imagination ≠ observation ; le carnet sert aux deux usages, observer et expérimenter.",
         "tip": "Le carnet garde les essais, pas seulement les réussites."
       },
       {
@@ -980,13 +985,13 @@ const STEPS_DATA = [
         "type": "ardoise",
         "natureId": "ap_carnet",
         "title": "Ardoise — Carnet",
-        "prompt": "Écris de mémoire les deux usages du carnet et un exemple de chacun.",
+        "prompt": "Écris de mémoire, en 3 points : 1) le premier usage du carnet, avec son exemple ; 2) le second usage, avec son exemple ; 3) la différence entre dessin d'imagination et dessin d'observation, en une phrase.",
         "checklist": [
-          "Observer et dessiner : Delacroix, 1832",
-          "Explorer et expérimenter : Laura Soto, Carnet de matières",
-          "Imagination ≠ observation"
+          "1) Observer et dessiner : Delacroix, carnet de voyage en Afrique du Nord, 1832",
+          "2) Explorer et expérimenter : Laura Soto, Carnet de matières",
+          "3) Imagination = souvenirs et formes fermées ; observation = d'après nature, marge d'erreur"
         ],
-        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+        "tip": "Page blanche : écris d'abord, vérifie ensuite. Indice : Delacroix observe, Laura Soto expérimente."
       }
     ]
   },
@@ -998,8 +1003,8 @@ const STEPS_DATA = [
       {
         "type": "memo",
         "tag": "Mémo — Étape 6",
-        "title": "Dessiner avec la matière",
-        "body": "• Land Art : pratique in situ, matériaux naturels, paysage comme support, souvent éphémère. Smithson, Spiral Jetty, 1970. Goldsworthy, feuilles de platane, 2013.\n• Du dessin au volume : passer du bi-dimensionnel au tri-dimensionnel.\n• Légende : artiste, titre en italique, date, critères techniques, dimensions, lieu de conservation, ville.",
+        "title": "Land Art, volume et légende",
+        "body": "Sortir du carnet, c'est créer dans le paysage même, puis savoir présenter l'œuvre avec sa légende.\n\n• Land Art : pratique in situ, produite dans le lieu, avec des matériaux naturels.\n• Le paysage devient le support ; l'œuvre est souvent éphémère.\n• Ex. : Smithson, Spiral Jetty, 1970.\n• Ex. : Goldsworthy, feuilles de platane, 2013.\n• Du dessin au volume : passer du bi-dimensionnel (2D) au tri-dimensionnel (3D).\n\n• Légende, dans l'ordre : artiste, titre en italique, date, critères techniques, dimensions, lieu de conservation, ville.\n\nÀ retenir : Land Art = in situ + matériaux naturels ; légende complète et dans l'ordre.",
         "tip": "In situ : produit dans le lieu, avec ses matériaux."
       },
       {
@@ -1117,13 +1122,13 @@ const STEPS_DATA = [
         "type": "ardoise",
         "natureId": "ap_legende",
         "title": "Ardoise — Légende et Land Art",
-        "prompt": "Écris de mémoire l'ordre d'une légende, puis la définition du Land Art en une phrase.",
+        "prompt": "Écris de mémoire, en 3 points : 1) la définition du Land Art, en une phrase ; 2) les deux exemples vus, avec leurs dates ; 3) les éléments d'une légende, dans l'ordre.",
         "checklist": [
-          "Artiste, titre en italique, date, critères techniques, dimensions, lieu, ville",
-          "Land Art : in situ, matériaux naturels, souvent éphémère",
-          "Smithson 1970, Goldsworthy 2013"
+          "1) Land Art : pratique in situ, matériaux naturels, paysage comme support, souvent éphémère",
+          "2) Smithson, Spiral Jetty, 1970 ; Goldsworthy, feuilles de platane, 2013",
+          "3) Artiste, titre en italique, date, critères techniques, dimensions, lieu de conservation, ville"
         ],
-        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+        "tip": "Page blanche : écris d'abord, vérifie ensuite. Indice : in situ d'abord, la légende ensuite."
       }
     ]
   }
@@ -1879,7 +1884,7 @@ const PHRASES_STEPS_DATA = [
         "type": "memo",
         "tag": "Mémo — Étape 1",
         "title": "Pas que de la peinture",
-        "body": "Depuis 2008, 6 domaines : arts de l'espace, du langage, du quotidien, du son, du spectacle vivant, du visuel.\nLa liste d'œuvres organise 6 domaines x 5 périodes, sans être exhaustive.",
+        "body": "Depuis 2008, l'histoire des arts couvre 6 domaines, pas seulement la peinture.\n\n• Arts de l'espace, arts du langage\n• Arts du quotidien, arts du son\n• Arts du spectacle vivant, arts du visuel\n\n• La liste d'œuvres croise ces 6 domaines avec 5 périodes.\n• Cette liste n'est pas exhaustive.\n\nÀ retenir : 6 domaines × 5 périodes, et une liste non exhaustive.",
         "tip": "Architecture, littérature, musique, danse, cinéma : tout compte."
       },
       {
@@ -1991,13 +1996,13 @@ const PHRASES_STEPS_DATA = [
         "type": "ardoise",
         "natureId": "hida_domaines",
         "title": "Ardoise — 6 domaines",
-        "prompt": "Écris de mémoire les 6 domaines, avec un exemple pour deux d'entre eux.",
+        "prompt": "Écris de mémoire, en 3 points : 1) les 6 domaines de l'histoire des arts ; 2) le domaine du MUCEM, 2013 ; 3) le domaine du mobilier et des bijoux.",
         "checklist": [
-          "Espace, langage, quotidien, son, spectacle vivant, visuel",
-          "Espace : MUCEM, 2013",
-          "Spectacle vivant : Pina Bausch, 1975"
+          "1) Arts de l'espace, du langage, du quotidien, du son, du spectacle vivant, du visuel",
+          "2) MUCEM : arts de l'espace",
+          "3) Mobilier, bijoux : arts du quotidien"
         ],
-        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+        "tip": "Page blanche : écris d'abord, vérifie ensuite. Indice : 6 domaines depuis 2008."
       }
     ]
   },
@@ -2009,8 +2014,8 @@ const PHRASES_STEPS_DATA = [
       {
         "type": "memo",
         "tag": "Mémo — Étape 2",
-        "title": "5 périodes",
-        "body": "Préhistoire et Antiquité gallo-romaine ; Moyen Âge (476-1492) ; Temps modernes (1492-1789) ; XIXe siècle ; XXe et XXIe siècles.",
+        "title": "Les 5 périodes, dans l'ordre",
+        "body": "Cinq périodes, dans l'ordre, servent de repères pour situer une œuvre.\n\n• 1. Préhistoire et Antiquité gallo-romaine\n• 2. Moyen Âge : 476-1492\n• 3. Temps modernes : 1492-1789\n• 4. XIXe siècle\n• 5. XXe et XXIe siècles\n\nÀ retenir : 1492 ouvre les Temps modernes, 1789 les ferme.",
         "tip": "1492 et 1789 : les deux bornes des Temps modernes."
       },
       {
@@ -2126,13 +2131,13 @@ const PHRASES_STEPS_DATA = [
         "type": "ardoise",
         "natureId": "hida_periodes",
         "title": "Ardoise — 5 périodes",
-        "prompt": "Écris de mémoire les 5 périodes dans l'ordre, avec leurs bornes quand tu les connais.",
+        "prompt": "Écris de mémoire, en 3 points : 1) les 5 périodes, dans l'ordre ; 2) les bornes du Moyen Âge ; 3) les bornes des Temps modernes.",
         "checklist": [
-          "Préhistoire et Antiquité gallo-romaine",
-          "Moyen Âge 476-1492, Temps modernes 1492-1789",
-          "XIXe siècle, XXe et XXIe siècles"
+          "1) Préhistoire et Antiquité gallo-romaine, Moyen Âge, Temps modernes, XIXe siècle, XXe et XXIe siècles",
+          "2) Moyen Âge : 476-1492",
+          "3) Temps modernes : 1492-1789"
         ],
-        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+        "tip": "Page blanche : écris d'abord, vérifie ensuite. Indice : 1492 et 1789 bornent les Temps modernes."
       }
     ]
   },
@@ -2144,8 +2149,8 @@ const PHRASES_STEPS_DATA = [
       {
         "type": "memo",
         "tag": "Mémo — Étape 3",
-        "title": "Des Temps modernes",
-        "body": "Renaissance : humanisme, perspective, sfumato. La Joconde, 1503-1506.\nClassicisme : ordre, raison, perfection, sous Louis XIV. Poussin, Les Bergers d'Arcadie, 1637-1638.\nHiérarchie des genres (1667) : histoire > portrait > scène de genre > paysage > nature morte.",
+        "title": "Renaissance, puis classicisme",
+        "body": "Deux moments des Temps modernes : la Renaissance explore, le classicisme ordonne.\n\n• Renaissance : humanisme, perspective, sfumato.\n• Ex. : La Joconde, 1503-1506.\n\n• Classicisme : ordre, raison, perfection, sous Louis XIV.\n• Ex. : Poussin, Les Bergers d'Arcadie, 1637-1638.\n\n• Hiérarchie des genres (1667), du plus noble au moins noble :\n  histoire > portrait > scène de genre > paysage > nature morte.\n\nÀ retenir : Renaissance = humanisme et perspective ; classicisme = ordre et raison.",
         "tip": "Classicisme : ordre et raison, contre l'exubérance baroque."
       },
       {
@@ -2261,13 +2266,13 @@ const PHRASES_STEPS_DATA = [
         "type": "ardoise",
         "natureId": "hida_courants",
         "title": "Ardoise — Renaissance, classicisme",
-        "prompt": "Écris de mémoire deux mots-clés de la Renaissance et deux du classicisme, avec une œuvre chacun.",
+        "prompt": "Écris de mémoire, en 3 points : 1) deux mots-clés de la Renaissance, avec une œuvre et sa date ; 2) deux mots-clés du classicisme, avec une œuvre et sa date ; 3) l'année de la hiérarchie des genres et le genre le plus noble.",
         "checklist": [
-          "Renaissance : humanisme, perspective, sfumato, La Joconde",
-          "Classicisme : ordre, raison, Louis XIV, Poussin",
-          "Hiérarchie des genres : 1667"
+          "1) Renaissance : deux mots parmi humanisme, perspective, sfumato ; La Joconde, 1503-1506",
+          "2) Classicisme : deux mots parmi ordre, raison, perfection (sous Louis XIV) ; Poussin, Les Bergers d'Arcadie, 1637-1638",
+          "3) Hiérarchie des genres : 1667 ; genre le plus noble, la peinture d'histoire"
         ],
-        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+        "tip": "Page blanche : écris d'abord, vérifie ensuite. Indice : explorer d'un côté, ordonner de l'autre."
       }
     ]
   },
@@ -2280,7 +2285,7 @@ const PHRASES_STEPS_DATA = [
         "type": "memo",
         "tag": "Mémo — Étape 4",
         "title": "Sentiment et lumière",
-        "body": "Romantisme : sentiment, sublime, opposition au classicisme. Géricault, Le Radeau de la Méduse, 1818-1819. Delacroix, La Liberté guidant le peuple, 1830.\nImpressionnisme : touche picturale, lumière. Monet, La gare Saint-Lazare, 1877.",
+        "body": "Au XIXe siècle, le sentiment romantique puis la lumière impressionniste changent la peinture.\n\n• Romantisme : sentiment, sublime, opposition au classicisme.\n• Géricault, Le Radeau de la Méduse, 1818-1819.\n• Delacroix, La Liberté guidant le peuple, 1830 : une allégorie, c'est-à-dire personnifier une idée abstraite.\n\n• Impressionnisme : touche picturale, lumière.\n• Monet, La gare Saint-Lazare, 1877.\n\nÀ retenir : romantisme = sentiment et sublime ; impressionnisme = touche et lumière.",
         "tip": "Allégorie : personnifier une idée abstraite."
       },
       {
@@ -2387,13 +2392,13 @@ const PHRASES_STEPS_DATA = [
         "type": "ardoise",
         "natureId": "hida_courants",
         "title": "Ardoise — XIXe siècle",
-        "prompt": "Écris de mémoire trois artistes du XIXe vus en cours et le mot-clé de chacun.",
+        "prompt": "Écris de mémoire, en 3 points : 1) l'œuvre de Géricault et son mot-clé ; 2) l'œuvre de Delacroix et ce qu'elle illustre ; 3) l'œuvre de Monet et ses deux mots-clés.",
         "checklist": [
-          "Géricault : Radeau, romantisme",
-          "Delacroix : Liberté, allégorie",
-          "Monet : gare Saint-Lazare, touche impressionniste"
+          "1) Géricault, Le Radeau de la Méduse, 1818-1819 : romantisme, sentiment et sublime",
+          "2) Delacroix, La Liberté guidant le peuple, 1830 : une allégorie",
+          "3) Monet, La gare Saint-Lazare, 1877 : impressionnisme, touche picturale et lumière"
         ],
-        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+        "tip": "Page blanche : écris d'abord, vérifie ensuite. Indice : deux romantiques, puis un impressionniste."
       }
     ]
   },
@@ -2406,7 +2411,7 @@ const PHRASES_STEPS_DATA = [
         "type": "memo",
         "tag": "Mémo — Étape 5",
         "title": "Geste, processus, image",
-        "body": "Matisse, La Gerbe et L'Escargot, 1953 : papiers découpés.\nPollock : dripping, all-over, gestuelle, processus.\nWarhol, Marilyn, 1967 : sérigraphie, pop art.\nPhotographie : Cahun, Probst, Ruff.",
+        "body": "Quatre repères du XXe siècle : papiers découpés, dripping, pop art, photographie.\n\n• Matisse, La Gerbe et L'Escargot, 1953 : papiers découpés.\n• Pollock : dripping, all-over, gestuelle, processus.\n• Warhol, Marilyn, 1967 : sérigraphie, pop art.\n• Photographie : Cahun, Probst, Ruff.\n\n• Abstrait : non figuratif, sans représentation reconnaissable.\n\nÀ retenir : un artiste, une technique — Matisse et le découpage, Pollock et le dripping, Warhol et la sérigraphie.",
         "tip": "Abstrait : non figuratif, sans représentation reconnaissable."
       },
       {
@@ -2524,13 +2529,14 @@ const PHRASES_STEPS_DATA = [
         "type": "ardoise",
         "natureId": "hida_oeuvres",
         "title": "Ardoise — XXe siècle",
-        "prompt": "Écris de mémoire trois artistes du XXe et leur technique ou mot-clé.",
+        "prompt": "Écris de mémoire, en 4 points : 1) la technique de Matisse, avec une œuvre ; 2) les mots-clés de Pollock ; 3) la technique de Warhol, avec une œuvre ; 4) un photographe vu dans l'étape.",
         "checklist": [
-          "Matisse : papiers découpés, 1953",
-          "Pollock : dripping, all-over",
-          "Warhol : sérigraphie, Marilyn, 1967"
+          "1) Matisse : papiers découpés, La Gerbe et L'Escargot, 1953",
+          "2) Pollock : dripping, all-over, gestuelle, processus",
+          "3) Warhol : sérigraphie, pop art, Marilyn, 1967",
+          "4) Photographie : un nom parmi Cahun, Probst, Ruff"
         ],
-        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+        "tip": "Page blanche : écris d'abord, vérifie ensuite. Indice : un artiste, une technique."
       }
     ]
   },
@@ -2543,7 +2549,7 @@ const PHRASES_STEPS_DATA = [
         "type": "memo",
         "tag": "Mémo — Étape 6",
         "title": "La lecture en 5 temps",
-        "body": "3 piliers : fréquentation des œuvres, pratique artistique, acquisition de connaissances.\nLecture : décrire (formel et iconographique), référencer, s'informer, interpréter, juger.\nEsthétique : du grec aisthètikos, percevoir par les sens.",
+        "body": "Rencontrer une œuvre suit un ordre : on décrit d'abord, on interprète ensuite.\n\nLes 3 piliers :\n• fréquentation des œuvres\n• pratique artistique\n• acquisition de connaissances\n\nLa lecture d'œuvre, en 5 temps :\n• 1. Décrire (formel et iconographique)\n• 2. Référencer\n• 3. S'informer\n• 4. Interpréter\n• 5. Juger\n\n• Esthétique : du grec aisthètikos, percevoir par les sens.\n\nÀ retenir : décrire avant d'interpréter, et juger en dernier.",
         "tip": "L'interprétation vient après la description, jamais d'emblée."
       },
       {
@@ -2655,13 +2661,13 @@ const PHRASES_STEPS_DATA = [
         "type": "ardoise",
         "natureId": "hida_rencontre",
         "title": "Ardoise — Lecture d'œuvre",
-        "prompt": "Écris de mémoire les 5 temps de la lecture d'œuvre et les 3 piliers.",
+        "prompt": "Écris de mémoire, en 3 points : 1) les 5 temps de la lecture d'œuvre, dans l'ordre ; 2) les 3 piliers ; 3) le sens du mot esthétique.",
         "checklist": [
-          "Décrire, référencer, s'informer, interpréter, juger",
-          "Fréquentation, pratique, connaissances",
-          "Esthétique : percevoir par les sens"
+          "1) Décrire, référencer, s'informer, interpréter, juger",
+          "2) Fréquentation des œuvres, pratique artistique, acquisition de connaissances",
+          "3) Esthétique : du grec aisthètikos, percevoir par les sens"
         ],
-        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+        "tip": "Page blanche : écris d'abord, vérifie ensuite. Indice : décrire d'abord, juger en dernier."
       }
     ]
   }
@@ -3460,7 +3466,7 @@ const MUSIQUE_STEPS_DATA = [
         "type": "memo",
         "tag": "Mémo — Étape 1",
         "title": "Thème, timbre",
-        "body": "• THÈME : la mélodie que l'on entend le plus, comme un refrain joué par un ou plusieurs instruments.\n• TIMBRE : ce qui caractérise le son d'un instrument ou d'une voix (doux, rauque, brillant).",
+        "body": "Deux définitions à ne pas confondre : le thème est la mélodie, le timbre est la couleur du son.\n\n• THÈME : la mélodie que l'on entend le plus, comme un refrain, jouée par un ou plusieurs instruments.\n• TIMBRE : ce qui caractérise le son d'un instrument ou d'une voix.\n• Mots de timbre : doux, rauque, brillant.\n\nÀ retenir : thème = mélodie principale ; timbre = couleur du son.",
         "tip": "Thème = mélodie principale. Timbre = couleur du son."
       },
       {
@@ -3572,12 +3578,12 @@ const MUSIQUE_STEPS_DATA = [
         "type": "ardoise",
         "natureId": "mu_definitions",
         "title": "Ardoise — Thème, timbre",
-        "prompt": "Écris de mémoire les définitions du thème et du timbre.",
+        "prompt": "Écris de mémoire, en 2 points : 1) la définition du thème ; 2) la définition du timbre, avec un mot qui le décrit.",
         "checklist": [
-          "Thème : mélodie que l'on entend le plus, comme un refrain",
-          "Timbre : ce qui caractérise le son d'un instrument ou d'une voix"
+          "1) Thème : la mélodie que l'on entend le plus, comme un refrain",
+          "2) Timbre : ce qui caractérise le son d'un instrument ou d'une voix (ex. : doux, rauque, brillant)"
         ],
-        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+        "tip": "Page blanche : écris d'abord, vérifie ensuite. Indice : mélodie d'un côté, couleur du son de l'autre."
       }
     ]
   },
@@ -3590,7 +3596,7 @@ const MUSIQUE_STEPS_DATA = [
         "type": "memo",
         "tag": "Mémo — Étape 2",
         "title": "Intervalle, tessiture, opéra",
-        "body": "• INTERVALLE : écart entre deux notes. Quinte diminuée dissonante : la et mi bémol.\n• TESSITURE : étendue des notes qu'une voix peut chanter.\n• OPÉRA : œuvre chantée mise en scène, avec livret, airs et duos.",
+        "body": "Trois autres définitions : un écart, une étendue, une œuvre chantée.\n\n• INTERVALLE : écart entre deux notes.\n• Ex. : la quinte diminuée, dissonante, entre la et mi bémol.\n• TESSITURE : étendue des notes qu'une voix peut chanter.\n• OPÉRA : œuvre chantée mise en scène, avec livret, airs et duos.\n\nÀ retenir : tessiture = étendue de la voix ; timbre = couleur du son. Ne confonds pas.",
         "tip": "Tessiture = étendue. Timbre = couleur. Ne confonds pas."
       },
       {
@@ -3700,15 +3706,14 @@ const MUSIQUE_STEPS_DATA = [
         "type": "ardoise",
         "natureId": "mu_definitions",
         "title": "Ardoise — 5 définitions",
-        "prompt": "Écris de mémoire les 5 définitions : thème, timbre, intervalle, tessiture, opéra.",
+        "prompt": "Écris de mémoire, en 4 points : 1) rappel de l'étape 1, le thème et le timbre en quelques mots ; 2) la définition de l'intervalle, avec l'exemple vu ; 3) la définition de la tessiture ; 4) la définition de l'opéra.",
         "checklist": [
-          "Thème : mélodie principale",
-          "Timbre : couleur du son",
-          "Intervalle : écart entre deux notes",
-          "Tessiture : étendue de la voix",
-          "Opéra : œuvre chantée mise en scène"
+          "1) Thème : mélodie principale ; timbre : couleur du son",
+          "2) Intervalle : écart entre deux notes ; ex. : quinte diminuée la-mi bémol, dissonante",
+          "3) Tessiture : étendue des notes qu'une voix peut chanter",
+          "4) Opéra : œuvre chantée mise en scène, avec livret, airs et duos"
         ],
-        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+        "tip": "Page blanche : écris d'abord, vérifie ensuite. Indice : tessiture = étendue, timbre = couleur."
       }
     ]
   },
@@ -3721,7 +3726,7 @@ const MUSIQUE_STEPS_DATA = [
         "type": "memo",
         "tag": "Mémo — Étape 3",
         "title": "La frise commence",
-        "body": "7 époques dans l'ordre. Repères de la frise : 476, 1453, 1600, 1750, 1800, 1900, 2000.\nMoyen Âge : 476-1453. Renaissance : 1453-1600. Baroque : 1600-1750.",
+        "body": "La frise compte 7 époques ; cette étape couvre les trois premières.\n\n• 1. Moyen Âge : 476-1453\n• 2. Renaissance : 1453-1600\n• 3. Baroque : 1600-1750\n\n• Repères de toute la frise : 476, 1453, 1600, 1750, 1800, 1900, 2000.\n\nÀ retenir : 476 → 1453 → 1600 → 1750, trois époques qui s'enchaînent.",
         "tip": "476, 1453, 1600, 1750 : les quatre premiers repères."
       },
       {
@@ -3833,13 +3838,13 @@ const MUSIQUE_STEPS_DATA = [
         "type": "ardoise",
         "natureId": "mu_epoques",
         "title": "Ardoise — Frise, début",
-        "prompt": "Écris de mémoire les trois premières époques avec leurs dates.",
+        "prompt": "Écris de mémoire, en 3 points : 1) la première époque de la frise, avec ses dates ; 2) la deuxième, avec ses dates ; 3) la troisième, avec ses dates.",
         "checklist": [
-          "Moyen Âge 476-1453",
-          "Renaissance 1453-1600",
-          "Baroque 1600-1750"
+          "1) Moyen Âge : 476-1453",
+          "2) Renaissance : 1453-1600",
+          "3) Baroque : 1600-1750"
         ],
-        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+        "tip": "Page blanche : écris d'abord, vérifie ensuite. Indice : 476, 1453, 1600, 1750."
       }
     ]
   },
@@ -3852,7 +3857,7 @@ const MUSIQUE_STEPS_DATA = [
         "type": "memo",
         "tag": "Mémo — Étape 4",
         "title": "La frise se termine",
-        "body": "Classique : 1750-1800. Mozart, La Flûte Enchantée, 1791.\nRomantique : 1800-1900. Saint-Saëns, 1874 et 1886.\nXXe siècle : 1900-2000. Danny Elfman, 1994. XXIe : depuis 2000.",
+        "body": "Suite et fin de la frise : quatre époques, de 1750 à aujourd'hui.\n\n• 4. Classique : 1750-1800. Ex. : Mozart, La Flûte Enchantée, 1791.\n• 5. Romantique : 1800-1900. Ex. : Saint-Saëns, 1874 et 1886.\n• 6. XXe siècle : 1900-2000. Ex. : Danny Elfman, 1994.\n• 7. XXIe siècle : depuis 2000.\n\nÀ retenir : les repères 1750, 1800, 1900, 2000 séparent ces quatre époques.",
         "tip": "1791 classique, 1874 romantique, 1994 XXe."
       },
       {
@@ -3962,13 +3967,13 @@ const MUSIQUE_STEPS_DATA = [
         "type": "ardoise",
         "natureId": "mu_epoques",
         "title": "Ardoise — Frise complète",
-        "prompt": "Écris de mémoire les 7 époques dans l'ordre, avec les dates repères.",
+        "prompt": "Écris de mémoire, en 3 points : 1) rappel, les trois premières époques de la frise ; 2) les quatre dernières époques, avec leurs dates ; 3) les 7 dates repères de la frise.",
         "checklist": [
-          "Moyen Âge, Renaissance, Baroque, Classique",
-          "Romantique, XXe siècle, XXIe siècle",
-          "476, 1453, 1600, 1750, 1800, 1900, 2000"
+          "1) Moyen Âge, Renaissance, Baroque",
+          "2) Classique 1750-1800, Romantique 1800-1900, XXe siècle 1900-2000, XXIe siècle depuis 2000",
+          "3) 476, 1453, 1600, 1750, 1800, 1900, 2000"
         ],
-        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+        "tip": "Page blanche : écris d'abord, vérifie ensuite. Indice : Mozart 1791, Saint-Saëns 1874, Elfman 1994."
       }
     ]
   },
@@ -3981,7 +3986,7 @@ const MUSIQUE_STEPS_DATA = [
         "type": "memo",
         "tag": "Mémo — Étape 5",
         "title": "Deux œuvres romantiques",
-        "body": "Danse Macabre : voix et piano en 1872, grand orchestre en 1874. Violon solo = la mort, quinte diminuée la-mi bémol. Thèmes des squelettes et de la valse des fantômes.\nLe Carnaval des animaux, 1886 : Volières, Fossiles, familles d'instruments.",
+        "body": "Saint-Saëns, compositeur romantique : deux œuvres, et deux dates à ne pas confondre pour la première.\n\nDanse Macabre :\n• d'abord voix et piano, en 1872\n• puis version pour grand orchestre, en 1874\n• violon solo = la mort ; quinte diminuée la-mi bémol\n• thèmes : les squelettes, la valse des fantômes\n\nLe Carnaval des animaux, 1886 :\n• Volières, Fossiles, familles d'instruments\n\nÀ retenir : 1872 voix et piano, 1874 orchestre ; Carnaval des animaux en 1886.",
         "tip": "1872 puis 1874 pour Danse Macabre : le piège de date."
       },
       {
@@ -4093,13 +4098,13 @@ const MUSIQUE_STEPS_DATA = [
         "type": "ardoise",
         "natureId": "mu_oeuvres",
         "title": "Ardoise — Saint-Saëns",
-        "prompt": "Écris de mémoire les deux œuvres, leurs dates et un élément de chacune.",
+        "prompt": "Écris de mémoire, en 3 points : 1) les deux versions de Danse Macabre, avec leurs dates ; 2) ce que représente le violon solo, et l'intervalle associé ; 3) la date du Carnaval des animaux et deux de ses éléments.",
         "checklist": [
-          "Danse Macabre : 1872 voix et piano, 1874 orchestre",
-          "Violon solo = mort, quinte diminuée",
-          "Carnaval des animaux : 1886, Volières, Fossiles"
+          "1) Danse Macabre : voix et piano en 1872, grand orchestre en 1874",
+          "2) Violon solo = la mort ; quinte diminuée la-mi bémol",
+          "3) Le Carnaval des animaux, 1886 : deux éléments parmi Volières, Fossiles, familles d'instruments"
         ],
-        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+        "tip": "Page blanche : écris d'abord, vérifie ensuite. Indice : 1872 puis 1874, le piège de date."
       }
     ]
   },
@@ -4112,7 +4117,7 @@ const MUSIQUE_STEPS_DATA = [
         "type": "memo",
         "tag": "Mémo — Étape 6",
         "title": "Comment la musique raconte ?",
-        "body": "La Flûte Enchantée, Mozart, Vienne, 30 septembre 1791 : singspiel, opéra populaire allemand alternant chanté et parlé. Tamino, Pamina, Papageno, Reine de la nuit, Sarastro.\nMusique à texte : les paroles racontent (Elfman, 1994). Musique instrumentale : les thèmes représentent les personnages.",
+        "body": "La musique raconte de deux façons : par les paroles, ou par les thèmes des personnages.\n\n• Musique à texte : les paroles racontent. Ex. : Elfman, 1994.\n• Musique instrumentale : les thèmes représentent les personnages.\n\nLa Flûte Enchantée, de Mozart :\n• créée à Vienne le 30 septembre 1791\n• genre : singspiel, opéra populaire allemand alternant chanté et parlé\n• personnages : Tamino, Pamina, Papageno, Reine de la nuit, Sarastro\n\nÀ retenir : à texte = les paroles ; instrumentale = les thèmes ; Flûte Enchantée = singspiel, 1791.",
         "tip": "Singspiel : le genre demandé à l'évaluation."
       },
       {
@@ -4222,13 +4227,13 @@ const MUSIQUE_STEPS_DATA = [
         "type": "ardoise",
         "natureId": "mu_ecoute",
         "title": "Ardoise — Problématique",
-        "prompt": "Écris de mémoire comment la musique raconte, avec les deux exemples du cours.",
+        "prompt": "Écris de mémoire, en 3 points : 1) comment raconte la musique à texte, avec l'exemple vu ; 2) comment raconte la musique instrumentale, avec l'exemple vu ; 3) le genre, le lieu et la date de La Flûte Enchantée.",
         "checklist": [
-          "À texte : paroles et timbres de voix, Elfman 1994",
-          "Instrumentale : thèmes de personnages, Saint-Saëns",
-          "Flûte Enchantée : singspiel, Vienne, 1791"
+          "1) Musique à texte : les paroles racontent ; ex. : Elfman, 1994",
+          "2) Musique instrumentale : les thèmes représentent les personnages ; ex. : Saint-Saëns, Danse Macabre",
+          "3) La Flûte Enchantée : singspiel, Vienne, 30 septembre 1791"
         ],
-        "tip": "Page blanche : écris d'abord sur ton ardoise, vérifie ensuite."
+        "tip": "Page blanche : écris d'abord, vérifie ensuite. Indice : paroles d'un côté, thèmes de l'autre."
       }
     ]
   }
@@ -7135,7 +7140,7 @@ function StepPlayer({ step, totalSteps, onClose, onComplete, onRecordResult, onC
                   )}
                 </div>
 
-                <p className="text-base sm:text-lg font-medium text-[#1C1917] leading-relaxed">{card.prompt}</p>
+                <p className="text-base sm:text-lg font-medium text-[#1C1917] leading-relaxed whitespace-pre-line">{card.prompt}</p>
 
                 {!ardoiseRevealed ? (
                   <button
