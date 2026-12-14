@@ -6448,6 +6448,7 @@ export default function App() {
                 ))}
               </nav>
 
+              <UpdateDot />
               <div className="flex items-center gap-0.5 shrink-0">
                 <a
                   href="https://valouche-22.github.io/Les-Maitres/"
@@ -8298,6 +8299,28 @@ function ChatQcmCard({ qcm, onAnswered, onFollowUp }) {
       )}
     </div>
   );
+}
+
+
+function UpdateDot() {
+  const [updating, setUpdating] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    const repo = window.location.pathname.split('/').filter(Boolean)[0] || '';
+    const check = async () => {
+      try {
+        const res = await fetch('https://valouche-22.github.io/Les-Maitres/status.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (alive) setUpdating(Array.isArray(data.updating) && data.updating.includes(repo));
+      } catch {}
+    };
+    check();
+    const id = setInterval(check, 30000);
+    return () => { alive = false; clearInterval(id); };
+  }, []);
+  if (!updating) return null;
+  return <span title="Modification en cours sur cette plateforme" aria-label="Modification en cours" className="fixed top-1.5 left-1/2 -translate-x-1/2 z-[60] w-2 h-2 rounded-full bg-orange-500 animate-pulse pointer-events-none" />;
 }
 
 function FloatingAssistant({ topic, liveContext, progress, onRecordResult, apiKey, onOpenKeyModal }) {
